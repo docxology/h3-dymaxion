@@ -30,81 +30,13 @@ interface H3LayerProps {
   maxResolution: number;
 }
 
-const getNestedHexagons = (cell: H3Cell, targetResolution: number): H3Cell[] => {
-  const currentResolution = h3.getResolution(cell.id);
-  if (currentResolution >= targetResolution) return [cell];
-
-  const childCells: H3Cell[] = [];
-  const children = h3.cellToChildren(cell.id, targetResolution);
-  
-  for (const childId of children) {
-    const bounds = h3.cellToBoundary(childId);
-    const [centerLat, centerLng] = h3.cellToLatLng(childId);
-    childCells.push({
-      id: childId,
-      center: [centerLat, centerLng],
-      bounds: bounds,
-    });
-  }
-  
-  return childCells;
-};
-
-const getOpacityForResolution = (resolution: number, minRes: number, maxRes: number) => {
-  const range = maxRes - minRes;
-  if (range === 0) return 0.3;
-  const factor = (resolution - minRes) / range;
-  return 0.15 + factor * 0.25;
-};
-
-const ScaleBar: React.FC<{ resolution: number }> = ({ resolution }) => {
-  const edgeLengths = {
-    0: 1107.71, 1: 418.68, 2: 158.24, 3: 59.81,
-    4: 22.61, 5: 8.54, 6: 3.23, 7: 1.22,
-    8: 0.461, 9: 0.174, 10: 0.066, 11: 0.025,
-    12: 0.009, 13: 0.003, 14: 0.001, 15: 0.0005
-  };
-
-  const length = edgeLengths[resolution as keyof typeof edgeLengths];
-  const formattedLength = length >= 1 ? `${length.toFixed(1)} km` : `${(length * 1000).toFixed(1)} m`;
-
-  return (
-    <div style={{
-      position: 'absolute',
-      bottom: '20px',
-      left: '20px',
-      backgroundColor: 'rgba(0, 0, 0, 0.7)',
-      padding: '5px 10px',
-      borderRadius: '4px',
-      color: 'white',
-      fontSize: '12px',
-      zIndex: 1000,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '5px'
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <svg width="30" height="30" viewBox="0 0 30 30">
-          <path
-            d="M15 2.598L26.93 15 15 27.402 3.07 15 15 2.598z"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-          />
-        </svg>
-        <span>Hex Edge: {formattedLength}</span>
-      </div>
-    </div>
-  );
-};
-
 const H3Layer: React.FC<H3LayerProps> = ({ cells, projection, minResolution, maxResolution }) => {
   const [hoveredCell, setHoveredCell] = useState<string | null>(null);
   const [animatingCells, setAnimatingCells] = useState<Set<string>>(new Set());
   
   // Initialize with a single cell at resolution 0 if no cells provided
-  const initialCells = useMemo(() => {
-    if (cells && cells.length > 0) return cells;
+  const initialCellIds = useMemo(() => {
+    if (cells && cells.length > 0) return cells.map(cell => cell.id);
     return [h3.latLngToCell(0, 0, 0)];
   }, [cells]);
 
@@ -112,7 +44,7 @@ const H3Layer: React.FC<H3LayerProps> = ({ cells, projection, minResolution, max
     const layers: { [key: number]: string[] } = {};
     for (let res = minResolution; res <= maxResolution; res++) {
       const resCells = new Set<string>();
-      initialCells.forEach(cell => {
+      initialCellIds.forEach(cell => {
         if (h3.getResolution(cell) > res) {
           resCells.add(h3.cellToParent(cell, res));
         } else if (h3.getResolution(cell) < res) {
@@ -124,7 +56,7 @@ const H3Layer: React.FC<H3LayerProps> = ({ cells, projection, minResolution, max
       layers[res] = Array.from(resCells);
     }
     return layers;
-  }, [initialCells, minResolution, maxResolution]);
+  }, [initialCellIds, minResolution, maxResolution]);
 
   const getHexStyle = (resolution: number, isHovered: boolean, isAnimating: boolean) => {
     const baseOpacity = 0.2 + ((resolution - minResolution) / (maxResolution - minResolution)) * 0.3;

@@ -4,7 +4,6 @@ import { MapProjection } from '../types';
 
 // Constants for icosahedron geometry
 const PHI = (1 + Math.sqrt(5)) / 2; // Golden ratio
-const GA = Math.atan(2); // Great circle angle ~63.435°
 const SCALE = 100;
 
 // Icosahedron vertices in 3D (normalized)
@@ -115,28 +114,12 @@ const configureMercator = () => {
 const mercatorProjection = configureMercator();
 const dymaxionProjection = configureDymaxion();
 
-// Interpolate between projections for smooth transitions
-const interpolateProjection = (
-  source: MapProjection,
-  target: MapProjection,
-  t: number
-): [number, number, number] => {
-  const sourceProj = source === 'dymaxion' ? dymaxionProjection : mercatorProjection;
-  const targetProj = target === 'dymaxion' ? dymaxionProjection : mercatorProjection;
-  
-  return [
-    sourceProj.rotate()[0] * (1 - t) + targetProj.rotate()[0] * t,
-    sourceProj.rotate()[1] * (1 - t) + targetProj.rotate()[1] * t,
-    sourceProj.rotate()[2] * (1 - t) + targetProj.rotate()[2] * t,
-  ];
-};
-
 export const getProjection = (type: MapProjection) => {
   switch (type) {
     case 'mercator':
       return mercatorProjection;
     case 'robinson':
-      // For now, we'll use Mercator instead of Robinson since it's not available in d3-geo v3
+      // Robinson is not set up as a d3 projection here; fall back to Mercator.
       return mercatorProjection;
     case 'dymaxion':
       return dymaxionProjection;
@@ -145,7 +128,7 @@ export const getProjection = (type: MapProjection) => {
   }
 };
 
-export function projectCoordinates([lat, lng]: [number, number], projection: MapProjection, transitionProgress: number = 1): [number, number] {
+export function projectCoordinates([lat, lng]: [number, number], projection: MapProjection): [number, number] {
   switch (projection) {
     case 'dymaxion': {
       const cart = sphericalToCartesian(lat, lng);

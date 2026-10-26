@@ -1,6 +1,10 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vite client for the H3-Dymaxion Map app. See the [root README](../README.md) for prerequisites,
+install, run, test and lint commands (`npm run dev`, `npm test`, `npm run lint`, `npm run build`).
+
+The rest of this file is the Vite template's ESLint guidance, kept because it still applies to
+`eslint.config.js`.
 
 Currently, two official plugins are available:
 

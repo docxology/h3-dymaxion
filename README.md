@@ -5,11 +5,12 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 ## Features
 
 - Interactive map with H3 hexagonal grid overlay
-- Multiple map projections:
+- Map projections:
   - Mercator (default)
-  - Robinson
-  - Dymaxion (coming soon)
-- Adjustable H3 resolution (0-15)
+  - Dymaxion - icosahedral (Airocean) projection with Fuller's face overlay
+  - Robinson - approximate; `getProjection('robinson')` falls back to Mercator
+- Configurable H3 resolution range (0-15; the app starts with 2-5)
+- Scale legend showing hex edge length and scale description
 - Dark mode interface
 - Responsive design
 
@@ -18,22 +19,23 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 - React + TypeScript
 - Vite
 - Material-UI
-- Leaflet
+- Leaflet (react-leaflet)
 - H3-js (Uber's H3 library)
 - D3-geo (for map projections)
+- Vitest + Testing Library (tests)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
-- npm (v6 or higher)
+- Node.js (v18 or higher)
+- npm (v9 or higher)
 
 ### Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/h3-dymaxion.git
+   git clone https://github.com/docxology/h3-dymaxion.git
    cd h3-dymaxion
    ```
 
@@ -52,27 +54,45 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 
 ## Usage
 
-- Use the controls in the top-right corner to:
-  - Switch between map projections
-  - Adjust the H3 grid resolution
-- Pan and zoom the map to explore different areas
-- Hover over hexagons to see their properties
+- Pan and zoom the map; H3 cells are loaded for the current viewport (`getHexagonsInBoundingBox`)
+- Hover a hexagon to highlight it together with its immediate neighbors
+- The bottom-left legend shows the hex edge length and scale description for the configured resolution range
+- Selecting the Dymaxion projection overlays Fuller's icosahedral faces
+
+Note: `MapControls` (projection select plus min/max resolution sliders) is implemented in
+`client/src/components/MapControls.tsx` but is not mounted by `App`, which runs with
+`DEFAULT_MAP_STATE` (Mercator, resolutions 2-5). See `docs/examples` for composing it yourself.
 
 ## Development
+
+All commands run inside `client/`. The scripts in the repository root `package.json` delegate to
+them, so `npm test`, `npm run lint` and `npm run build` also work from the repository root.
+
+```bash
+cd client
+npm run dev      # start the Vite dev server
+npm test         # run the Vitest suite once
+npm run lint     # run ESLint
+npm run build    # type-check (tsc -b) and build for production
+npm run preview  # serve the production build locally
+```
 
 ### Project Structure
 
 ```
 client/
 ├── src/
-│   ├── components/    # React components
-│   ├── hooks/        # Custom React hooks
-│   ├── types/        # TypeScript type definitions
-│   ├── utils/        # Utility functions
-│   ├── App.tsx       # Main application component
-│   └── main.tsx      # Application entry point
-└── package.json      # Project dependencies
+│   ├── components/    # React components (Map, MapControls)
+│   ├── hooks/         # Custom React hooks (useH3) and their tests
+│   ├── test/          # Vitest setup (jest-dom matchers)
+│   ├── types/         # TypeScript type definitions
+│   ├── utils/         # Utility functions (map projections) and their tests
+│   ├── App.tsx        # Main application component
+│   └── main.tsx       # Application entry point
+└── package.json       # Project dependencies
 ```
+
+See `docs/api` for the component/hook API reference and `docs/examples` for usage examples.
 
 ### Contributing
 
@@ -90,4 +110,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - [Uber's H3 Library](https://h3geo.org/)
 - [Buckminster Fuller's Dymaxion Map](https://www.bfi.org/about-fuller/big-ideas/dymaxion-map/)
-- [OpenStreetMap Contributors](https://www.openstreetmap.org/) 
+- [OpenStreetMap Contributors](https://www.openstreetmap.org/)

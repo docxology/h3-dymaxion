@@ -2,9 +2,10 @@
 
 ## Core Components
 
-### Map Component
+### Map Component (`client/src/components/Map.tsx`)
 
-The main map component that displays the H3 grid and handles projections.
+The main map component that displays the H3 grid and handles projections. Renders `MapContainer`,
+`TileLayer`, `H3Layer`, `DymaxionOverlay` and the bottom-left `ScaleOverlay` legend.
 
 ```typescript
 interface MapProps {
@@ -14,25 +15,28 @@ interface MapProps {
 ```
 
 #### Props
-- `initialState`: Initial map configuration including center, zoom, projection, and H3 resolution
-- `onStateChange`: Optional callback for map state changes
+- `initialState`: Initial map configuration including center, zoom, projection, and H3 resolution range
+- `onStateChange`: Optional callback invoked with the map state on `moveend`/`zoomend`
 
-### MapControls Component
+### MapControls Component (`client/src/components/MapControls.tsx`)
 
-Controls for adjusting map settings.
+Controls for adjusting map settings. Not mounted by `App`; compose it yourself (see `docs/examples`).
 
 ```typescript
-interface MapControlsProps extends MapControlsType {
+interface MapControlsProps extends MapControls {
   currentProjection: MapProjection;
-  currentResolution: number;
+  minResolution: number;
+  maxResolution: number;
+  onMinResolutionChange: (value: number) => void;
+  onMaxResolutionChange: (value: number) => void;
 }
 ```
 
 #### Props
 - `currentProjection`: Current map projection ('mercator', 'dymaxion', 'robinson')
-- `currentResolution`: Current H3 resolution (0-15)
-- `onProjectionChange`: Callback for projection changes
-- `onResolutionChange`: Callback for resolution changes
+- `minResolution` / `maxResolution`: Current H3 resolution range (0-15)
+- `onProjectionChange`: Callback for projection changes (from `MapControls`)
+- `onMinResolutionChange` / `onMaxResolutionChange`: Callbacks for resolution range changes
 
 ## Hooks
 
@@ -54,28 +58,34 @@ const useH3 = (initialResolution: number = 2) => {
 ```
 
 #### Parameters
-- `initialResolution`: Initial H3 grid resolution (0-15)
+- `initialResolution`: Initial H3 grid resolution (0-15, clamped to that range)
 
 #### Methods
-- `getHexagon`: Get H3 cell at coordinates
-- `getHexagonsInBoundingBox`: Get H3 cells in bounding box
-- `getNeighbors`: Get neighboring cells
+- `getHexagon`: Get the H3 cell at coordinates
+- `getHexagonsInBoundingBox`: Get H3 cells sampled on a 10x10 grid inside the bounding box (antimeridian crossings handled)
+- `getNeighbors`: Get neighboring cells (`gridDisk` radius 1, center cell excluded)
 
 ## Utilities
 
-### Projections
+### Projections (`client/src/utils/projections.ts`)
 
 Map projection utilities.
 
 ```typescript
 type MapProjection = 'mercator' | 'dymaxion' | 'robinson';
 
-// Project coordinates to chosen projection
+// d3 projection object for the given type ('robinson' currently returns the Mercator projection)
+getProjection(type: MapProjection): GeoProjection
+
+// Project coordinates to the chosen projection
 projectCoordinates(coordinates: [number, number], projection: MapProjection): [number, number]
 
-// Unproject coordinates from chosen projection
+// Unproject coordinates from the chosen projection
 unprojectCoordinates(coordinates: [number, number], projection: MapProjection): [number, number]
 ```
+
+`projectCoordinates` returns the input `[lng, lat]` for Mercator and uses an icosahedral
+face-based projection for Dymaxion.
 
 ## Types
 
@@ -86,7 +96,8 @@ interface MapState {
   center: [number, number];
   zoom: number;
   projection: MapProjection;
-  h3Resolution: number;
+  minResolution: number;
+  maxResolution: number;
 }
 ```
 
@@ -97,6 +108,8 @@ interface H3Cell {
   id: string;
   center: [number, number];
   bounds: [number, number][];
-  data?: any;
 }
-``` 
+```
+
+`DEFAULT_MAP_STATE` (exported from `client/src/types/index.ts`) is Mercator at zoom 2 with
+`minResolution: 2` and `maxResolution: 5`.

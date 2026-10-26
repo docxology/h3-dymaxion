@@ -16,7 +16,11 @@ export const DEFAULT_MAP_STATE: MapState = {
   maxResolution: 5
 };
 
-export type H3Cell = string;
+export interface H3Cell {
+  id: string;
+  center: [number, number];
+  bounds: [number, number][];
+}
 
 export interface MapControlsProps {
   currentState: MapState;

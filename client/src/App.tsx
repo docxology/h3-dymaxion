@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import { Map } from './components/Map'
-import { MapControls } from './components/MapControls'
 import { MapState, DEFAULT_MAP_STATE } from './types'
 
 const darkTheme = createTheme({
