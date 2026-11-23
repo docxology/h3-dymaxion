@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useCallback, useEffect, useState, useMemo } from 'react';
 import { MapContainer, TileLayer, useMap, Polygon, LayerGroup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useH3 } from '../hooks/useH3';
@@ -267,11 +267,32 @@ const ScaleOverlay: React.FC<{
   );
 };
 
+const MapController: React.FC<{ onViewportChange: (map: L.Map) => void }> = ({
+  onViewportChange,
+}) => {
+  const map = useMap();
+
+  useEffect(() => {
+    const handleViewportChanged = () => onViewportChange(map);
+
+    map.on('moveend', handleViewportChanged);
+    map.on('zoomend', handleViewportChanged);
+    handleViewportChanged();
+
+    return () => {
+      map.off('moveend', handleViewportChanged);
+      map.off('zoomend', handleViewportChanged);
+    };
+  }, [map, onViewportChange]);
+
+  return null;
+};
+
 export const Map: React.FC<MapProps> = ({ initialState, onStateChange }) => {
   const { getHexagonsInBoundingBox } = useH3(initialState.minResolution);
   const [cells, setCells] = useState<H3Cell[]>([]);
 
-  const updateHexagons = (map: L.Map) => {
+  const updateHexagons = useCallback((map: L.Map) => {
     const bounds = map.getBounds();
     const hexagons = getHexagonsInBoundingBox(
       bounds.getNorth(),
@@ -280,28 +301,7 @@ export const Map: React.FC<MapProps> = ({ initialState, onStateChange }) => {
       bounds.getWest()
     );
     setCells(hexagons);
-  };
-
-  const MapController: React.FC = () => {
-    const map = useMap();
-
-    useEffect(() => {
-      const handleViewportChanged = () => {
-        updateHexagons(map);
-      };
-
-      map.on('moveend', handleViewportChanged);
-      map.on('zoomend', handleViewportChanged);
-      updateHexagons(map);
-
-      return () => {
-        map.off('moveend', handleViewportChanged);
-        map.off('zoomend', handleViewportChanged);
-      };
-    }, [map]);
-
-    return null;
-  };
+  }, [getHexagonsInBoundingBox]);
 
   // Transform the initial center coordinates according to the current projection
   const transformedCenter = unprojectCoordinates(initialState.center, initialState.projection);
@@ -324,7 +324,7 @@ export const Map: React.FC<MapProps> = ({ initialState, onStateChange }) => {
           maxResolution={initialState.maxResolution} 
         />
         <DymaxionOverlay projection={initialState.projection} />
-        <MapController />
+        <MapController onViewportChange={updateHexagons} />
         <MapStateController onStateChange={onStateChange} currentState={initialState} />
       </MapContainer>
       <ScaleOverlay 

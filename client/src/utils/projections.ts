@@ -155,7 +155,6 @@ export function unprojectCoordinates([x, y]: [number, number], projection: MapPr
       // Find closest face and reverse project
       const point: [number, number, number] = [x / SCALE, y / SCALE, 0];
       let minDist = Infinity;
-      let bestFace = 0;
       let bestCoords: [number, number] = [0, 0];
 
       ICOSAHEDRON_FACES.forEach((face, idx) => {
@@ -166,7 +165,6 @@ export function unprojectCoordinates([x, y]: [number, number], projection: MapPr
         );
         if (dist < minDist) {
           minDist = dist;
-          bestFace = idx;
           bestCoords = cartesianToSpherical(
             ICOSAHEDRON_VERTICES[face[0]][0],
             ICOSAHEDRON_VERTICES[face[0]][1],
