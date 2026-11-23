@@ -47,7 +47,7 @@ const getResolutionInfo = (resolution: number): string => {
   const edgeLength = edgeLengths[resolution as keyof typeof edgeLengths];
   const hexArea = 2.598 * Math.pow(edgeLength, 2); // Approximate area in km²
 
-  let description = '';
+  let description: string;
   if (resolution <= 2) description = 'Continental';
   else if (resolution <= 4) description = 'Regional';
   else if (resolution <= 6) description = 'Metropolitan';
