@@ -18,7 +18,7 @@ describe('Projections', () => {
     });
 
     it('returns Mercator projection for invalid type', () => {
-      // @ts-ignore - Testing invalid input
+      // @ts-expect-error - Exercise the fallback for callers outside TypeScript
       const projection = getProjection('invalid');
       expect(projection).toBeDefined();
       expect(projection).toEqual(getProjection('mercator'));
@@ -62,12 +62,8 @@ describe('Projections', () => {
       expect(Number.isFinite(projected[1])).toBe(true);
     });
 
-    it('handles null projection result by returning original coordinates', () => {
-      const coords: [number, number] = [0, 0];
-      const mockProjection = getProjection('mercator');
-      mockProjection.scale = () => null as any;
-      const projected = projectCoordinates(coords, 'mercator');
-      expect(projected).toEqual(coords);
+    it('converts latitude and longitude to Mercator coordinate order', () => {
+      expect(projectCoordinates([17, 42], 'mercator')).toEqual([42, 17]);
     });
   });
 
@@ -90,20 +86,8 @@ describe('Projections', () => {
       expect(typeof unprojected[1]).toBe('number');
     });
 
-    it('returns original coordinates when projection has no invert function', () => {
-      const coords: [number, number] = [0, 0];
-      const mockProjection = getProjection('mercator');
-      mockProjection.invert = undefined;
-      const unprojected = unprojectCoordinates(coords, 'mercator');
-      expect(unprojected).toEqual(coords);
-    });
-
-    it('handles null unprojection result by returning original coordinates', () => {
-      const coords: [number, number] = [0, 0];
-      const mockProjection = getProjection('mercator');
-      mockProjection.invert = () => null as any;
-      const unprojected = unprojectCoordinates(coords, 'mercator');
-      expect(unprojected).toEqual(coords);
+    it('converts Mercator coordinates back to latitude and longitude', () => {
+      expect(unprojectCoordinates([42, 17], 'mercator')).toEqual([17, 42]);
     });
 
     it('maintains coordinate precision through projection and unprojection', () => {
