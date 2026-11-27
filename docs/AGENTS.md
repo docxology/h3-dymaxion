@@ -15,8 +15,7 @@
   (`vitest --watch=false`), `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .` with
   `client/eslint.config.js`) — while the root `package.json` exposes the same three with `--prefix client`.
   Both spellings are real; say which one you ran.
-- Measured on this checkout: **`npm test` passes** (27 tests in 2 files, vitest 1.6.1, ~0.4 s). **`npm run
-  lint` cannot run**: `client/eslint.config.js` imports `typescript-eslint`, which is not among the client's
-  dev dependencies, so ESLint 8.57.1 stops with
-  `Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript-eslint'`. That is a missing package rather
-  than a lint finding, and the dependency has to be added before this gate can be cited for anything.
+- On 2026-11-27, the `75e3a4f9f1e2eab8f75a3e7408358dcb7b38fe96` baseline
+  passed lint, build, and 26 tests on Node.js 26.13.0. The client lock
+  includes `typescript-eslint` 8.73.0. Re-run all three gates for a current
+  result.

@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { useH3 } from '../hooks/useH3';
 import { H3Cell, MapProjection, MapState } from '../types';
 import { styled } from '@mui/material/styles';
-import { projectCoordinates, unprojectCoordinates } from '../utils/projections';
+import { getLeafletCellBoundary, projectCoordinates, unprojectCoordinates } from '../utils/projections';
 import * as h3 from 'h3-js';
 
 const MapWrapper = styled('div')({
@@ -85,10 +85,7 @@ const H3Layer: React.FC<H3LayerProps> = ({ cells, projection, minResolution, max
             {resCells.map((cellId) => {
               const isHovered = hoveredCell === cellId;
               const isAnimating = animatingCells.has(cellId);
-              const bounds = h3.cellToBoundary(cellId, true);
-              const transformedBounds = bounds.map(([lat, lng]) => 
-                projectCoordinates([lat, lng], projection)
-              );
+              const transformedBounds = getLeafletCellBoundary(cellId, projection);
 
               return (
                 <StyledPolygon

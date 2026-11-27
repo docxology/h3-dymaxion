@@ -1,5 +1,6 @@
 import { geoMercator } from 'd3-geo';
 import { geoAirocean } from 'd3-geo-polygon';
+import { cellToBoundary } from 'h3-js';
 import { MapProjection } from '../types';
 
 // Constants for icosahedron geometry
@@ -149,6 +150,14 @@ export function projectCoordinates([lat, lng]: [number, number], projection: Map
   }
 }
 
+export function getLeafletCellBoundary(cellId: string, projection: MapProjection): [number, number][] {
+  return cellToBoundary(cellId).map((latLng) => {
+    const [x, y] = projectCoordinates(latLng, projection);
+    // Leaflet polygon positions are ordered latitude (y), longitude (x).
+    return [y, x];
+  });
+}
+
 export function unprojectCoordinates([x, y]: [number, number], projection: MapProjection): [number, number] {
   switch (projection) {
     case 'dymaxion': {
@@ -184,4 +193,4 @@ export function unprojectCoordinates([x, y]: [number, number], projection: MapPr
     default:
       return [y, x];
   }
-} 
+}
