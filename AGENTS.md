@@ -1,5 +1,7 @@
 # h3-dymaxion — agent guidance
 
+[Project documentation and manuscript index](docs/README.md)
+
 An interactive web app that overlays Uber's H3 hexagonal grid on several map projections, including
 Fuller's Dymaxion (icosahedral) projection. React + TypeScript built with Vite, rendered with
 Leaflet, computed with `h3-js` and `d3-geo`. [`README.md`](README.md) is accurate about the feature
@@ -19,8 +21,8 @@ npm run lint   →  cd client && eslint
 
 So the real manifest, lockfile, ESLint config and TypeScript configs are all in
 [`client/`](client/), and installing at the root does **not** install the app's dependencies. Run
-`npm install` inside `client/` (or use the root scripts, which find it), and do not add a dependency
-to the root manifest expecting the client to see it.
+`npm --prefix client ci` from the root using the Node.js version in
+[`.node-version`](.node-version). Put application dependencies in the client manifest.
 
 ## Layout
 

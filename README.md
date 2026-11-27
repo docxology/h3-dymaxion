@@ -1,5 +1,7 @@
 # H3-Dymaxion Map
 
+[Project documentation](docs/README.md)
+
 An interactive web application that combines Uber's H3 hexagonal grid system with various map projections, including the Dymaxion projection. This application allows users to visualize and analyze geographic data using hexagonal binning across different map projections.
 
 ## Features
@@ -28,8 +30,8 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm (v9 or higher)
+- Node.js 26.13.0, as pinned in [`.node-version`](.node-version)
+- npm, bundled with that Node.js release
 
 ### Installation
 
@@ -41,8 +43,7 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 
 2. Install dependencies:
    ```bash
-   cd client
-   npm install
+   npm --prefix client ci
    ```
 
 3. Start the development server:

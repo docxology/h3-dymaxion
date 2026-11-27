@@ -1,7 +1,31 @@
 import { describe, it, expect } from 'vitest';
-import { getProjection, projectCoordinates, unprojectCoordinates } from './projections';
+import { cellToBoundary, latLngToCell } from 'h3-js';
+import {
+  getLeafletCellBoundary,
+  getProjection,
+  projectCoordinates,
+  unprojectCoordinates,
+} from './projections';
 
 describe('Projections', () => {
+  describe('getLeafletCellBoundary', () => {
+    const cellId = latLngToCell(37.77, -122.42, 8);
+
+    it('keeps latitude and longitude in Leaflet order through the Mercator path', () => {
+      const boundary = getLeafletCellBoundary(cellId, 'mercator');
+      expect(boundary).toEqual(cellToBoundary(cellId));
+      expect(boundary[0][0]).toBeCloseTo(37.768823, 5);
+      expect(boundary[0][1]).toBeCloseTo(-122.416823, 5);
+    });
+
+    it('projects the same geographic vertex before writing the Leaflet tuple', () => {
+      const boundary = getLeafletCellBoundary(cellId, 'robinson');
+      expect(boundary).toHaveLength(6);
+      expect(boundary[0][0]).toBeCloseTo(82.825266, 5);
+      expect(boundary[0][1]).toBeCloseTo(-143.340257, 5);
+    });
+  });
+
   describe('getProjection', () => {
     it('returns a Mercator projection for mercator type', () => {
       const projection = getProjection('mercator');
@@ -108,4 +132,4 @@ describe('Projections', () => {
       });
     });
   });
-}); 
+});

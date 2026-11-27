@@ -7,6 +7,12 @@
 The main map component that displays the H3 grid and handles projections. Renders `MapContainer`,
 `TileLayer`, `H3Layer`, `DymaxionOverlay` and the bottom-left `ScaleOverlay` legend.
 
+`H3Layer` reads H3 cell vertices as `[latitude, longitude]`, projects them
+to `[x, y]`, then supplies Leaflet polygon positions as `[y, x]`. The default
+Mercator path keeps the geographic latitude and longitude used by the base
+map. The asymmetric-cell test covers boundary order. Full viewport accuracy
+and Dymaxion inverse accuracy need separate verification.
+
 ```typescript
 interface MapProps {
   initialState: MapState;

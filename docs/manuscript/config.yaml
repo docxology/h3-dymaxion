@@ -1,0 +1,34 @@
+paper:
+  title: "Geographic coordinate contracts in the H3-Dymaxion map client"
+
+authors:
+  - name: "docxology"
+
+publication:
+  repository_url: "https://github.com/docxology/h3-dymaxion"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+
+keywords:
+  - "hexagonal indexing"
+  - "coordinates"
+  - "Leaflet"
+  - "map projections"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+llm:
+  reviews:
+    enabled: false
+  translations:
+    enabled: false
