@@ -30,7 +30,7 @@ An interactive web application that combines Uber's H3 hexagonal grid system wit
 
 ### Prerequisites
 
-- Node.js 26.13.0, as pinned in [`.node-version`](.node-version)
+- Node.js 26.14.0, as pinned in [`.node-version`](.node-version)
 - npm, bundled with that Node.js release
 
 ### Installation
