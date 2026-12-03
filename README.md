@@ -1,5 +1,7 @@
 # H3 Dymaxion Map
 
+[![DOI 10.5281/zenodo.24796567](https://zenodo.org/badge/DOI/10.5281/zenodo.24796567.svg)](https://doi.org/10.5281/zenodo.24796567)
+
 Inspect individual H3 cells on a tiled Mercator map or on a full-globe Dymaxion net. The browser computes cell indexes and boundaries with H3, then draws them with Leaflet or d3. Each selected cell has a geographic center and an H3 index that identifies it across both views.
 
 ## Getting started
@@ -45,7 +47,13 @@ The command runs Vitest, ESLint, and the TypeScript and Vite build. The static o
 
 ## Paper and citation
 
-[*Rendering H3 Cells on Mercator and Dymaxion Maps*](docs/manuscript/README.md) explains coordinate order and projection seams. Its [reproducible evidence](docs/README.md#reproduce-the-papers-evidence) tests round trips, measures local scale and anisotropy, and compares the fixed-grid sampler with an enumerated set of H3 cells whose centers lie inside each test window. Use the preferred citation in [`CITATION.cff`](CITATION.cff) for the paper and the software entry for the application.
+*Rendering H3 Cells on Mercator and Dymaxion Maps* explains coordinate order and projection seams. Its reproducible evidence tests round trips, measures local scale and anisotropy, and compares the fixed-grid sampler with an enumerated set of H3 cells whose centers lie inside each test window. [Manuscript source and rendering guide](docs/manuscript/README.md) · [Reproduce the evidence](docs/README.md#reproduce-the-papers-evidence)
+
+> Friedman, D. A. (2026). *Rendering H3 Cells on Mercator and Dymaxion Maps*. Zenodo. [10.5281/zenodo.24796567](https://doi.org/10.5281/zenodo.24796567)
+
+[Zenodo preprint](https://zenodo.org/records/24796567) · [GitHub release `manuscript-v1`](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1)
+
+Use the preferred citation for the paper and the software entry for the application. [`CITATION.cff`](CITATION.cff)
 
 ## License
 
