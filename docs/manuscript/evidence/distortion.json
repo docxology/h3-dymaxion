@@ -1,0 +1,1282 @@
+{
+  "schema_version": 1,
+  "node": "26.14.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "packages": {
+    "d3-array": {
+      "version": "3.2.4",
+      "lockfile_integrity": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg=="
+    },
+    "d3-geo": {
+      "version": "3.1.2",
+      "lockfile_integrity": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg=="
+    },
+    "d3-geo-polygon": {
+      "version": "2.1.0",
+      "lockfile_integrity": "sha512-Oms/zRyUOQ3LFoXtNt/IO5YeHZ8Lq2rvKZjeEdUiskNof0i1HtId0SV4+KGuBurC5ck1BztcPr5PX2lpKyjF7w=="
+    },
+    "d3-geo-projection": {
+      "version": "4.0.0",
+      "lockfile_integrity": "sha512-p0bK60CEzph1iqmnxut7d/1kyTmm3UWtPlwdkM31AU+LW+BXazd5zJdoCn7VFxNCHXRngPHRnsNn5uGjLRGndg=="
+    }
+  },
+  "input_sha256": {
+    "client/package-lock.json": "b7ffbaea61aa0eeac3c2a783ce87b7741e34df5b3700626bec4297feb620fd38",
+    "client/src/utils/projections.ts": "290e8fb4580fb0759785d073625f5e142b2d2abb2b9f7ffe4ebb4a5b8c926621",
+    "docs/manuscript/evidence/distortion.mjs": "2d4bbf71a5534c3a2bbde0f0ae6dfe47b32344069df4b2a19979c28a158fbfc3"
+  },
+  "grid_degrees": {
+    "latitudes": [
+      -80,
+      80,
+      5
+    ],
+    "longitudes": [
+      -177.5,
+      177.5,
+      5
+    ],
+    "grid_order": "inclusive start, inclusive end, step",
+    "site_count": 2376
+  },
+  "stencil": {
+    "method": "Central differences along orthonormal great-circle east and north directions on the unit sphere, using the production forward projection helper.",
+    "coarse_step_degrees": 0.05,
+    "retained_step_degrees": 0.025,
+    "paired_relative_frobenius_tolerance": 0.001,
+    "one_sided_relative_frobenius_tolerance": 0.01,
+    "rejection_order": [
+      "nonfinite_projection",
+      "degenerate_jacobian",
+      "paired_step_instability",
+      "one_sided_instability"
+    ],
+    "limit": "Finite step agreement screens this stencil for instability. It does not classify every cut or face-edge kink."
+  },
+  "normalization": {
+    "latitude_longitude_degrees": [
+      0,
+      0
+    ],
+    "anisotropy": "Largest singular value divided by smallest singular value of the retained Jacobian; dimensionless.",
+    "relative_area_scale": "Absolute determinant of the retained Jacobian divided by the same projection’s absolute determinant at the geographic reference point; dimensionless.",
+    "jacobian_units": "Projection-plane units per radian of unit-sphere arc.",
+    "quantiles": "Linear interpolation at the (n − 1) p position in ascending order, with equal weight per admitted grid sample."
+  },
+  "mercator_analytic_check": {
+    "method": "Spherical Mercator has anisotropy 1 and equator-relative area sec²(latitude). The installed helper has Mercator scale 100, giving equatorial area scale 100² in the stated Jacobian units.",
+    "sites_checked": 2376,
+    "maximum_allowed_error": 0.00001,
+    "maximum_absolute_anisotropy_error": 0.00000411404932,
+    "maximum_relative_area_scale_error": 1.16515686e-11,
+    "reference_absolute_area_scale_relative_error": 3.1730514e-8
+  },
+  "projections": {
+    "mercator": {
+      "accepted_count": 2376,
+      "rejected_count": 0,
+      "rejections": {
+        "nonfinite_projection": 0,
+        "degenerate_jacobian": 0,
+        "paired_step_instability": 0,
+        "one_sided_instability": 0
+      },
+      "rejected_sites": [],
+      "reference_area_projected_units_squared_per_radian_squared": 10000.0003,
+      "metrics": {
+        "anisotropy": {
+          "minimum": 1.00000003,
+          "p05": 1.00000003,
+          "median": 1.00000012,
+          "p95": 1.00000411,
+          "maximum": 1.00000411
+        },
+        "relative_area_scale": {
+          "minimum": 1,
+          "p05": 1.00765427,
+          "median": 1.70408819,
+          "p95": 33.1634375,
+          "maximum": 33.1634375
+        }
+      },
+      "latitude_bands": [
+        {
+          "latitude_degrees": -80,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 33.1634375,
+          "anisotropy": {
+            "p05": 1.00000411,
+            "median": 1.00000411,
+            "p95": 1.00000411
+          },
+          "relative_area_scale": {
+            "p05": 33.1634375,
+            "median": 33.1634375,
+            "p95": 33.1634375
+          }
+        },
+        {
+          "latitude_degrees": -75,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 14.9282032,
+          "anisotropy": {
+            "p05": 1.0000018,
+            "median": 1.0000018,
+            "p95": 1.0000018
+          },
+          "relative_area_scale": {
+            "p05": 14.9282032,
+            "median": 14.9282032,
+            "p95": 14.9282032
+          }
+        },
+        {
+          "latitude_degrees": -70,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 8.54863217,
+          "anisotropy": {
+            "p05": 1.00000099,
+            "median": 1.00000099,
+            "p95": 1.00000099
+          },
+          "relative_area_scale": {
+            "p05": 8.54863217,
+            "median": 8.54863217,
+            "p95": 8.54863217
+          }
+        },
+        {
+          "latitude_degrees": -65,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 5.59890993,
+          "anisotropy": {
+            "p05": 1.00000062,
+            "median": 1.00000062,
+            "p95": 1.00000062
+          },
+          "relative_area_scale": {
+            "p05": 5.59890993,
+            "median": 5.59890993,
+            "p95": 5.59890993
+          }
+        },
+        {
+          "latitude_degrees": -60,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 4,
+          "anisotropy": {
+            "p05": 1.00000041,
+            "median": 1.00000041,
+            "p95": 1.00000041
+          },
+          "relative_area_scale": {
+            "p05": 4,
+            "median": 4,
+            "p95": 4
+          }
+        },
+        {
+          "latitude_degrees": -55,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 3.03960673,
+          "anisotropy": {
+            "p05": 1.00000029,
+            "median": 1.00000029,
+            "p95": 1.00000029
+          },
+          "relative_area_scale": {
+            "p05": 3.03960673,
+            "median": 3.03960673,
+            "p95": 3.03960673
+          }
+        },
+        {
+          "latitude_degrees": -50,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2.42027663,
+          "anisotropy": {
+            "p05": 1.00000021,
+            "median": 1.00000021,
+            "p95": 1.00000021
+          },
+          "relative_area_scale": {
+            "p05": 2.42027663,
+            "median": 2.42027663,
+            "p95": 2.42027663
+          }
+        },
+        {
+          "latitude_degrees": -45,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2,
+          "anisotropy": {
+            "p05": 1.00000016,
+            "median": 1.00000016,
+            "p95": 1.00000016
+          },
+          "relative_area_scale": {
+            "p05": 2,
+            "median": 2,
+            "p95": 2
+          }
+        },
+        {
+          "latitude_degrees": -40,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.70408819,
+          "anisotropy": {
+            "p05": 1.00000012,
+            "median": 1.00000012,
+            "p95": 1.00000012
+          },
+          "relative_area_scale": {
+            "p05": 1.70408819,
+            "median": 1.70408819,
+            "p95": 1.70408819
+          }
+        },
+        {
+          "latitude_degrees": -35,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.4902906,
+          "anisotropy": {
+            "p05": 1.00000009,
+            "median": 1.00000009,
+            "p95": 1.00000009
+          },
+          "relative_area_scale": {
+            "p05": 1.4902906,
+            "median": 1.4902906,
+            "p95": 1.4902906
+          }
+        },
+        {
+          "latitude_degrees": -30,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.33333333,
+          "anisotropy": {
+            "p05": 1.00000007,
+            "median": 1.00000007,
+            "p95": 1.00000007
+          },
+          "relative_area_scale": {
+            "p05": 1.33333333,
+            "median": 1.33333333,
+            "p95": 1.33333333
+          }
+        },
+        {
+          "latitude_degrees": -25,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.21744283,
+          "anisotropy": {
+            "p05": 1.00000006,
+            "median": 1.00000006,
+            "p95": 1.00000006
+          },
+          "relative_area_scale": {
+            "p05": 1.21744283,
+            "median": 1.21744283,
+            "p95": 1.21744283
+          }
+        },
+        {
+          "latitude_degrees": -20,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.13247433,
+          "anisotropy": {
+            "p05": 1.00000005,
+            "median": 1.00000005,
+            "p95": 1.00000005
+          },
+          "relative_area_scale": {
+            "p05": 1.13247433,
+            "median": 1.13247433,
+            "p95": 1.13247433
+          }
+        },
+        {
+          "latitude_degrees": -15,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.07179677,
+          "anisotropy": {
+            "p05": 1.00000004,
+            "median": 1.00000004,
+            "p95": 1.00000004
+          },
+          "relative_area_scale": {
+            "p05": 1.07179677,
+            "median": 1.07179677,
+            "p95": 1.07179677
+          }
+        },
+        {
+          "latitude_degrees": -10,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.0310912,
+          "anisotropy": {
+            "p05": 1.00000004,
+            "median": 1.00000004,
+            "p95": 1.00000004
+          },
+          "relative_area_scale": {
+            "p05": 1.0310912,
+            "median": 1.0310912,
+            "p95": 1.0310912
+          }
+        },
+        {
+          "latitude_degrees": -5,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.00765427,
+          "anisotropy": {
+            "p05": 1.00000003,
+            "median": 1.00000003,
+            "p95": 1.00000003
+          },
+          "relative_area_scale": {
+            "p05": 1.00765427,
+            "median": 1.00765427,
+            "p95": 1.00765427
+          }
+        },
+        {
+          "latitude_degrees": 0,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1,
+          "anisotropy": {
+            "p05": 1.00000003,
+            "median": 1.00000003,
+            "p95": 1.00000003
+          },
+          "relative_area_scale": {
+            "p05": 1,
+            "median": 1,
+            "p95": 1
+          }
+        },
+        {
+          "latitude_degrees": 5,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.00765427,
+          "anisotropy": {
+            "p05": 1.00000003,
+            "median": 1.00000003,
+            "p95": 1.00000003
+          },
+          "relative_area_scale": {
+            "p05": 1.00765427,
+            "median": 1.00765427,
+            "p95": 1.00765427
+          }
+        },
+        {
+          "latitude_degrees": 10,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.0310912,
+          "anisotropy": {
+            "p05": 1.00000004,
+            "median": 1.00000004,
+            "p95": 1.00000004
+          },
+          "relative_area_scale": {
+            "p05": 1.0310912,
+            "median": 1.0310912,
+            "p95": 1.0310912
+          }
+        },
+        {
+          "latitude_degrees": 15,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.07179677,
+          "anisotropy": {
+            "p05": 1.00000004,
+            "median": 1.00000004,
+            "p95": 1.00000004
+          },
+          "relative_area_scale": {
+            "p05": 1.07179677,
+            "median": 1.07179677,
+            "p95": 1.07179677
+          }
+        },
+        {
+          "latitude_degrees": 20,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.13247433,
+          "anisotropy": {
+            "p05": 1.00000005,
+            "median": 1.00000005,
+            "p95": 1.00000005
+          },
+          "relative_area_scale": {
+            "p05": 1.13247433,
+            "median": 1.13247433,
+            "p95": 1.13247433
+          }
+        },
+        {
+          "latitude_degrees": 25,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.21744283,
+          "anisotropy": {
+            "p05": 1.00000006,
+            "median": 1.00000006,
+            "p95": 1.00000006
+          },
+          "relative_area_scale": {
+            "p05": 1.21744283,
+            "median": 1.21744283,
+            "p95": 1.21744283
+          }
+        },
+        {
+          "latitude_degrees": 30,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.33333333,
+          "anisotropy": {
+            "p05": 1.00000007,
+            "median": 1.00000007,
+            "p95": 1.00000007
+          },
+          "relative_area_scale": {
+            "p05": 1.33333333,
+            "median": 1.33333333,
+            "p95": 1.33333333
+          }
+        },
+        {
+          "latitude_degrees": 35,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.4902906,
+          "anisotropy": {
+            "p05": 1.00000009,
+            "median": 1.00000009,
+            "p95": 1.00000009
+          },
+          "relative_area_scale": {
+            "p05": 1.4902906,
+            "median": 1.4902906,
+            "p95": 1.4902906
+          }
+        },
+        {
+          "latitude_degrees": 40,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.70408819,
+          "anisotropy": {
+            "p05": 1.00000012,
+            "median": 1.00000012,
+            "p95": 1.00000012
+          },
+          "relative_area_scale": {
+            "p05": 1.70408819,
+            "median": 1.70408819,
+            "p95": 1.70408819
+          }
+        },
+        {
+          "latitude_degrees": 45,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2,
+          "anisotropy": {
+            "p05": 1.00000016,
+            "median": 1.00000016,
+            "p95": 1.00000016
+          },
+          "relative_area_scale": {
+            "p05": 2,
+            "median": 2,
+            "p95": 2
+          }
+        },
+        {
+          "latitude_degrees": 50,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2.42027663,
+          "anisotropy": {
+            "p05": 1.00000021,
+            "median": 1.00000021,
+            "p95": 1.00000021
+          },
+          "relative_area_scale": {
+            "p05": 2.42027663,
+            "median": 2.42027663,
+            "p95": 2.42027663
+          }
+        },
+        {
+          "latitude_degrees": 55,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 3.03960673,
+          "anisotropy": {
+            "p05": 1.00000029,
+            "median": 1.00000029,
+            "p95": 1.00000029
+          },
+          "relative_area_scale": {
+            "p05": 3.03960673,
+            "median": 3.03960673,
+            "p95": 3.03960673
+          }
+        },
+        {
+          "latitude_degrees": 60,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 4,
+          "anisotropy": {
+            "p05": 1.00000041,
+            "median": 1.00000041,
+            "p95": 1.00000041
+          },
+          "relative_area_scale": {
+            "p05": 4,
+            "median": 4,
+            "p95": 4
+          }
+        },
+        {
+          "latitude_degrees": 65,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 5.59890993,
+          "anisotropy": {
+            "p05": 1.00000062,
+            "median": 1.00000062,
+            "p95": 1.00000062
+          },
+          "relative_area_scale": {
+            "p05": 5.59890993,
+            "median": 5.59890993,
+            "p95": 5.59890993
+          }
+        },
+        {
+          "latitude_degrees": 70,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 8.54863217,
+          "anisotropy": {
+            "p05": 1.00000099,
+            "median": 1.00000099,
+            "p95": 1.00000099
+          },
+          "relative_area_scale": {
+            "p05": 8.54863217,
+            "median": 8.54863217,
+            "p95": 8.54863217
+          }
+        },
+        {
+          "latitude_degrees": 75,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 14.9282032,
+          "anisotropy": {
+            "p05": 1.0000018,
+            "median": 1.0000018,
+            "p95": 1.0000018
+          },
+          "relative_area_scale": {
+            "p05": 14.9282032,
+            "median": 14.9282032,
+            "p95": 14.9282032
+          }
+        },
+        {
+          "latitude_degrees": 80,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 33.1634375,
+          "anisotropy": {
+            "p05": 1.00000411,
+            "median": 1.00000411,
+            "p95": 1.00000411
+          },
+          "relative_area_scale": {
+            "p05": 33.1634375,
+            "median": 33.1634375,
+            "p95": 33.1634375
+          }
+        }
+      ]
+    },
+    "dymaxion": {
+      "accepted_count": 2365,
+      "rejected_count": 11,
+      "rejections": {
+        "nonfinite_projection": 0,
+        "degenerate_jacobian": 0,
+        "paired_step_instability": 9,
+        "one_sided_instability": 2
+      },
+      "rejected_sites": [
+        {
+          "latitude_longitude_degrees": [
+            -80,
+            77.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.00164823223
+        },
+        {
+          "latitude_longitude_degrees": [
+            -75,
+            57.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.0100516878
+        },
+        {
+          "latitude_longitude_degrees": [
+            -60,
+            -172.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 1801.33377
+        },
+        {
+          "latitude_longitude_degrees": [
+            -35,
+            -77.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.0232480407
+        },
+        {
+          "latitude_longitude_degrees": [
+            -10,
+            -62.5
+          ],
+          "reason": "one_sided_instability",
+          "one_sided_relative_frobenius_difference": 0.0218437129
+        },
+        {
+          "latitude_longitude_degrees": [
+            0,
+            162.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.499771831
+        },
+        {
+          "latitude_longitude_degrees": [
+            10,
+            117.5
+          ],
+          "reason": "one_sided_instability",
+          "one_sided_relative_frobenius_difference": 0.0218437129
+        },
+        {
+          "latitude_longitude_degrees": [
+            35,
+            102.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.0232480407
+        },
+        {
+          "latitude_longitude_degrees": [
+            60,
+            7.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.045715458
+        },
+        {
+          "latitude_longitude_degrees": [
+            75,
+            -122.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.0100516878
+        },
+        {
+          "latitude_longitude_degrees": [
+            80,
+            -102.5
+          ],
+          "reason": "paired_step_instability",
+          "paired_relative_frobenius_difference": 0.00164823223
+        }
+      ],
+      "reference_area_projected_units_squared_per_radian_squared": 22008.8518,
+      "metrics": {
+        "anisotropy": {
+          "minimum": 1.00340286,
+          "p05": 1.04147848,
+          "median": 1.13330152,
+          "p95": 1.21864288,
+          "maximum": 1.25508428
+        },
+        "relative_area_scale": {
+          "minimum": 0.905039768,
+          "p05": 0.909235009,
+          "median": 0.951440978,
+          "p95": 0.997885639,
+          "maximum": 1.02349574
+        }
+      },
+      "latitude_bands": [
+        {
+          "latitude_degrees": -80,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 33.1634375,
+          "anisotropy": {
+            "p05": 1.04154989,
+            "median": 1.13048141,
+            "p95": 1.17602205
+          },
+          "relative_area_scale": {
+            "p05": 0.909335532,
+            "median": 0.94865301,
+            "p95": 0.982132896
+          }
+        },
+        {
+          "latitude_degrees": -75,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 14.9282032,
+          "anisotropy": {
+            "p05": 1.0194756,
+            "median": 1.12181604,
+            "p95": 1.19985099
+          },
+          "relative_area_scale": {
+            "p05": 0.906000345,
+            "median": 0.945542138,
+            "p95": 0.985604389
+          }
+        },
+        {
+          "latitude_degrees": -70,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 8.54863217,
+          "anisotropy": {
+            "p05": 1.04387664,
+            "median": 1.12585506,
+            "p95": 1.22248891
+          },
+          "relative_area_scale": {
+            "p05": 0.909901019,
+            "median": 0.943545258,
+            "p95": 0.998166819
+          }
+        },
+        {
+          "latitude_degrees": -65,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 5.59890993,
+          "anisotropy": {
+            "p05": 1.04897471,
+            "median": 1.13757357,
+            "p95": 1.23509975
+          },
+          "relative_area_scale": {
+            "p05": 0.910884316,
+            "median": 0.950921748,
+            "p95": 1.00886576
+          }
+        },
+        {
+          "latitude_degrees": -60,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 4,
+          "anisotropy": {
+            "p05": 1.0375579,
+            "median": 1.13610291,
+            "p95": 1.21945507
+          },
+          "relative_area_scale": {
+            "p05": 0.90856557,
+            "median": 0.953652404,
+            "p95": 0.99716268
+          }
+        },
+        {
+          "latitude_degrees": -55,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 3.03960673,
+          "anisotropy": {
+            "p05": 1.05715927,
+            "median": 1.15043644,
+            "p95": 1.21468648
+          },
+          "relative_area_scale": {
+            "p05": 0.91378158,
+            "median": 0.965261536,
+            "p95": 0.996252398
+          }
+        },
+        {
+          "latitude_degrees": -50,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2.42027663,
+          "anisotropy": {
+            "p05": 1.05942078,
+            "median": 1.14050973,
+            "p95": 1.22512927
+          },
+          "relative_area_scale": {
+            "p05": 0.913512135,
+            "median": 0.958061195,
+            "p95": 1.00204664
+          }
+        },
+        {
+          "latitude_degrees": -45,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2,
+          "anisotropy": {
+            "p05": 1.05408207,
+            "median": 1.13393556,
+            "p95": 1.22412671
+          },
+          "relative_area_scale": {
+            "p05": 0.912261651,
+            "median": 0.951666686,
+            "p95": 0.999945863
+          }
+        },
+        {
+          "latitude_degrees": -40,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.70408819,
+          "anisotropy": {
+            "p05": 1.04665028,
+            "median": 1.12973563,
+            "p95": 1.21487678
+          },
+          "relative_area_scale": {
+            "p05": 0.910232106,
+            "median": 0.950252509,
+            "p95": 0.99593416
+          }
+        },
+        {
+          "latitude_degrees": -35,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 1.4902906,
+          "anisotropy": {
+            "p05": 1.03142599,
+            "median": 1.12351568,
+            "p95": 1.21204743
+          },
+          "relative_area_scale": {
+            "p05": 0.907674718,
+            "median": 0.943847447,
+            "p95": 0.994591956
+          }
+        },
+        {
+          "latitude_degrees": -30,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.33333333,
+          "anisotropy": {
+            "p05": 1.03806217,
+            "median": 1.12937042,
+            "p95": 1.20747506
+          },
+          "relative_area_scale": {
+            "p05": 0.908589063,
+            "median": 0.947915986,
+            "p95": 0.990455076
+          }
+        },
+        {
+          "latitude_degrees": -25,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.21744283,
+          "anisotropy": {
+            "p05": 1.03921493,
+            "median": 1.12577721,
+            "p95": 1.20601288
+          },
+          "relative_area_scale": {
+            "p05": 0.908652829,
+            "median": 0.945220755,
+            "p95": 0.989527995
+          }
+        },
+        {
+          "latitude_degrees": -20,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.13247433,
+          "anisotropy": {
+            "p05": 1.05519219,
+            "median": 1.12414159,
+            "p95": 1.20680515
+          },
+          "relative_area_scale": {
+            "p05": 0.912578678,
+            "median": 0.945785116,
+            "p95": 0.991920587
+          }
+        },
+        {
+          "latitude_degrees": -15,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.07179677,
+          "anisotropy": {
+            "p05": 1.04813917,
+            "median": 1.14017831,
+            "p95": 1.20848494
+          },
+          "relative_area_scale": {
+            "p05": 0.911183343,
+            "median": 0.954477476,
+            "p95": 0.991556873
+          }
+        },
+        {
+          "latitude_degrees": -10,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 1.0310912,
+          "anisotropy": {
+            "p05": 1.03863051,
+            "median": 1.13956772,
+            "p95": 1.21452898
+          },
+          "relative_area_scale": {
+            "p05": 0.908581526,
+            "median": 0.957828487,
+            "p95": 0.996749472
+          }
+        },
+        {
+          "latitude_degrees": -5,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.00765427,
+          "anisotropy": {
+            "p05": 1.04352998,
+            "median": 1.14134556,
+            "p95": 1.22044465
+          },
+          "relative_area_scale": {
+            "p05": 0.910194639,
+            "median": 0.954861904,
+            "p95": 0.999996288
+          }
+        },
+        {
+          "latitude_degrees": 0,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 1,
+          "anisotropy": {
+            "p05": 1.05115989,
+            "median": 1.1297789,
+            "p95": 1.22710179
+          },
+          "relative_area_scale": {
+            "p05": 0.91138263,
+            "median": 0.947563112,
+            "p95": 1.00127339
+          }
+        },
+        {
+          "latitude_degrees": 5,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.00765427,
+          "anisotropy": {
+            "p05": 1.04352998,
+            "median": 1.14134556,
+            "p95": 1.22044465
+          },
+          "relative_area_scale": {
+            "p05": 0.910194639,
+            "median": 0.954861904,
+            "p95": 0.999996288
+          }
+        },
+        {
+          "latitude_degrees": 10,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 1.0310912,
+          "anisotropy": {
+            "p05": 1.03863051,
+            "median": 1.13956772,
+            "p95": 1.21452898
+          },
+          "relative_area_scale": {
+            "p05": 0.908581526,
+            "median": 0.957828487,
+            "p95": 0.996749472
+          }
+        },
+        {
+          "latitude_degrees": 15,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.07179677,
+          "anisotropy": {
+            "p05": 1.04813917,
+            "median": 1.14017831,
+            "p95": 1.20848494
+          },
+          "relative_area_scale": {
+            "p05": 0.911183343,
+            "median": 0.954477476,
+            "p95": 0.991556873
+          }
+        },
+        {
+          "latitude_degrees": 20,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.13247433,
+          "anisotropy": {
+            "p05": 1.05519219,
+            "median": 1.12414159,
+            "p95": 1.20680515
+          },
+          "relative_area_scale": {
+            "p05": 0.912578678,
+            "median": 0.945785116,
+            "p95": 0.991920587
+          }
+        },
+        {
+          "latitude_degrees": 25,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.21744283,
+          "anisotropy": {
+            "p05": 1.03921493,
+            "median": 1.12577721,
+            "p95": 1.20601288
+          },
+          "relative_area_scale": {
+            "p05": 0.908652829,
+            "median": 0.945220755,
+            "p95": 0.989527995
+          }
+        },
+        {
+          "latitude_degrees": 30,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.33333333,
+          "anisotropy": {
+            "p05": 1.03806217,
+            "median": 1.12937042,
+            "p95": 1.20747506
+          },
+          "relative_area_scale": {
+            "p05": 0.908589063,
+            "median": 0.947915986,
+            "p95": 0.990455076
+          }
+        },
+        {
+          "latitude_degrees": 35,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 1.4902906,
+          "anisotropy": {
+            "p05": 1.03142599,
+            "median": 1.12351568,
+            "p95": 1.21204743
+          },
+          "relative_area_scale": {
+            "p05": 0.907674718,
+            "median": 0.943847447,
+            "p95": 0.994591956
+          }
+        },
+        {
+          "latitude_degrees": 40,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 1.70408819,
+          "anisotropy": {
+            "p05": 1.04665028,
+            "median": 1.12973563,
+            "p95": 1.21487678
+          },
+          "relative_area_scale": {
+            "p05": 0.910232106,
+            "median": 0.950252509,
+            "p95": 0.99593416
+          }
+        },
+        {
+          "latitude_degrees": 45,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2,
+          "anisotropy": {
+            "p05": 1.05408207,
+            "median": 1.13393556,
+            "p95": 1.22412671
+          },
+          "relative_area_scale": {
+            "p05": 0.912261651,
+            "median": 0.951666686,
+            "p95": 0.999945863
+          }
+        },
+        {
+          "latitude_degrees": 50,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 2.42027663,
+          "anisotropy": {
+            "p05": 1.05942078,
+            "median": 1.14050973,
+            "p95": 1.22512927
+          },
+          "relative_area_scale": {
+            "p05": 0.913512135,
+            "median": 0.958061195,
+            "p95": 1.00204664
+          }
+        },
+        {
+          "latitude_degrees": 55,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 3.03960673,
+          "anisotropy": {
+            "p05": 1.05715927,
+            "median": 1.15043644,
+            "p95": 1.21468648
+          },
+          "relative_area_scale": {
+            "p05": 0.91378158,
+            "median": 0.965261536,
+            "p95": 0.996252398
+          }
+        },
+        {
+          "latitude_degrees": 60,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 4,
+          "anisotropy": {
+            "p05": 1.0375579,
+            "median": 1.13610291,
+            "p95": 1.21945507
+          },
+          "relative_area_scale": {
+            "p05": 0.90856557,
+            "median": 0.953652404,
+            "p95": 0.99716268
+          }
+        },
+        {
+          "latitude_degrees": 65,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 5.59890993,
+          "anisotropy": {
+            "p05": 1.04897471,
+            "median": 1.13757357,
+            "p95": 1.23509975
+          },
+          "relative_area_scale": {
+            "p05": 0.910884316,
+            "median": 0.950921748,
+            "p95": 1.00886576
+          }
+        },
+        {
+          "latitude_degrees": 70,
+          "accepted_count": 72,
+          "rejected_count": 0,
+          "analytic_mercator_relative_area": 8.54863217,
+          "anisotropy": {
+            "p05": 1.04387664,
+            "median": 1.12585506,
+            "p95": 1.22248891
+          },
+          "relative_area_scale": {
+            "p05": 0.909901019,
+            "median": 0.943545258,
+            "p95": 0.998166819
+          }
+        },
+        {
+          "latitude_degrees": 75,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 14.9282032,
+          "anisotropy": {
+            "p05": 1.0194756,
+            "median": 1.12181604,
+            "p95": 1.19985099
+          },
+          "relative_area_scale": {
+            "p05": 0.906000345,
+            "median": 0.945542138,
+            "p95": 0.985604389
+          }
+        },
+        {
+          "latitude_degrees": 80,
+          "accepted_count": 71,
+          "rejected_count": 1,
+          "analytic_mercator_relative_area": 33.1634375,
+          "anisotropy": {
+            "p05": 1.04154989,
+            "median": 1.13048141,
+            "p95": 1.17602205
+          },
+          "relative_area_scale": {
+            "p05": 0.909335532,
+            "median": 0.94865301,
+            "p95": 0.982132896
+          }
+        }
+      ]
+    }
+  }
+}

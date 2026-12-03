@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "node": "26.14.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "h3_js": "4.5.0",
+  "input_sha256": {
+    ".node-version": "8b63fe5b52bd454d83cf9b49e4327ffdd50378dbf5f7292e3b93c6ba13249743",
+    "client/package-lock.json": "b7ffbaea61aa0eeac3c2a783ce87b7741e34df5b3700626bec4297feb620fd38",
+    "client/src/utils/h3Cells.ts": "506a45597683b01c17aaa73db2118e78f213086b9e32a029e2ae28cf94046073",
+    "docs/manuscript/evidence/measurements.json": "39c81f32edab33da4f4548d9ed448f266db0dbbbc0aef45ebfcc0c030151c8c4"
+  },
+  "method": {
+    "reference": "Exhaustive H3 cells, enumerated across base-cell descendants, filtered by the returned geographic center under closed latitude/longitude bounds. The antimeridian window includes either side of the seam; the world includes all longitudes.",
+    "reference_hash": "SHA-256 of lexically sorted ASCII reference IDs joined by line feeds, without a trailing line feed.",
+    "production": "Deduplicated IDs reported by the existing endpoint-inclusive 11 by 11 coordinate sampler.",
+    "midpoint_control": "Experimental equal-budget 11 by 11 grid with midpoint nodes, included to expose probe-placement sensitivity.",
+    "scope": "A cell whose center falls outside a window can contain a probe within the window. Center membership and its precision or recall do not measure intersected polygons, area coverage, or runtime.",
+    "precision": "matched_centers / unique_sampled_cells; null if there are no sampled IDs.",
+    "recall": "matched_centers / center_reference_cells; null if the reference has no center."
+  },
+  "bounds_order": [
+    "north",
+    "south",
+    "east",
+    "west"
+  ],
+  "bounds_unit": "degrees",
+  "probe_evaluations_per_window_per_layer": 121,
+  "resolution_totals": [
+    {
+      "resolution": 0,
+      "h3_cells": 122
+    },
+    {
+      "resolution": 1,
+      "h3_cells": 842
+    },
+    {
+      "resolution": 2,
+      "h3_cells": 5882
+    },
+    {
+      "resolution": 3,
+      "h3_cells": 41162
+    },
+    {
+      "resolution": 4,
+      "h3_cells": 288122
+    }
+  ],
+  "windows": [
+    {
+      "id": "global",
+      "bounds": [
+        90,
+        -90,
+        180,
+        -180
+      ],
+      "layers": [
+        {
+          "resolution": 0,
+          "center_reference_cells": 122,
+          "center_reference_sha256": "dd2e7fd36d0e8e68094f5ce8ce377f1831a37e82659ec60817c696e9428d6778",
+          "production": {
+            "unique_sampled_cells": 78,
+            "matched_centers": 78,
+            "missed_reference_centers": 44,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.639344262295082
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 83,
+            "matched_centers": 83,
+            "missed_reference_centers": 39,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.680327868852459
+          }
+        },
+        {
+          "resolution": 1,
+          "center_reference_cells": 842,
+          "center_reference_sha256": "478dd55d4d4b86d299efdb8e3be44304d0a7b8aee4a53237e847a28e35cbeaac",
+          "production": {
+            "unique_sampled_cells": 92,
+            "matched_centers": 92,
+            "missed_reference_centers": 750,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.10926365795724466
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 115,
+            "matched_centers": 115,
+            "missed_reference_centers": 727,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.13657957244655583
+          }
+        },
+        {
+          "resolution": 2,
+          "center_reference_cells": 5882,
+          "center_reference_sha256": "60c359542bf24b8a7c4b1d0cff57c93eb2925ece29f04a603f9a08752c2692a9",
+          "production": {
+            "unique_sampled_cells": 92,
+            "matched_centers": 92,
+            "missed_reference_centers": 5790,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.015640938456307377
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 121,
+            "missed_reference_centers": 5761,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.020571234274056445
+          }
+        },
+        {
+          "resolution": 3,
+          "center_reference_cells": 41162,
+          "center_reference_sha256": "9f7643cd5832d925cfde0dea2e4502f2fd390a51203abfc39b96ddac2355e5e9",
+          "production": {
+            "unique_sampled_cells": 92,
+            "matched_centers": 92,
+            "missed_reference_centers": 41070,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.0022350711821583014
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 121,
+            "missed_reference_centers": 41041,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.002939604489577766
+          }
+        },
+        {
+          "resolution": 4,
+          "center_reference_cells": 288122,
+          "center_reference_sha256": "8e193bafa05b8123a8e236c6e81d7387752c044432c4ba062a37b2756c314a07",
+          "production": {
+            "unique_sampled_cells": 92,
+            "matched_centers": 92,
+            "missed_reference_centers": 288030,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.0003193091815272697
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 121,
+            "missed_reference_centers": 288001,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.0004199609887478221
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-francisco",
+      "bounds": [
+        38,
+        37.5,
+        -122,
+        -122.8
+      ],
+      "layers": [
+        {
+          "resolution": 0,
+          "center_reference_cells": 0,
+          "center_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "production": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "8029fffffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "8029fffffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          }
+        },
+        {
+          "resolution": 1,
+          "center_reference_cells": 0,
+          "center_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "production": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "81283ffffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "81283ffffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          }
+        },
+        {
+          "resolution": 2,
+          "center_reference_cells": 0,
+          "center_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "production": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "822837fffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 1,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 1,
+            "outside_center_sample_ids": [
+              "822837fffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          }
+        },
+        {
+          "resolution": 3,
+          "center_reference_cells": 0,
+          "center_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "production": {
+            "unique_sampled_cells": 3,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 3,
+            "outside_center_sample_ids": [
+              "832830fffffffff",
+              "832834fffffffff",
+              "832835fffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 3,
+            "matched_centers": 0,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 3,
+            "outside_center_sample_ids": [
+              "832830fffffffff",
+              "832834fffffffff",
+              "832835fffffffff"
+            ],
+            "precision": 0,
+            "recall": null
+          }
+        },
+        {
+          "resolution": 4,
+          "center_reference_cells": 1,
+          "center_reference_sha256": "5530fb624a906039788729041ec3f508d65336c94644f5ad39aad5f4dbb21f61",
+          "production": {
+            "unique_sampled_cells": 7,
+            "matched_centers": 1,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 6,
+            "outside_center_sample_ids": [
+              "8428301ffffffff",
+              "842830bffffffff",
+              "842830dffffffff",
+              "8428343ffffffff",
+              "8428347ffffffff",
+              "8428355ffffffff"
+            ],
+            "precision": 0.14285714285714285,
+            "recall": 1
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 7,
+            "matched_centers": 1,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 6,
+            "outside_center_sample_ids": [
+              "8428301ffffffff",
+              "842830bffffffff",
+              "842830dffffffff",
+              "8428343ffffffff",
+              "8428347ffffffff",
+              "8428355ffffffff"
+            ],
+            "precision": 0.14285714285714285,
+            "recall": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "antimeridian",
+      "bounds": [
+        10,
+        -10,
+        -170,
+        170
+      ],
+      "layers": [
+        {
+          "resolution": 0,
+          "center_reference_cells": 2,
+          "center_reference_sha256": "373373309b41f47feb771e7dcae2e3e5112846ae460b1150c7e252ba19ec623b",
+          "production": {
+            "unique_sampled_cells": 5,
+            "matched_centers": 2,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 3,
+            "outside_center_sample_ids": [
+              "805bfffffffffff",
+              "809bfffffffffff",
+              "809ffffffffffff"
+            ],
+            "precision": 0.4,
+            "recall": 1
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 5,
+            "matched_centers": 2,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 3,
+            "outside_center_sample_ids": [
+              "805bfffffffffff",
+              "809bfffffffffff",
+              "809ffffffffffff"
+            ],
+            "precision": 0.4,
+            "recall": 1
+          }
+        },
+        {
+          "resolution": 1,
+          "center_reference_cells": 10,
+          "center_reference_sha256": "27fc855a3f842b36b37efb906ce060b3af7a5ad89fcbe5121b6eae653d2f03e1",
+          "production": {
+            "unique_sampled_cells": 18,
+            "matched_centers": 10,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 8,
+            "outside_center_sample_ids": [
+              "815b7ffffffffff",
+              "815bbffffffffff",
+              "8170fffffffffff",
+              "81713ffffffffff",
+              "817f7ffffffffff",
+              "819a7ffffffffff",
+              "819abffffffffff",
+              "819ebffffffffff"
+            ],
+            "precision": 0.5555555555555556,
+            "recall": 1
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 17,
+            "matched_centers": 10,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 7,
+            "outside_center_sample_ids": [
+              "815b7ffffffffff",
+              "8170fffffffffff",
+              "81713ffffffffff",
+              "817f7ffffffffff",
+              "819a7ffffffffff",
+              "819abffffffffff",
+              "819ebffffffffff"
+            ],
+            "precision": 0.5882352941176471,
+            "recall": 1
+          }
+        },
+        {
+          "resolution": 2,
+          "center_reference_cells": 73,
+          "center_reference_sha256": "4e9554c4531138312eab3eb19106dc3b918f1455729ff1b03d39b1bbafa53d2e",
+          "production": {
+            "unique_sampled_cells": 88,
+            "matched_centers": 73,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 15,
+            "outside_center_sample_ids": [
+              "825b1ffffffffff",
+              "825b67fffffffff",
+              "825ba7fffffffff",
+              "82710ffffffffff",
+              "827117fffffffff",
+              "827ecffffffffff",
+              "827eeffffffffff",
+              "827f27fffffffff",
+              "827f37fffffffff",
+              "827f47fffffffff",
+              "829a47fffffffff",
+              "829a57fffffffff",
+              "829a8ffffffffff",
+              "829aaffffffffff",
+              "829e97fffffffff"
+            ],
+            "precision": 0.8295454545454546,
+            "recall": 1
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 76,
+            "matched_centers": 73,
+            "missed_reference_centers": 0,
+            "outside_center_samples": 3,
+            "outside_center_sample_ids": [
+              "827eeffffffffff",
+              "827f27fffffffff",
+              "827f37fffffffff"
+            ],
+            "precision": 0.9605263157894737,
+            "recall": 1
+          }
+        },
+        {
+          "resolution": 3,
+          "center_reference_cells": 499,
+          "center_reference_sha256": "9e2966581ab3d9b8047b1f51b8d19da7ccf4135411c33871add2bfaeed5b9417",
+          "production": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 98,
+            "missed_reference_centers": 401,
+            "outside_center_samples": 23,
+            "outside_center_sample_ids": [
+              "835b13fffffffff",
+              "835b46fffffffff",
+              "835b51fffffffff",
+              "835b66fffffffff",
+              "835ba5fffffffff",
+              "837005fffffffff",
+              "8370d1fffffffff",
+              "8370dafffffffff",
+              "8370f5fffffffff",
+              "83710bfffffffff",
+              "837112fffffffff",
+              "83711dfffffffff",
+              "837ecafffffffff",
+              "837eedfffffffff",
+              "837f25fffffffff",
+              "837f30fffffffff",
+              "837f46fffffffff",
+              "837f5dfffffffff",
+              "839a43fffffffff",
+              "839a4cfffffffff",
+              "839a51fffffffff",
+              "839ae5fffffffff",
+              "839e96fffffffff"
+            ],
+            "precision": 0.8099173553719008,
+            "recall": 0.1963927855711423
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 121,
+            "missed_reference_centers": 378,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.24248496993987975
+          }
+        },
+        {
+          "resolution": 4,
+          "center_reference_cells": 3497,
+          "center_reference_sha256": "f6007d6879b2b8a8049aafe593b288c7861412b103484f2ac163a6310f0bb2e4",
+          "production": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 101,
+            "missed_reference_centers": 3396,
+            "outside_center_samples": 20,
+            "outside_center_sample_ids": [
+              "845b13dffffffff",
+              "845b46dffffffff",
+              "845b515ffffffff",
+              "845b667ffffffff",
+              "845ba5dffffffff",
+              "8470237ffffffff",
+              "8470da5ffffffff",
+              "8470f51ffffffff",
+              "8471087ffffffff",
+              "8471125ffffffff",
+              "847eca9ffffffff",
+              "847eeddffffffff",
+              "847f229ffffffff",
+              "847f253ffffffff",
+              "847f305ffffffff",
+              "847f467ffffffff",
+              "847f5ddffffffff",
+              "849a4c3ffffffff",
+              "849aa87ffffffff",
+              "849af49ffffffff"
+            ],
+            "precision": 0.8347107438016529,
+            "recall": 0.028881898770374607
+          },
+          "midpoint_control": {
+            "unique_sampled_cells": 121,
+            "matched_centers": 121,
+            "missed_reference_centers": 3376,
+            "outside_center_samples": 0,
+            "outside_center_sample_ids": [],
+            "precision": 1,
+            "recall": 0.03460108664569631
+          }
+        }
+      ]
+    }
+  ]
+}

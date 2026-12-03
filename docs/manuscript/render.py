@@ -26,6 +26,8 @@ PROJECT = "h3-dymaxion"
 FIGURES = MANUSCRIPT / "figures"
 REGISTRY = FIGURES / "figure_registry.json"
 REPORTS = ("validation_report.json", "rendered_provenance.json", "manuscript_composition.json")
+MEASUREMENT_SCRIPTS = ("measure.mjs", "coverage.mjs", "distortion.mjs")
+MEASUREMENT_RECEIPTS = ("measurements.json", "coverage.json", "distortion.json")
 RESOURCE_TAG = re.compile(r'<(?:img|link|script)\b[^>]*>|<a\b[^>]*class="figure-full-size-link"[^>]*>', re.I)
 RESOURCE_ATTRIBUTE = re.compile(r'\b(src|href)="([^"]+)"')
 ARTICLE_STYLE = """<style data-h3-article-layout>
@@ -76,8 +78,7 @@ def check_sources():
         MANUSCRIPT / "preamble.md",
         MANUSCRIPT / "render.py",
         MANUSCRIPT / "zenodo-metadata.json",
-        MANUSCRIPT / "evidence/measure.mjs",
-        MANUSCRIPT / "evidence/measurements.json",
+        *(MANUSCRIPT / "evidence" / name for name in (*MEASUREMENT_SCRIPTS, *MEASUREMENT_RECEIPTS)),
         ROOT / "CITATION.cff",
         FIGURES / "generate-figures.mjs",
         REGISTRY,
@@ -162,14 +163,18 @@ def standalone_html(path, config=None, source_epoch=0):
     return RESOURCE_TAG.sub(embed_tag, text)
 
 
-def stage_measurement_evidence(source, output):
+def stage_measurement_evidence(evidence, output):
     """Give the native evidence registry its measured values and printed conversions."""
     output.mkdir(parents=True)
-    shutil.copyfile(source, output / source.name)
+    for name in MEASUREMENT_RECEIPTS:
+        shutil.copyfile(evidence / name, output / name)
+    source = evidence / "measurements.json"
     receipt = json.loads(source.read_bytes())
     grids = {route: receipt["coordinate_round_trip"][route]["grid"] for route in ("mercator", "dymaxion")}
     bounds = receipt["resolution_workloads"]
     san_francisco = next(window["bounds"] for window in bounds["windows"] if window["id"] == "san-francisco")
+    distortion_source = evidence / "distortion.json"
+    projections = json.loads(distortion_source.read_bytes())["projections"]
     display = {
         "source_sha256": digest(source),
         "round_trip_mantissas_three_significant_digits": {
@@ -183,6 +188,16 @@ def stage_measurement_evidence(source, output):
             abs(value) for name, value in zip(bounds["bounds_order"], san_francisco, strict=True)
             if name in {"east", "west"}
         ],
+        "local_distortion": {
+            "source_sha256": digest(distortion_source),
+            "metrics_three_decimal_places": {
+                route: {
+                    name: {statistic: round(value, 3) for statistic, value in values.items()}
+                    for name, values in projection["metrics"].items()
+                }
+                for route, projection in projections.items()
+            },
+        },
     }
     (output / "article-display-values.json").write_text(json.dumps(display, indent=2) + "\n", encoding="utf-8")
 
@@ -239,7 +254,7 @@ def export_edition(template, output, inputs):
         for path in sorted(figure_inputs.iterdir()):
             if path.suffix == ".png" or path.name == REGISTRY.name:
                 shutil.copyfile(path, figure_output / path.name)
-        stage_measurement_evidence(project / "docs/manuscript/evidence/measurements.json", native_output / "data")
+        stage_measurement_evidence(project / "docs/manuscript/evidence", native_output / "data")
         stages = [
             ["-m", "infrastructure.validation.cli", "markdown", str(project / "docs/manuscript")],
             ["scripts/pipeline/stage_03_render.py", "--project", f"working/{PROJECT}"],

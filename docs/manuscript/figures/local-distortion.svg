@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="735" viewBox="0 0 1200 735" role="img" aria-labelledby="title description">
+<title id="title">Local area and shape change across latitude</title>
+<desc id="description">Numerical Jacobians for Mercator and AirOcean on a common geographic point grid. Area is relative to the same projection’s admitted determinant at 0 degrees north and east. Shape anisotropy is the larger over the smaller singular value, with one indicating local conformality. The dashed Mercator models are secant squared of latitude for area and one for shape. Open dots show observed Mercator medians. AirOcean’s envelope spans its fifth through ninety-fifth percentiles over accepted longitudes, with a line for the median. Mercator 2,376 of 2,376 admitted; AirOcean 2,365 of 2,376 admitted. Excluded: 9 paired-step, 2 one-sided. AirOcean area minimum, median, and maximum: 0.905 / 0.951 / 1.023.</desc>
+<rect x="0" y="0" width="1200" height="735" fill="#ffffff" stroke="none"/>
+<text x="38" y="71" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="750" fill="#172639" text-anchor="start">Local area and shape change across latitude</text>
+<text x="40" y="112" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500" fill="#485260" text-anchor="start">Spherical east–north Jacobian · comparisons over admitted sites at each latitude</text>
+<line x1="42" y1="152" x2="74" y2="152" stroke="#485260" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="88" y="159" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#172639" text-anchor="start">Mercator model</text>
+<circle cx="308" cy="152" r="4" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<text x="325" y="159" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#172639" text-anchor="start">Mercator measured</text>
+<rect x="563" y="140" width="36" height="24" fill="#e6f3ef" stroke="none"/>
+<line x1="563" y1="152" x2="599" y2="152" stroke="#155c56" stroke-width="3"/>
+<text x="611" y="159" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#172639" text-anchor="start">AirOcean median and 5th–95th percentiles</text>
+<text x="40" y="204" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750" fill="#155c56" text-anchor="start">RELATIVE AREA · LOG SCALE</text>
+<text x="40" y="231" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="start">Normalized at 0°N, 0°E · Mercator model sec²(latitude)</text>
+<text x="91" y="551" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">0.5</text>
+<text x="91" y="511.14285714285717" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1</text>
+<text x="91" y="471.2857142857143" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">2</text>
+<text x="91" y="431.42857142857144" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">4</text>
+<text x="91" y="391.57142857142856" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">8</text>
+<text x="91" y="351.7142857142857" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">16</text>
+<text x="91" y="311.8571428571429" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">32</text>
+<text x="91" y="272" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">64</text>
+<line x1="103" y1="545" x2="570" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="505.14285714285717" x2="570" y2="505.14285714285717" stroke="#abbab8" stroke-width="1"/>
+<line x1="103" y1="465.2857142857143" x2="570" y2="465.2857142857143" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="425.42857142857144" x2="570" y2="425.42857142857144" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="385.57142857142856" x2="570" y2="385.57142857142856" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="345.7142857142857" x2="570" y2="345.7142857142857" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="305.8571428571429" x2="570" y2="305.8571428571429" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="266" x2="570" y2="266" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="103" y1="266" x2="103" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="103" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">−80°</text>
+<line x1="219.75" y1="266" x2="219.75" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="219.75" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">−40°</text>
+<line x1="336.5" y1="266" x2="336.5" y2="545" stroke="#abbab8" stroke-width="1"/>
+<text x="336.5" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">0°</text>
+<line x1="453.25" y1="266" x2="453.25" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="453.25" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">40°</text>
+<line x1="570" y1="266" x2="570" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="570" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">80°</text>
+<path d="M103.00,506.18L117.59,505.98L132.19,505.25L146.78,504.64L161.38,505.31L175.97,505.36L190.56,505.03L205.16,505.15L219.75,505.38L234.34,505.45L248.94,505.69L263.53,505.75L278.13,505.61L292.72,505.63L307.31,505.33L321.91,505.14L336.50,505.07L351.09,505.14L365.69,505.33L380.28,505.63L394.88,505.61L409.47,505.75L424.06,505.69L438.66,505.45L453.25,505.38L467.84,505.15L482.44,505.03L497.03,505.36L511.63,505.31L526.22,504.64L540.81,505.25L555.41,505.98L570.00,506.18L570.00,510.61L555.41,510.82L540.81,510.57L526.22,510.51L511.63,510.66L497.03,510.33L482.44,510.34L467.84,510.42L453.25,510.55L438.66,510.71L424.06,510.66L409.47,510.65L394.88,510.40L380.28,510.49L365.69,510.66L351.09,510.55L336.50,510.48L321.91,510.55L307.31,510.66L292.72,510.49L278.13,510.40L263.53,510.65L248.94,510.66L234.34,510.71L219.75,510.55L205.16,510.42L190.56,510.34L175.97,510.33L161.38,510.66L146.78,510.51L132.19,510.57L117.59,510.82L103.00,510.61Z" fill="#e6f3ef" stroke="none" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<path d="M103.00,303.80L117.59,349.70L132.19,381.76L146.78,406.09L161.38,425.43L175.97,441.22L190.56,454.32L205.16,465.29L219.75,474.49L234.34,482.20L248.94,488.60L263.53,493.83L278.13,497.99L292.72,501.16L307.31,503.38L321.91,504.70L336.50,505.14L351.09,504.70L365.69,503.38L380.28,501.16L394.88,497.99L409.47,493.83L424.06,488.60L438.66,482.20L453.25,474.49L467.84,465.29L482.44,454.32L497.03,441.22L511.63,425.43L526.22,406.09L540.81,381.76L555.41,349.70L570.00,303.80" fill="none" stroke="#485260" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M103.00,508.17L117.59,508.36L132.19,508.48L146.78,508.04L161.38,507.87L175.97,507.18L190.56,507.61L205.16,507.99L219.75,508.08L234.34,508.47L248.94,508.22L263.53,508.38L278.13,508.35L292.72,507.82L307.31,507.62L321.91,507.80L336.50,508.24L351.09,507.80L365.69,507.62L380.28,507.82L394.88,508.35L409.47,508.38L424.06,508.22L438.66,508.47L453.25,508.08L467.84,507.99L482.44,507.61L497.03,507.18L511.63,507.87L526.22,508.04L540.81,508.48L555.41,508.36L570.00,508.17" fill="none" stroke="#155c56" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="103" cy="303.8036371093946" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="117.59375" cy="349.70125055663425" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="132.1875" cy="381.75735512504207" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="146.78125" cy="406.0920391352951" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="161.375" cy="425.42857142857144" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="175.96875" cy="441.21659643882754" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="190.5625" cy="454.31814646759995" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="205.15625" cy="465.2857142857143" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="219.75" cy="474.49271429076674" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="234.34375" cy="482.201337723113" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="248.9375" cy="488.6006483867832" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="263.53125" cy="493.829246667606" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="278.125" cy="497.9893629544414" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="292.71875" cy="501.1558924023454" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="307.3125" cy="503.3822896325587" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="321.90625" cy="504.7043994917414" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="336.5" cy="505.14285714285717" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="351.09375" cy="504.7043994917414" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="365.6875" cy="503.3822896325587" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="380.28125" cy="501.1558924023454" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="394.875" cy="497.9893629544414" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="409.46875" cy="493.829246667606" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="424.0625" cy="488.6006483867832" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="438.65625" cy="482.201337723113" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="453.25" cy="474.49271429076674" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="467.84375" cy="465.2857142857143" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="482.4375" cy="454.31814646759995" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="497.03125" cy="441.21659643882754" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="511.625" cy="425.42857142857144" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="526.21875" cy="406.0920391352951" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="540.8125" cy="381.75735512504207" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="555.40625" cy="349.70125055663425" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="570" cy="303.8036371093946" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<text x="337" y="305" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#485260" text-anchor="middle">Mercator model at ±80°: 33.16×</text>
+<text x="620" y="204" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750" fill="#155c56" text-anchor="start">SHAPE ANISOTROPY</text>
+<text x="620" y="231" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="start">Larger ÷ smaller singular value · 1 is conformal</text>
+<text x="671" y="551" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1</text>
+<text x="671" y="495.19999999999993" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1.05</text>
+<text x="671" y="439.3999999999999" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1.1</text>
+<text x="671" y="383.60000000000014" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1.15</text>
+<text x="671" y="327.80000000000007" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1.2</text>
+<text x="671" y="272" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="end">1.25</text>
+<line x1="683" y1="545" x2="1150" y2="545" stroke="#abbab8" stroke-width="1"/>
+<line x1="683" y1="489.19999999999993" x2="1150" y2="489.19999999999993" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="683" y1="433.3999999999999" x2="1150" y2="433.3999999999999" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="683" y1="377.60000000000014" x2="1150" y2="377.60000000000014" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="683" y1="321.80000000000007" x2="1150" y2="321.80000000000007" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="683" y1="266" x2="1150" y2="266" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="683" y1="266" x2="683" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="683" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">−80°</text>
+<line x1="799.75" y1="266" x2="799.75" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="799.75" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">−40°</text>
+<line x1="916.5" y1="266" x2="916.5" y2="545" stroke="#abbab8" stroke-width="1"/>
+<text x="916.5" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">0°</text>
+<line x1="1033.25" y1="266" x2="1033.25" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1033.25" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">40°</text>
+<line x1="1150" y1="266" x2="1150" y2="545" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1150" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">80°</text>
+<path d="M683.00,348.56L697.59,321.97L712.19,296.70L726.78,282.63L741.38,300.09L755.97,305.41L770.56,293.76L785.16,294.87L799.75,305.20L814.34,308.36L828.94,313.46L843.53,315.09L858.13,314.21L872.72,312.33L887.31,305.59L901.91,298.98L916.50,291.55L931.09,298.98L945.69,305.59L960.28,312.33L974.88,314.21L989.47,315.09L1004.06,313.46L1018.66,308.36L1033.25,305.20L1047.84,294.87L1062.44,293.76L1077.03,305.41L1091.63,300.09L1106.22,282.63L1120.81,296.70L1135.41,321.97L1150.00,348.56L1150.00,498.63L1135.41,523.27L1120.81,496.03L1106.22,490.34L1091.63,503.09L1077.03,481.21L1062.44,478.69L1047.84,484.64L1033.25,492.94L1018.66,509.93L1004.06,502.52L989.47,501.24L974.88,483.41L960.28,491.28L945.69,501.89L931.09,496.42L916.50,487.91L901.91,496.42L887.31,501.89L872.72,491.28L858.13,483.41L843.53,501.24L828.94,502.52L814.34,509.93L799.75,492.94L785.16,484.64L770.56,478.69L755.97,481.21L741.38,503.09L726.78,490.34L712.19,496.03L697.59,523.27L683.00,498.63Z" fill="#e6f3ef" stroke="none" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<path d="M683.00,545.00L697.59,545.00L712.19,545.00L726.78,545.00L741.38,545.00L755.97,545.00L770.56,545.00L785.16,545.00L799.75,545.00L814.34,545.00L828.94,545.00L843.53,545.00L858.13,545.00L872.72,545.00L887.31,545.00L901.91,545.00L916.50,545.00L931.09,545.00L945.69,545.00L960.28,545.00L974.88,545.00L989.47,545.00L1004.06,545.00L1018.66,545.00L1033.25,545.00L1047.84,545.00L1062.44,545.00L1077.03,545.00L1091.63,545.00L1106.22,545.00L1120.81,545.00L1135.41,545.00L1150.00,545.00" fill="none" stroke="#485260" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M683.00,399.38L697.59,409.05L712.19,404.55L726.78,391.47L741.38,393.11L755.97,377.11L770.56,388.19L785.16,395.53L799.75,400.22L814.34,407.16L828.94,400.62L843.53,404.63L858.13,406.46L872.72,388.56L887.31,389.24L901.91,387.26L916.50,400.17L931.09,387.26L945.69,389.24L960.28,388.56L974.88,406.46L989.47,404.63L1004.06,400.62L1018.66,407.16L1033.25,400.22L1047.84,395.53L1062.44,388.19L1077.03,377.11L1091.63,393.11L1106.22,391.47L1120.81,404.55L1135.41,409.05L1150.00,399.38" fill="none" stroke="#155c56" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="683" cy="544.9954132400002" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="697.59375" cy="544.9979912000001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="712.1875" cy="544.9988951600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="726.78125" cy="544.99930808" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="741.375" cy="544.99954244" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="755.96875" cy="544.99967636" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="770.5625" cy="544.99976564" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="785.15625" cy="544.9998214400001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="799.75" cy="544.9998660800001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="814.34375" cy="544.9998995600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="828.9375" cy="544.99992188" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="843.53125" cy="544.9999330399999" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="858.125" cy="544.9999442000001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="872.71875" cy="544.9999553600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="887.3125" cy="544.9999553600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="901.90625" cy="544.9999665199999" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="916.5" cy="544.9999665199999" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="931.09375" cy="544.9999665199999" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="945.6875" cy="544.9999553600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="960.28125" cy="544.9999553600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="974.875" cy="544.9999442000001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="989.46875" cy="544.9999330399999" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1004.0625" cy="544.99992188" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1018.65625" cy="544.9998995600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1033.25" cy="544.9998660800001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1047.84375" cy="544.9998214400001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1062.4375" cy="544.99976564" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1077.03125" cy="544.99967636" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1091.625" cy="544.99954244" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1106.21875" cy="544.99930808" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1120.8125" cy="544.9988951600001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1135.40625" cy="544.9979912000001" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<circle cx="1150" cy="544.9954132400002" r="3.2" fill="#ffffff" stroke="#172639" stroke-width="2"/>
+<text x="600" y="610" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">Latitude in degrees</text>
+<rect x="40" y="632" width="1120" height="74" fill="#f8f4ea" stroke="none"/>
+<text x="56" y="662" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#172639" text-anchor="start">Mercator · 2,376 of 2,376 admitted</text>
+<text x="582" y="662" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#172639" text-anchor="start">AirOcean · 2,365 of 2,376 admitted</text>
+<text x="56" y="692" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="start">AirOcean area min / median / max: 0.905 / 0.951 / 1.023</text>
+<text x="582" y="692" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#8c2231" text-anchor="start">Excluded: 9 paired-step, 2 one-sided.</text>
+</svg>

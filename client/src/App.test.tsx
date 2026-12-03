@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { cellToLatLng } from 'h3-js';
+import { cellArea, cellToLatLng, UNITS } from 'h3-js';
 import App from './App';
+import { CellInspector } from './components/CellInspector';
+import { Map } from './components/Map';
+import { DEFAULT_MAP_STATE } from './types';
 import { sampleCellIds } from './utils/h3Cells';
 import { projectCoordinates } from './utils/projections';
 
@@ -123,5 +126,40 @@ describe('map controls and rendered layers', () => {
     expect(screen.getByLabelText('OpenStreetMap tiles')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Robinson · Mercator fallback' })).toBeInTheDocument();
     expect(screen.queryByText('10° graticule')).not.toBeInTheDocument();
+    expect(screen.queryByText('Dymaxion pieces')).not.toBeInTheDocument();
+  });
+
+  it('keeps spherical cell details together when the Dymaxion net splits an outline', async () => {
+    const splitHexagon = '801bfffffffffff';
+    const pentagon = '8009fffffffffff';
+    const format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
+    render(<Map initialState={{ ...DEFAULT_MAP_STATE, projection: 'dymaxion',
+      minResolution: 0, maxResolution: 0 }} />);
+
+    const samples = screen.getByRole('combobox', { name: 'Sample H3 index' });
+    await within(samples).findByRole('option', { name: splitHexagon });
+    fireEvent.change(samples, { target: { value: splitHexagon } });
+    expect(within(screen.getByRole('region', { name: 'Sample inspector' })).getByText('Hexagon'))
+      .toBeInTheDocument();
+    expect(screen.getByText(`${format.format(cellArea(splitHexagon, UNITS.km2))} km²`))
+      .toBeInTheDocument();
+    const net = screen.getByRole('img', { name: 'Dymaxion world map with sampled H3 cells' });
+    const pieces = net.querySelector('.dymaxion-selection')?.getAttribute('d')?.match(/Z/g)?.length;
+    expect(pieces).toBeGreaterThan(1);
+    expect(screen.getByText(`${pieces} pieces · one H3 index`)).toBeInTheDocument();
+
+    fireEvent.change(samples, { target: { value: pentagon } });
+    expect(screen.getByText('Pentagon')).toBeInTheDocument();
+    expect(screen.getByText(`${format.format(cellArea(pentagon, UNITS.km2))} km²`))
+      .toBeInTheDocument();
+  });
+
+  it('uses square metres for a small selected H3 cell', () => {
+    const cell = '8f283082800b390';
+    const expectedArea = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 })
+      .format(cellArea(cell, UNITS.m2));
+    render(<CellInspector cells={[cell]} selectedCell={cell} onSelect={vi.fn()} />);
+    expect(screen.getByText(`${expectedArea} m²`)).toBeInTheDocument();
+    expect(screen.queryByText('Dymaxion pieces')).not.toBeInTheDocument();
   });
 });

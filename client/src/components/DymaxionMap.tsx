@@ -14,7 +14,7 @@ interface DymaxionMapProps {
   maxResolution: number;
   selectedCell: string | null;
   onSelect: (id: string) => void;
-  onSamples: (cells: string[]) => void;
+  onSamples: (cells: string[], piecesByCell: ReadonlyMap<string, number>) => void;
 }
 
 export default function DymaxionMap({
@@ -28,7 +28,11 @@ export default function DymaxionMap({
     .flatMap(({ ids }) => ids)
     .map(id => ({ id, path: getDymaxionCellPath(id) }))
     .filter(cell => cell.path !== null), [minResolution, maxResolution]);
-  useEffect(() => onSamples(cells.map(({ id }) => id)), [onSamples, cells]);
+  useEffect(() => {
+    // d3 starts each clipped polygon piece with an SVG move command.
+    const piecesByCell = new Map(cells.map(({ id, path }) => [id, path?.match(/M/g)?.length ?? 0]));
+    onSamples(cells.map(({ id }) => id), piecesByCell);
+  }, [onSamples, cells]);
   const selectedPath = cells.find(({ id }) => id === selectedCell)?.path;
   const selectedCenter = selectedPath && selectedCell
     ? projectCoordinates(cellToLatLng(selectedCell), 'dymaxion')

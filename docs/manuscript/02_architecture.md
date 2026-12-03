@@ -1,4 +1,4 @@
-# Methods and coordinate contracts {#sec:architecture}
+# How the client draws an H3 cell {#sec:architecture}
 
 Geodesic discrete global grids organize cells over the Earth at multiple resolutions. H3 provides the indexing operation for this application, assigning an identifier to the cell containing a geographic position at a chosen resolution. [@sahr; @h3grid] Drawing the cell leaves the identifier intact. The application can present different sampled sets in different views because the geographic view samples the current viewport and the Dymaxion view samples a grid spanning the globe. A move event supplies geographic bounds, center, and zoom on the tiled map. Controls supply a view choice and an inclusive range of integer H3 resolutions. Sampling yields cell identifiers, and the rendering route supplies the corresponding geometry. This separates the map state, the selected H3 cells, and their displayed shapes. [@h3grid; @h3js; @source; @sampling]
 

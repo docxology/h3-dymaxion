@@ -308,6 +308,7 @@ body {
 
 .cell-details dl {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
   margin: 0.8rem 0 0;
   padding: 0.65rem 0.75rem;
@@ -327,6 +328,17 @@ body {
 .cell-details dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.cell-detail-wide {
+  grid-column: 1 / -1;
+}
+
+.cell-measurement-note {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 
 .map-sidebar :focus-visible,
