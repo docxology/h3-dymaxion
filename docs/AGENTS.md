@@ -5,3 +5,4 @@
 - Check H3 behavior against [`useH3.ts`](../client/src/hooks/useH3.ts) and coordinate order against [`projections.ts`](../client/src/utils/projections.ts). Distinguish geographic degrees, projected planar units, and Leaflet coordinate pairs.
 - Keep examples within the client’s existing build and test setup. State where commands run. The [client guide](../client/README.md) describes the supported local gates.
 - Keep manuscript sources and rendering instructions under [`manuscript/`](manuscript/README.md). Keep generated editions in the output locations documented there.
+- Follow the manuscript-specific guidance for evidence updates, edition checks, and the published release. [Manuscript contributor guide](manuscript/AGENTS.md)
