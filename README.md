@@ -17,7 +17,7 @@ Open the address printed by Vite, usually `http://localhost:5173`. The lockfile 
 
 The app opens on Mercator at latitude 0°, longitude 0°, with H3 resolutions 2–5. Pan and zoom on the tiled map, or hover over a cell to highlight its visible neighbors. Choose a resolution interval within 0–15. The controls show H3’s average hexagon area for both ends of the interval.
 
-Click or tap a rendered cell, or use **Sample resolution** and **Sample H3 index** under **Inspect a sample**. The inspector reports the cell’s resolution and center in geographic degrees. The title area counts the sample IDs rendered in the current view, and the legend marks the active selection.
+Click or tap a rendered cell, or use **Sample resolution** and **Sample H3 index** under **Inspect a sample**. The inspector reports the cell’s resolution, grid type, geographic center, and area on the H3 sphere. Dymaxion also reports how many pieces the renderer draws for that cell. The title area counts sampled IDs, and the legend marks the active selection.
 
 | Projection setting | View |
 | --- | --- |
@@ -45,7 +45,7 @@ The command runs Vitest, ESLint, and the TypeScript and Vite build. The static o
 
 ## Paper and citation
 
-[*Rendering H3 Cells on Mercator and Dymaxion Maps*](docs/manuscript/README.md) explains coordinate order, projection seams, and bounded sampling. Its [reproducible evidence](docs/README.md#reproduce-the-papers-evidence) checks numerical round trips, seam-split paths, and cell counts on defined fixtures. Use the preferred citation in [`CITATION.cff`](CITATION.cff) for the paper and the software entry for the application.
+[*Rendering H3 Cells on Mercator and Dymaxion Maps*](docs/manuscript/README.md) explains coordinate order and projection seams. Its [reproducible evidence](docs/README.md#reproduce-the-papers-evidence) tests round trips, measures local scale and anisotropy, and compares the fixed-grid sampler with an enumerated set of H3 cells whose centers lie inside each test window. Use the preferred citation in [`CITATION.cff`](CITATION.cff) for the paper and the software entry for the application.
 
 ## License
 

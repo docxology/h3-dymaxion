@@ -8,15 +8,18 @@ Start with the [project README](../README.md) to run the browser app.
 | Check coordinate conventions, sample bounds, or component behavior | [Client API reference](api/README.md) |
 | Install dependencies, test, lint, or build the client | [Client development guide](../client/README.md) |
 | Read the technical paper or build its PDF and web editions | [Manuscript and rendering guide](manuscript/README.md) |
+| Reproduce the experiments and interpret their denominators | [Measurement guide](manuscript/evidence/README.md) |
 | Cite the paper or the software | [Citation metadata](../CITATION.cff) |
 
 ## Reproduce the paper’s evidence
 
-The checked receipt records a Linux x64 run. Use that platform and the Node.js version in [`.node-version`](../.node-version) for a byte-for-byte comparison. Run from the repository root.
+The checked evidence records Linux x64 runs. Use that platform and the Node.js version in [`.node-version`](../.node-version) for byte-for-byte comparisons. Run from the repository root.
 
 ```sh
 npm --prefix client ci
 node docs/manuscript/evidence/measure.mjs --check
+node docs/manuscript/evidence/coverage.mjs --check
+node docs/manuscript/evidence/distortion.mjs --check
 ```
 
-The receipt identifies the Node.js runtime, dependency versions, and source hashes for the coordinate, clipping, and sampling checks. It records round-trip errors for named points and a fixed coordinate grid, resulting path-fragment counts for the base H3 cells, and sampled index counts in fixed geographic windows. The reported fractions compare index counts. Estimating area coverage or generalizing numerical errors beyond the fixtures calls for a separate experiment. On another platform, run the script without `--check` to inspect its JSON on standard output. [Evidence runner](manuscript/evidence/measure.mjs) · [Checked receipt](manuscript/evidence/measurements.json)
+The three receipts cover [coordinates and seam clipping](manuscript/evidence/measurements.json), [sampled center coverage](manuscript/evidence/coverage.json), and [local distortion](manuscript/evidence/distortion.json). Center coverage counts H3 identifiers against a geographic reference window. Distortion compares small displacements on the sphere with displacements in the drawing plane. Consult the measurement guide for units, boundary rules, and the scope of each result. On another platform, run the scripts without `--check` to inspect their JSON on standard output. [Measurement guide](manuscript/evidence/README.md)

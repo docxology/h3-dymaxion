@@ -23,5 +23,15 @@
     "filename": "round-trip-errors.png",
     "alt_text": "On a 2,376-point grid for each projection, AirOcean and Mercator have finite forward and inverse results. Their largest spherical angular errors stay below the check threshold. Six named results are listed separately.",
     "generated_by": "generate-figures.mjs from the tracked measurement receipt, rendered at 2x with librsvg 2.60.0"
+  },
+  "fig:center-membership": {
+    "filename": "center-membership.png",
+    "alt_text": "Production probes are compared with the exact H3 centers in three closed windows at resolutions zero through four. At resolution four the world sample finds 92 of 288,122 centers, and the antimeridian sample finds 101 of 3,497. An equal-budget midpoint grid finds 121 in each.",
+    "generated_by": "generate-figures.mjs from the tracked coverage.json receipt, rendered at 2x with librsvg 2.60.0"
+  },
+  "fig:local-distortion": {
+    "filename": "local-distortion.png",
+    "alt_text": "Mercator observed medians follow its spherical area and shape models. AirOcean medians and fifth-to-ninety-fifth percentile bands show area relative to the projection’s own equator reference and shape anisotropy by latitude. Stencil checks admit 2,365 of 2,376 AirOcean sites and all Mercator sites.",
+    "generated_by": "generate-figures.mjs from the tracked distortion.json receipt, rendered at 2x with librsvg 2.60.0"
   }
 }
