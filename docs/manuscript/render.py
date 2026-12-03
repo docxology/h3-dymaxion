@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Render validated H3-Dymaxion PDF and self-contained HTML editions."""
+
+from argparse import ArgumentParser
+from base64 import b64encode
+from hashlib import sha256
+from html import unescape
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+import json
+import mimetypes
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[2]
+MANUSCRIPT = ROOT / "docs/manuscript"
+TEMPLATE_COMMIT = "87704feae0a4490ef7dad9c931d268e8c30273c2"
+PROJECT = "h3-dymaxion"
+FIGURES = MANUSCRIPT / "figures"
+REGISTRY = FIGURES / "figure_registry.json"
+REPORTS = ("validation_report.json", "rendered_provenance.json", "manuscript_composition.json")
+RESOURCE_TAG = re.compile(r'<(?:img|link|script)\b[^>]*>|<a\b[^>]*class="figure-full-size-link"[^>]*>', re.I)
+RESOURCE_ATTRIBUTE = re.compile(r'\b(src|href)="([^"]+)"')
+
+
+def git(directory, *args):
+    return subprocess.check_output(["git", "-C", str(directory), *args], text=True, timeout=30).strip()
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def check_sources():
+    sections = sorted(MANUSCRIPT.glob("[0-9][0-9]_*.md"))
+    expected = {"01_abstract.md", "02_architecture.md", "03_verification.md", "99_references.md"}
+    if not expected <= {path.name for path in sections}:
+        raise ValueError("Missing abstract, architecture, verification, or references source")
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    text = "\n".join(path.read_text(encoding="utf-8") for path in sections)
+    figures = []
+    if not registry:
+        raise ValueError("The manuscript figure registry is empty")
+    for label, entry in registry.items():
+        name = entry["filename"]
+        if Path(name).name != name or not name.endswith(".png") or not entry["alt_text"]:
+            raise ValueError(f"Invalid manuscript figure registry entry: {label}")
+        asset = FIGURES / name
+        source = asset.with_suffix(".svg")
+        if f"](figures/{name})" not in text or "#" + label not in text:
+            raise ValueError(f"Missing registered manuscript figure or label: {label}")
+        figures += [asset, source]
+    files = [*sections, MANUSCRIPT / "config.yaml", MANUSCRIPT / "references.bib", REGISTRY, *figures]
+    if any(not path.is_file() or path.is_symlink() or not path.stat().st_size for path in files):
+        raise ValueError("Manuscript sources and figure assets must be nonempty ordinary files")
+    return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(files)}
+
+
+def standalone_html(path):
+    text = path.read_text(encoding="utf-8")
+    # Pandoc requests MathJax even for this manuscript's math-free HTML.
+    if re.search(r'<span\b[^>]*class="math\b', text):
+        raise ValueError("Standalone export encountered MathJax markup; use native MathML for that edition")
+    text = re.sub(r"<script\b[^>]*(?:data-template-mathjax-config|src=\"https://cdn\.jsdelivr\.net/npm/mathjax@)"
+                  r"[^>]*>.*?</script>", "", text, flags=re.DOTALL)
+    assets = {}
+
+    def embed_tag(match):
+        tag = match.group()
+
+        def embed(attribute):
+            name, original = attribute.groups()
+            uri = unescape(original)
+            if uri.startswith("data:"):
+                return attribute.group()
+            if urlsplit(uri).scheme:
+                raise ValueError(f"Nonlocal HTML resource: {uri}")
+            asset = (path.parent / uri).resolve()
+            if not asset.is_relative_to(path.parent.parent) or not asset.is_file():
+                raise ValueError(f"Missing or escaping HTML resource: {uri}")
+            if asset not in assets:
+                mime = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
+                assets[asset] = f"data:{mime};base64," + b64encode(asset.read_bytes()).decode("ascii")
+            return f'{name}="{assets[asset]}"'
+
+        tag = RESOURCE_ATTRIBUTE.sub(embed, tag)
+        if tag.startswith("<a "):
+            tag = tag.replace(' target="_blank"', '').replace("Open full-size", "Download full-size")
+            tag = tag.replace("<a ", "<a download ", 1)
+        return tag
+
+    return RESOURCE_TAG.sub(embed_tag, text)
+
+
+def export_edition(template, output, inputs):
+    source_commit = git(ROOT, "rev-parse", "HEAD")
+    if git(ROOT, "status", "--porcelain"):
+        raise ValueError("An exact edition requires a clean h3-dymaxion source checkout")
+    if git(template, "rev-parse", "HEAD") != TEMPLATE_COMMIT or git(template, "status", "--porcelain"):
+        raise ValueError(f"Use a clean Template checkout at {TEMPLATE_COMMIT}")
+    if output.exists() or any(output.is_relative_to(item) for item in (ROOT, template)):
+        raise ValueError("Choose a new output directory outside both source checkouts")
+
+    relative_project = Path("projects/working") / PROJECT
+    git(template, "check-ignore", str(relative_project))
+    project = template / relative_project
+    project.parent.mkdir(parents=True, exist_ok=True)
+    project.mkdir()
+    env = {
+        **os.environ,
+        "GIT_OPTIONAL_LOCKS": "0",
+        "SOURCE_DATE_EPOCH": git(ROOT, "show", "-s", "--format=%ct", source_commit),
+        "TZ": "UTC",
+    }
+    try:
+        subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(project)],
+                       check=True, timeout=60)
+        git(project, "checkout", "--quiet", "--detach", source_commit)
+        native_output = project / "output"
+        figure_output = native_output / "figures"
+        figure_output.mkdir(parents=True)
+        figure_inputs = project / "docs/manuscript/figures"
+        for path in sorted(figure_inputs.iterdir()):
+            if path.suffix == ".png" or path.name == REGISTRY.name:
+                shutil.copyfile(path, figure_output / path.name)
+        stages = [
+            ["-m", "infrastructure.validation.cli", "markdown", str(project / "docs/manuscript")],
+            ["scripts/pipeline/stage_03_render.py", "--project", f"working/{PROJECT}"],
+            ["scripts/pipeline/stage_04_validate.py", "--project", f"working/{PROJECT}"],
+        ]
+        for stage in stages:
+            subprocess.run([sys.executable, *stage], check=True, cwd=template, env=env, timeout=300)
+        if check_sources() != inputs or git(ROOT, "rev-parse", "HEAD") != source_commit or git(ROOT, "status", "--porcelain"):
+            raise ValueError("Manuscript source changed during the render")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix=".h3-dymaxion-", dir=output.parent) as temporary:
+            deliverables = Path(temporary) / "edition"
+            deliverables.mkdir()
+            shutil.copyfile(native_output / "pdf" / f"{PROJECT}_combined.pdf", deliverables / f"{PROJECT}.pdf")
+            (deliverables / f"{PROJECT}.html").write_text(standalone_html(native_output / "web/index.html"), encoding="utf-8")
+            for name in REPORTS:
+                shutil.copyfile(native_output / "reports" / name, deliverables / name)
+            receipt = {
+                "source_commit": source_commit,
+                "template_commit": TEMPLATE_COMMIT,
+                "template_lock_sha256": digest(template / "uv.lock"),
+                "source_date_epoch": int(env["SOURCE_DATE_EPOCH"]),
+                "python": sys.version.split()[0],
+                "native_tools": {
+                    tool: subprocess.check_output([tool, "--version"], text=True, timeout=10).splitlines()[0]
+                    for tool in ("pandoc", "pandoc-crossref", "xelatex", "bibtex")
+                },
+                "manuscript_inputs_sha256": inputs,
+                "native_html_sha256": digest(native_output / "web/index.html"),
+                "artifacts_sha256": {path.name: digest(path) for path in sorted(deliverables.iterdir())},
+            }
+            (deliverables / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+            deliverables.rename(output)
+    finally:
+        shutil.rmtree(project)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check manuscript inputs without Template or network")
+    parser.add_argument("--template", type=Path, help="clean scratch checkout of the pinned Template revision")
+    parser.add_argument("--output", type=Path, help="new export directory outside both checkouts")
+    args = parser.parse_args()
+    try:
+        inputs = check_sources()
+        if args.check:
+            print(f"Verified {len(inputs)} manuscript inputs")
+            return
+        if args.template is None or args.output is None:
+            parser.error("rendering requires --template and --output")
+        export_edition(args.template.resolve(), args.output.resolve(), inputs)
+        print(f"Exported PDF, standalone HTML and receipts to {args.output}")
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"Manuscript: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,58 +1,22 @@
-# React + TypeScript + Vite
+# H3 Dymaxion client
 
-Vite client for the H3-Dymaxion Map app. See the [root README](../README.md) for prerequisites,
-install, run, test and lint commands (`npm run dev`, `npm test`, `npm run lint`, `npm run build`).
+The browser app is built with Vite from [`src/main.tsx`](src/main.tsx). React renders the map and its controls, while `h3-js` computes indexes and cell boundaries.
 
-The rest of this file is the Vite template's ESLint guidance, kept because it still applies to
-`eslint.config.js`.
+Use the Node.js version pinned in [`.node-version`](../.node-version). From this directory, install the lockfile and run:
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The terminal prints the local address. The repository root delegates its `dev`, `test`, `lint`, and `build` scripts to this directory. From the root, install with `npm --prefix client ci` and run `npm run check` to execute the same three checks as CI.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command in `client/` | Result |
+| --- | --- |
+| `npm test` | Run the Vitest suite once in jsdom. |
+| `npm run test:watch` | Re-run related tests during development. |
+| `npm run lint` | Check the client with the flat ESLint config. |
+| `npm run build` | Type-check with `tsc -b` and write the static bundle to `dist/`. |
+| `npm run preview` | Serve the built bundle for local inspection. |
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+Use the [component and utility reference](../docs/api/README.md) to locate implementation boundaries and the [examples](../docs/examples/README.md) to try the app and reuse its components.
