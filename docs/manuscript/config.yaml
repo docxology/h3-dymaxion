@@ -1,11 +1,17 @@
 paper:
-  title: "Geographic coordinate contracts in the H3-Dymaxion map client"
+  title: "Rendering H3 Cells on Mercator and Dymaxion Maps"
+  subtitle: "Coordinate order, seams, and bounded sampling"
 
 authors:
-  - name: "docxology"
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    affiliations:
+      - "FractiAI"
+      - "Active Inference Institute"
 
 publication:
   repository_url: "https://github.com/docxology/h3-dymaxion"
+  doi_status: "Not assigned"
   release_status: "unreleased"
   transmission_bookends:
     enabled: false
@@ -14,10 +20,11 @@ metadata:
   language: "en"
 
 keywords:
-  - "hexagonal indexing"
-  - "coordinates"
-  - "Leaflet"
+  - "H3 discrete global grid"
+  - "Dymaxion projection"
   - "map projections"
+  - "antimeridian"
+  - "geospatial sampling"
 
 manuscript_dir: "docs/manuscript"
 
@@ -28,6 +35,10 @@ render:
     slides: false
     docx: false
     epub: false
+
+rendering:
+  section_breaks: false
+  figure_height_fraction: 0.42
 
 llm:
   reviews:

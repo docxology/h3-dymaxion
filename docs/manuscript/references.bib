@@ -39,7 +39,7 @@
   title = {{H3-Dymaxion} map component at the reviewed baseline},
   year = {2026},
   howpublished = {Versioned software source},
-  url = {https://github.com/docxology/h3-dymaxion/blob/e7e5807eb76b9a3b6feb0a60a95d3f55c3ce6c32/client/src/components/Map.tsx}
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/components/Map.tsx}
 }
 
 @misc{implementation,
@@ -47,23 +47,23 @@
   title = {{H3-Dymaxion} coordinate helpers at the reviewed baseline},
   year = {2026},
   howpublished = {Versioned software source},
-  url = {https://github.com/docxology/h3-dymaxion/blob/e7e5807eb76b9a3b6feb0a60a95d3f55c3ce6c32/client/src/utils/projections.ts}
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/utils/projections.ts}
 }
 
 @misc{checks,
   author = {{docxology}},
-  title = {{H3-Dymaxion} projection tests at the reviewed baseline},
+  title = {{H3-Dymaxion} geographic boundary and sampling tests at the reviewed baseline},
   year = {2026},
   howpublished = {Versioned software source},
-  url = {https://github.com/docxology/h3-dymaxion/blob/e7e5807eb76b9a3b6feb0a60a95d3f55c3ce6c32/client/src/utils/projections.test.ts}
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/utils/h3Cells.test.ts}
 }
 
-@misc{viewport,
+@misc{sampling,
   author = {{docxology}},
-  title = {{H3-Dymaxion} viewport sampling hook at the reviewed baseline},
+  title = {{H3-Dymaxion} bounded H3 sampler and geographic adapter at the reviewed baseline},
   year = {2026},
   howpublished = {Versioned software source},
-  url = {https://github.com/docxology/h3-dymaxion/blob/e7e5807eb76b9a3b6feb0a60a95d3f55c3ce6c32/client/src/hooks/useH3.ts}
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/utils/h3Cells.ts}
 }
 
 @misc{viewportchecks,
@@ -71,5 +71,82 @@
   title = {{H3-Dymaxion} sampling and neighborhood tests at the reviewed baseline},
   year = {2026},
   howpublished = {Versioned software source},
-  url = {https://github.com/docxology/h3-dymaxion/blob/e7e5807eb76b9a3b6feb0a60a95d3f55c3ce6c32/client/src/hooks/useH3.test.ts}
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/hooks/useH3.test.ts}
+}
+@misc{h3grid,
+  author = {{H3 contributors}},
+  title = {{H3} grid construction and resolution},
+  url = {https://h3geo.org/docs/core-library/overview/}
+}
+
+@misc{leafletcrs,
+  author = {{Leaflet contributors}},
+  title = {{Leaflet} 1.9.4 default {EPSG:3857} coordinate reference system},
+  url = {https://github.com/Leaflet/Leaflet/blob/v1.9.4/src/geo/crs/CRS.EPSG3857.js}
+}
+
+@misc{leafletmercator,
+  author = {{Leaflet contributors}},
+  title = {{Leaflet} 1.9.4 spherical Mercator projection source},
+  url = {https://github.com/Leaflet/Leaflet/blob/v1.9.4/src/geo/projection/Projection.SphericalMercator.js}
+}
+
+@misc{d3sphere,
+  author = {{D3 contributors}},
+  title = {{D3} geographic geometry and spherical polygon winding},
+  url = {https://d3js.org/d3-geo}
+}
+
+@misc{paths,
+  author = {{docxology}},
+  title = {{H3-Dymaxion} Airocean path adapter at the reviewed baseline},
+  year = {2026},
+  howpublished = {Versioned software source},
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/utils/dymaxionPaths.ts}
+}
+
+@misc{apptest,
+  author = {{docxology}},
+  title = {{H3-Dymaxion} projection switching and viewport preservation test},
+  year = {2026},
+  howpublished = {Versioned software source},
+  url = {https://github.com/docxology/h3-dymaxion/blob/4203c206859db73f39b5e5791012ef616a481ea4/client/src/App.test.tsx}
+}
+
+@article{sahr,
+  author = {Sahr, Kevin and White, Denis and Kimerling, A. Jon},
+  title = {Geodesic Discrete Global Grid Systems},
+  journal = {Cartography and Geographic Information Science},
+  year = {2003},
+  volume = {30},
+  number = {2},
+  pages = {121--134},
+  doi = {10.1559/152304003100011090}
+}
+
+@techreport{snyder1987,
+  author = {Snyder, John P.},
+  title = {Map Projections: A Working Manual},
+  institution = {United States Geological Survey},
+  type = {Professional Paper},
+  number = {1395},
+  year = {1987},
+  doi = {10.3133/pp1395}
+}
+
+@article{snyder1992,
+  author = {Snyder, John P.},
+  title = {An Equal-Area Map Projection for Polyhedral Globes},
+  journal = {Cartographica},
+  volume = {29},
+  number = {1},
+  pages = {10--21},
+  year = {1992},
+  doi = {10.3138/27h7-8k88-4882-1752}
+}
+
+@misc{fuller-institute,
+  author = {{Buckminster Fuller Institute}},
+  title = {Dymaxion Map},
+  url = {https://www.bfi.org/about-fuller/big-ideas/dymaxion-map/}
 }

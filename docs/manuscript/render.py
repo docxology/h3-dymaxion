@@ -3,11 +3,12 @@
 
 from argparse import ArgumentParser
 from base64 import b64encode
+from datetime import datetime, timezone
 from hashlib import sha256
-from html import unescape
+from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 import json
 import mimetypes
 import os
@@ -26,6 +27,18 @@ REGISTRY = FIGURES / "figure_registry.json"
 REPORTS = ("validation_report.json", "rendered_provenance.json", "manuscript_composition.json")
 RESOURCE_TAG = re.compile(r'<(?:img|link|script)\b[^>]*>|<a\b[^>]*class="figure-full-size-link"[^>]*>', re.I)
 RESOURCE_ATTRIBUTE = re.compile(r'\b(src|href)="([^"]+)"')
+ARTICLE_STYLE = """<style data-h3-article-layout>
+#title-block-header {margin: clamp(1rem, 4vw, 2rem) 0 1rem; text-align: center}
+#title-block-header .title {font-size: clamp(1.8rem, 4.4vw, 2.7rem); line-height: 1.12; margin: 0 0 .45rem; text-wrap: balance}
+#title-block-header .subtitle {font-size: clamp(1rem, 2vw, 1.2rem); margin: 0 0 .7rem}
+#title-block-header .paper-byline {margin: 0 0 .3rem}
+#title-block-header .paper-byline p {margin: .15rem 0; line-height: 1.35}
+#title-block-header .author {font-size: 1rem; font-weight: 650}
+#title-block-header .paper-affiliation, #title-block-header .paper-identifiers {font-size: .88rem}
+#title-block-header .paper-identifiers {margin: .18rem 0; line-height: 1.4}
+#title-block-header .paper-identifiers span + span::before {content: ' · '}
+#TOC {margin-top: 1.05rem}
+</style>"""
 
 
 def git(directory, *args):
@@ -55,13 +68,62 @@ def check_sources():
         if f"](figures/{name})" not in text or "#" + label not in text:
             raise ValueError(f"Missing registered manuscript figure or label: {label}")
         figures += [asset, source]
-    files = [*sections, MANUSCRIPT / "config.yaml", MANUSCRIPT / "references.bib", REGISTRY, *figures]
+    files = [
+        *sections,
+        MANUSCRIPT / "config.yaml",
+        MANUSCRIPT / "references.bib",
+        MANUSCRIPT / "preamble.md",
+        MANUSCRIPT / "render.py",
+        MANUSCRIPT / "zenodo-metadata.json",
+        MANUSCRIPT / "evidence/measure.mjs",
+        MANUSCRIPT / "evidence/measurements.json",
+        ROOT / "CITATION.cff",
+        FIGURES / "generate-figures.mjs",
+        REGISTRY,
+        *figures,
+    ]
     if any(not path.is_file() or path.is_symlink() or not path.stat().st_size for path in files):
         raise ValueError("Manuscript sources and figure assets must be nonempty ordinary files")
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(files)}
 
 
-def standalone_html(path):
+def article_header(text, config, source_epoch):
+    """Present the same visible attribution in the native standalone web edition."""
+    identifiers = []
+    bylines = []
+    for author in config["authors"]:
+        name = escape(author["name"])
+        affiliations = author.get("affiliations") or [author.get("affiliation", "")]
+        affiliation = escape(" · ".join(item for item in affiliations if item))
+        byline = f'<p class="author">{name}</p>'
+        if affiliation:
+            byline += f'<p class="paper-affiliation">{affiliation}</p>'
+        bylines.append(f'<div class="paper-byline">{byline}</div>')
+        if orcid := author.get("orcid"):
+            identifiers.append(f'<a href="https://orcid.org/{quote(orcid)}">ORCID: {escape(orcid)}</a>')
+
+    publication = config.get("publication", {})
+    if doi := publication.get("doi"):
+        identifiers.append(f'<a href="https://doi.org/{quote(doi)}">DOI: {escape(doi)}</a>')
+    elif status := publication.get("doi_status"):
+        identifiers.append(f"DOI: {escape(status)}")
+    if config.get("rendering", {}).get("include_date", True):
+        edition_date = config["paper"].get("date") or datetime.fromtimestamp(source_epoch, timezone.utc).date()
+        date = escape(str(edition_date))
+        identifiers.append(f'<time datetime="{date}">{date}</time>')
+
+    def replace_header(match):
+        header = re.sub(r'<p class="author">.*?</p>', "", match[0], flags=re.DOTALL)
+        lines = "".join(f"<span>{item}</span>" for item in identifiers)
+        return header.removesuffix("</header>") + "".join(bylines) + f'<p class="paper-identifiers">{lines}</p></header>'
+
+    text, header_count = re.subn(r'<header id="title-block-header">.*?</header>', replace_header, text, flags=re.DOTALL)
+    if header_count != 1:
+        raise ValueError("Expected one native article title block")
+    return text.replace("</head>", ARTICLE_STYLE + "\n</head>", 1)
+
+
+def standalone_html(path, config=None, source_epoch=0):
     text = path.read_text(encoding="utf-8")
     # Pandoc requests MathJax even for this manuscript's math-free HTML.
     if re.search(r'<span\b[^>]*class="math\b', text):
@@ -94,10 +156,39 @@ def standalone_html(path):
             tag = tag.replace("<a ", "<a download ", 1)
         return tag
 
+    if config is not None:
+        text = article_header(text, config, source_epoch)
     return RESOURCE_TAG.sub(embed_tag, text)
 
 
+def stage_measurement_evidence(source, output):
+    """Give the native evidence registry its measured values and printed conversions."""
+    output.mkdir(parents=True)
+    shutil.copyfile(source, output / source.name)
+    receipt = json.loads(source.read_bytes())
+    grids = {route: receipt["coordinate_round_trip"][route]["grid"] for route in ("mercator", "dymaxion")}
+    bounds = receipt["resolution_workloads"]
+    san_francisco = next(window["bounds"] for window in bounds["windows"] if window["id"] == "san-francisco")
+    display = {
+        "source_sha256": digest(source),
+        "round_trip_mantissas_three_significant_digits": {
+            route: float(f'{grid["maximum_absolute_residual"]["central_angle_degrees"]:.2e}'.split("e")[0])
+            for route, grid in grids.items()
+        },
+        "dymaxion_maximum_absolute_latitude_degrees": abs(
+            grids["dymaxion"]["worst_central_angle_point_latitude_longitude_degrees"][0]
+        ),
+        "san_francisco_longitude_degrees_west": [
+            abs(value) for name, value in zip(bounds["bounds_order"], san_francisco, strict=True)
+            if name in {"east", "west"}
+        ],
+    }
+    (output / "article-display-values.json").write_text(json.dumps(display, indent=2) + "\n", encoding="utf-8")
+
+
 def export_edition(template, output, inputs):
+    import yaml  # The pinned Template environment supplies YAML for native rendering.
+
     source_commit = git(ROOT, "rev-parse", "HEAD")
     if git(ROOT, "status", "--porcelain"):
         raise ValueError("An exact edition requires a clean h3-dymaxion source checkout")
@@ -128,6 +219,7 @@ def export_edition(template, output, inputs):
         for path in sorted(figure_inputs.iterdir()):
             if path.suffix == ".png" or path.name == REGISTRY.name:
                 shutil.copyfile(path, figure_output / path.name)
+        stage_measurement_evidence(project / "docs/manuscript/evidence/measurements.json", native_output / "data")
         stages = [
             ["-m", "infrastructure.validation.cli", "markdown", str(project / "docs/manuscript")],
             ["scripts/pipeline/stage_03_render.py", "--project", f"working/{PROJECT}"],
@@ -142,9 +234,13 @@ def export_edition(template, output, inputs):
             deliverables = Path(temporary) / "edition"
             deliverables.mkdir()
             shutil.copyfile(native_output / "pdf" / f"{PROJECT}_combined.pdf", deliverables / f"{PROJECT}.pdf")
-            (deliverables / f"{PROJECT}.html").write_text(standalone_html(native_output / "web/index.html"), encoding="utf-8")
+            config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+            rendered = standalone_html(native_output / "web/index.html", config, int(env["SOURCE_DATE_EPOCH"]))
+            (deliverables / f"{PROJECT}.html").write_text(rendered, encoding="utf-8")
             for name in REPORTS:
                 shutil.copyfile(native_output / "reports" / name, deliverables / name)
+            for path in sorted((native_output / "data").glob("*.json")):
+                shutil.copyfile(path, deliverables / path.name)
             receipt = {
                 "source_commit": source_commit,
                 "template_commit": TEMPLATE_COMMIT,

@@ -1,6 +1,6 @@
 # H3 Dymaxion Map
 
-Explore H3 cells over a world map and compare their geographic coordinates with a Dymaxion projection. The browser computes cell indexes and boundaries using H3. React provides the interface, Leaflet draws the tiled map, and d3 supplies the projected view.
+Inspect individual H3 cells on a tiled Mercator map or on a full-globe Dymaxion net. The browser computes cell indexes and boundaries with H3, then draws them with Leaflet or d3. Each selected cell has a geographic center and an H3 index that identifies it across both views.
 
 ## Getting started
 
@@ -15,7 +15,9 @@ Open the address printed by Vite, usually `http://localhost:5173`. The lockfile 
 
 ## Use the map
 
-The app opens on the Mercator view at latitude 0°, longitude 0°, with H3 resolutions 2–5. Pan or zoom to inspect the map. Hover over a cell to highlight its immediate neighbors where they are drawn. Use the resolution controls to choose any interval within 0–15. The controls show the H3 average hexagon area for each end of the interval.
+The app opens on Mercator at latitude 0°, longitude 0°, with H3 resolutions 2–5. Pan and zoom on the tiled map, or hover over a cell to highlight its visible neighbors. Choose a resolution interval within 0–15. The controls show H3’s average hexagon area for both ends of the interval.
+
+Click or tap a rendered cell, or use **Sample resolution** and **Sample H3 index** under **Inspect a sample**. The inspector reports the cell’s resolution and center in geographic degrees. The title area counts the sample IDs rendered in the current view, and the legend marks the active selection.
 
 | Projection setting | View |
 | --- | --- |
@@ -23,7 +25,7 @@ The app opens on the Mercator view at latitude 0°, longitude 0°, with H3 resol
 | Dymaxion | Full-globe Airocean SVG with the H3 grid, net outline, and graticule. Switch back to Mercator to resume the tiled viewport. |
 | Robinson | Mercator fallback. |
 
-The grid depicts sampled locations at each selected resolution. A visible gap can fall between the sampled points. Use the H3 hook for a cell lookup at a specific coordinate.
+Each resolution draws cells identified from a fixed grid of at most 121 sample points. The tiled map samples the visible geographic bounds, while Dymaxion samples the globe. The sets can differ when you switch views. Gaps reflect sampling, and the count describes the rendered sample. Use the H3 hook for a containing-cell lookup at a specific coordinate.
 
 The tiled view uses OpenStreetMap. The browser fetches map tiles at runtime. H3 cell calculations run locally, so a tile network error can leave the basemap blank while the H3 layer still renders. [Worked examples](docs/examples/README.md) · [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
 
@@ -39,8 +41,11 @@ The command runs Vitest, ESLint, and the TypeScript and Vite build. The static o
 
 - [Client development guide](client/README.md)
 - [Components, H3 helpers, and coordinate conventions](docs/api/README.md)
-- [Technical manuscript and rendering](docs/manuscript/README.md)
 - [Documentation index](docs/README.md)
+
+## Paper and citation
+
+[*Rendering H3 Cells on Mercator and Dymaxion Maps*](docs/manuscript/README.md) explains coordinate order, projection seams, and bounded sampling. Its [reproducible evidence](docs/README.md#reproduce-the-papers-evidence) checks numerical round trips, seam-split paths, and cell counts on defined fixtures. Use the preferred citation in [`CITATION.cff`](CITATION.cff) for the paper and the software entry for the application.
 
 ## License
 

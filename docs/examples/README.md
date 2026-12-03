@@ -2,12 +2,13 @@
 
 [Run the app](../../README.md#getting-started) before following the map walkthrough. The code samples belong in `client/src/` and use the existing client dependencies.
 
-## Compare the same area on two surfaces
+## Compare the tiled map and world net
 
 1. In Mercator, pan and zoom to a place you know. The preview redraws its H3 samples for the visible geographic bounds. Hover over a rendered cell to see its visible H3 neighbors.
-2. Narrow the minimum and maximum H3 resolutions to a small range, then compare a coarser and finer range. A higher H3 resolution means smaller cells. Map zoom controls the view, while H3 resolution controls the grid.
-3. Choose Dymaxion to see the full-globe Airocean net. The SVG shows its outline and graticule and can split a cell at a projection seam. The net has no tile layer or pan and zoom controls. Its samples describe the globe.
-4. Switch back to Mercator to return to the geographic viewport. The Robinson setting uses the Mercator fallback.
+2. Click or tap a drawn cell, then read its **H3 index**, **Resolution**, and **Cell center** under **Inspect a sample**. Alternatively, use the keyboard in the **Sample resolution** and **Sample H3 index** menus. The selected outline is also labeled in the map legend.
+3. Try a coarser or finer range. Map zoom changes the view, and H3 resolution sets the size of cells. If a new sample set omits the chosen index, the active selection disappears.
+4. Choose Dymaxion to see the full-globe Airocean net. Its legend identifies the net edge, 10° graticule, and sampled cells. The view samples the whole globe and uses a fixed SVG overview. A cell that crosses a projection seam can appear in several pieces with one H3 index. The **Selected center** marker makes a fine-resolution cell easier to find at this scale.
+5. Switch back to Mercator to return to the previous geographic viewport. Robinson uses the same Mercator renderer. Compare cell identities only when an index is in both drawn sample sets.
 
 A missing cell in the preview can fall between sample points. For a specific coordinate, use `getHexagon` to ask H3 for the containing cell. [H3 helper contract](../api/README.md#useh3) · [Projection conventions](../api/README.md#coordinate-conventions)
 
@@ -76,3 +77,23 @@ export function projectSanFrancisco() {
 ```
 
 For a custom polygon on the tiled Leaflet view, use `getLeafletCellBoundary` to obtain geographic vertices. For a Dymaxion polygon, use the renderer’s d3 clipping and path pipeline so a cell crossing a seam follows the unfolded net. [Projection helpers](../../client/src/utils/projections.ts)
+
+## Trace one H3 index through a seam
+
+The paper’s seam fixture `801bfffffffffff` is a resolution-0 H3 cell. Ask both surfaces for that cell’s geometry while keeping its index as the join key. Leaflet receives geographic vertices. The Dymaxion SVG path can contain multiple subpaths.
+
+```ts
+import { getDymaxionCellPath } from './utils/dymaxionPaths';
+import { getLeafletCellBoundary } from './utils/projections';
+
+export function describeSeamCell() {
+  const id = '801bfffffffffff';
+  return {
+    id,
+    geographicBoundary: getLeafletCellBoundary(id, 'mercator'),
+    dymaxionPath: getDymaxionCellPath(id),
+  };
+}
+```
+
+Recompute the fixture’s measured path fragments and sample counts with the paper’s evidence runner. [Reproduce the paper’s evidence](../README.md#reproduce-the-papers-evidence)
