@@ -11,22 +11,20 @@ function App() {
   }
 
   return (
-    <div className="map-layout">
-      <div className="map-canvas">
-        <Map
-          initialState={mapState}
-          onStateChange={({ center, zoom }) => updateState({ center, zoom })}
+    <Map
+      initialState={mapState}
+      onStateChange={({ center, zoom }) => updateState({ center, zoom })}
+      controls={
+        <MapControls
+          currentProjection={mapState.projection}
+          minResolution={mapState.minResolution}
+          maxResolution={mapState.maxResolution}
+          onProjectionChange={projection => updateState({ projection })}
+          onMinResolutionChange={minResolution => updateState({ minResolution })}
+          onMaxResolutionChange={maxResolution => updateState({ maxResolution })}
         />
-      </div>
-      <MapControls
-        currentProjection={mapState.projection}
-        minResolution={mapState.minResolution}
-        maxResolution={mapState.maxResolution}
-        onProjectionChange={projection => updateState({ projection })}
-        onMinResolutionChange={minResolution => updateState({ minResolution })}
-        onMaxResolutionChange={maxResolution => updateState({ maxResolution })}
-      />
-    </div>
+      }
+    />
   );
 }
 

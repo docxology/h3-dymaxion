@@ -1,7 +1,27 @@
 {
+  "fig:map-routes": {
+    "filename": "map-routes.png",
+    "alt_text": "A real North Atlantic H3 cell is drawn on a geographic degree grid and as two clipped pieces on the projected AirOcean net. The two panels have separate scales.",
+    "generated_by": "generate-figures.mjs from h3-js and D3 with the client AirOcean settings, rendered at 2x with librsvg 2.60.0"
+  },
   "fig:coordinate-contract": {
     "filename": "coordinate-contract.png",
-    "alt_text": "An H3 boundary vertex enters two routes. Leaflet uses latitude and longitude in geographic degrees. The Dymaxion view supplies longitude and latitude to D3 and draws the projected x and y output.",
-    "generated_by": "librsvg 2.60.0, coordinate-contract.svg rendered at 2x"
+    "alt_text": "A real H3 vertex reaches Leaflet in latitude and longitude order, and reaches D3 in longitude and latitude order. AirOcean projects the reordered point to planar x and y.",
+    "generated_by": "generate-figures.mjs from the H3 boundary and D3 projection, rendered at 2x with librsvg 2.60.0"
+  },
+  "fig:seam-paths": {
+    "filename": "seam-paths.png",
+    "alt_text": "AirOcean shows a real H3 seam-crossing cell in two positions on the net. Equal-scale enlargements show the two closed fragments with four and seven emitted vertices.",
+    "generated_by": "generate-figures.mjs from the H3 boundary and checked AirOcean path receipt, rendered at 2x with librsvg 2.60.0"
+  },
+  "fig:sampling-workloads": {
+    "filename": "sampling-workloads.png",
+    "alt_text": "Repeated cell IDs are removed from fixed probe grids in three windows. The world sample peaks at 92 unique IDs. The San Francisco and antimeridian windows reach 121 at different tested resolutions.",
+    "generated_by": "generate-figures.mjs from the tracked measurement receipt, rendered at 2x with librsvg 2.60.0"
+  },
+  "fig:round-trip-errors": {
+    "filename": "round-trip-errors.png",
+    "alt_text": "On a 2,376-point grid for each projection, AirOcean and Mercator have finite forward and inverse results. Their largest spherical angular errors stay below the check threshold. Six named results are listed separately.",
+    "generated_by": "generate-figures.mjs from the tracked measurement receipt, rendered at 2x with librsvg 2.60.0"
   }
 }

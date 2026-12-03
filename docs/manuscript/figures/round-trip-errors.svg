@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title description">
+<title id="title">How close is the round trip?</title>
+<desc id="description">Numerical round-trip check on 2376 geographic points for each route. The largest wrap-aware spherical angle residual was 6.91 × 10⁻¹¹° in AirOcean and 3.27 × 10⁻¹⁴° in Mercator. Neither route recorded a null forward or inverse result or exceeded the check threshold of 10⁻⁷ degrees. Six named points are listed separately.</desc>
+<rect x="0" y="0" width="1200" height="780" fill="#ffffff" stroke="none"/>
+<text x="38" y="71" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="750" fill="#172639" text-anchor="start">How close is the round trip?</text>
+<text x="40" y="112" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500" fill="#485260" text-anchor="start">Project [latitude, longitude] and invert. Measure the spherical angle to the input.</text>
+<text x="40" y="159" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#155c56" text-anchor="start">MAXIMUM GRID RESIDUAL</text>
+<text x="1108" y="178" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#8c2231" text-anchor="end">Check threshold</text>
+<line x1="405" y1="193" x2="405" y2="355" stroke="#abbab8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="405" y="391" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">10⁻¹⁵°</text>
+<line x1="580.75" y1="193" x2="580.75" y2="355" stroke="#abbab8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="580.75" y="391" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">10⁻¹³°</text>
+<line x1="756.5" y1="193" x2="756.5" y2="355" stroke="#abbab8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="756.5" y="391" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">10⁻¹¹°</text>
+<line x1="932.25" y1="193" x2="932.25" y2="355" stroke="#abbab8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="932.25" y="391" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">10⁻⁹°</text>
+<line x1="1108" y1="193" x2="1108" y2="355" stroke="#8c2231" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1108" y="391" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="middle">10⁻⁷°</text>
+<text x="40" y="250" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750" fill="#172639" text-anchor="start">AirOcean</text>
+<text x="212" y="248" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500" fill="#172639" text-anchor="start">6.91 × 10⁻¹¹°</text>
+<line x1="405" y1="242" x2="1108" y2="242" stroke="#abbab8" stroke-width="1"/>
+<circle cx="830.2654554992308" cy="242" r="8" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="334" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750" fill="#172639" text-anchor="start">Mercator</text>
+<text x="212" y="332" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500" fill="#172639" text-anchor="start">3.27 × 10⁻¹⁴°</text>
+<line x1="405" y1="326" x2="1108" y2="326" stroke="#abbab8" stroke-width="1"/>
+<circle cx="538.0897423403759" cy="326" r="8" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<text x="756" y="432" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#485260" text-anchor="middle">Angular error in degrees · logarithmic scale</text>
+<rect x="40" y="455" width="1120" height="56" fill="#e6f3ef" stroke="none"/>
+<text x="57" y="490" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750" fill="#172639" text-anchor="start">2,376 grid points per route · both below threshold · zero missing points</text>
+<text x="40" y="553" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#155c56" text-anchor="start">SIX NAMED POINTS · ANGULAR ERROR IN DEGREES</text>
+<text x="223" y="589" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#172639" text-anchor="start">AirOcean</text>
+<text x="394" y="589" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#172639" text-anchor="start">Mercator</text>
+<text x="792" y="589" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#172639" text-anchor="start">AirOcean</text>
+<text x="973" y="589" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#172639" text-anchor="start">Mercator</text>
+<text x="40" y="625" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">San Francisco</text>
+<text x="223" y="625" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">7.98 × 10⁻¹²°</text>
+<text x="394" y="625" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">1.12 × 10⁻¹⁴°</text>
+<line x1="40" y1="634" x2="580" y2="634" stroke="#abbab8" stroke-width="1"/>
+<text x="40" y="663" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">Quito</text>
+<text x="223" y="663" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">6.08 × 10⁻¹²°</text>
+<text x="394" y="663" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">8.60 × 10⁻¹⁵°</text>
+<line x1="40" y1="672" x2="580" y2="672" stroke="#abbab8" stroke-width="1"/>
+<text x="40" y="701" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">Tokyo</text>
+<text x="223" y="701" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">2.98 × 10⁻¹¹°</text>
+<text x="394" y="701" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">5.09 × 10⁻¹⁴°</text>
+<line x1="40" y1="710" x2="580" y2="710" stroke="#abbab8" stroke-width="1"/>
+<text x="620" y="625" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">Reykjavík</text>
+<text x="792" y="625" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">2.21 × 10⁻¹¹°</text>
+<text x="973" y="625" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">1.50 × 10⁻¹⁴°</text>
+<line x1="620" y1="634" x2="1160" y2="634" stroke="#abbab8" stroke-width="1"/>
+<text x="620" y="663" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">Cape Town</text>
+<text x="792" y="663" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">4.50 × 10⁻¹²°</text>
+<text x="973" y="663" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">2.05 × 10⁻¹⁴°</text>
+<line x1="620" y1="672" x2="1160" y2="672" stroke="#abbab8" stroke-width="1"/>
+<text x="620" y="701" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#172639" text-anchor="start">Sydney</text>
+<text x="792" y="701" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">2.46 × 10⁻¹⁴°</text>
+<text x="973" y="701" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500" fill="#172639" text-anchor="start">7.11 × 10⁻¹⁵°</text>
+<line x1="620" y1="710" x2="1160" y2="710" stroke="#abbab8" stroke-width="1"/>
+<text x="40" y="756" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#485260" text-anchor="start">The check measures coordinate consistency. Map area and distance use different tests.</text>
+</svg>
