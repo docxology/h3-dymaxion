@@ -1,36 +1,33 @@
-import { useState } from 'react'
-import { ThemeProvider, createTheme } from '@mui/material/styles'
-import CssBaseline from '@mui/material/CssBaseline'
-import { Map } from './components/Map'
-import { MapState, DEFAULT_MAP_STATE } from './types'
-
-const darkTheme = createTheme({
-  palette: {
-    mode: 'dark',
-  },
-})
+import { useState } from 'react';
+import { Map } from './components/Map';
+import { MapControls } from './components/MapControls';
+import { DEFAULT_MAP_STATE, type MapState } from './types';
 
 function App() {
-  const [mapState, setMapState] = useState<MapState>(DEFAULT_MAP_STATE)
+  const [mapState, setMapState] = useState<MapState>(DEFAULT_MAP_STATE);
 
-  const handleMapStateChange = (newState: Partial<MapState>) => {
-    setMapState(prevState => ({
-      ...prevState,
-      ...newState
-    }))
+  function updateState(newState: Partial<MapState>) {
+    setMapState(state => ({ ...state, ...newState }));
   }
 
   return (
-    <ThemeProvider theme={darkTheme}>
-      <CssBaseline />
-      <div style={{ width: '100vw', height: '100vh' }}>
+    <div className="map-layout">
+      <div className="map-canvas">
         <Map
           initialState={mapState}
-          onStateChange={handleMapStateChange}
+          onStateChange={({ center, zoom }) => updateState({ center, zoom })}
         />
       </div>
-    </ThemeProvider>
-  )
+      <MapControls
+        currentProjection={mapState.projection}
+        minResolution={mapState.minResolution}
+        maxResolution={mapState.maxResolution}
+        onProjectionChange={projection => updateState({ projection })}
+        onMinResolutionChange={minResolution => updateState({ minResolution })}
+        onMaxResolutionChange={maxResolution => updateState({ maxResolution })}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;

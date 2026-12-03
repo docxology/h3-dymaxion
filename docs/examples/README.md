@@ -1,142 +1,78 @@
-# H3-Dymaxion Examples
+# Worked examples
 
-## Basic Usage
+[Run the app](../../README.md#getting-started) before following the map walkthrough. The code samples belong in `client/src/` and use the existing client dependencies.
 
-### Setting up the Map
+## Compare the same area on two surfaces
+
+1. In Mercator, pan and zoom to a place you know. The preview redraws its H3 samples for the visible geographic bounds. Hover over a rendered cell to see its visible H3 neighbors.
+2. Narrow the minimum and maximum H3 resolutions to a small range, then compare a coarser and finer range. A higher H3 resolution means smaller cells. Map zoom controls the view, while H3 resolution controls the grid.
+3. Choose Dymaxion to see the full-globe Airocean net. The SVG shows its outline and graticule and can split a cell at a projection seam. The net has no tile layer or pan and zoom controls. Its samples describe the globe.
+4. Switch back to Mercator to return to the geographic viewport. The Robinson setting uses the Mercator fallback.
+
+A missing cell in the preview can fall between sample points. For a specific coordinate, use `getHexagon` to ask H3 for the containing cell. [H3 helper contract](../api/README.md#useh3) · [Projection conventions](../api/README.md#coordinate-conventions)
+
+## Choose a starting location
+
+In a client component, pass a geographic center and initial Leaflet zoom. This map opens at San Francisco with a small range of nearby H3 resolutions.
 
 ```tsx
-import { useState } from 'react';
 import { Map } from './components/Map';
-import { DEFAULT_MAP_STATE, MapState } from './types';
+import { DEFAULT_MAP_STATE } from './types';
+import type { MapState } from './types';
 
-function App() {
-  const [mapState, setMapState] = useState<MapState>(DEFAULT_MAP_STATE);
+const sanFrancisco: MapState = {
+  ...DEFAULT_MAP_STATE,
+  center: [37.7749, -122.4194],
+  zoom: 10,
+  minResolution: 6,
+  maxResolution: 8,
+};
 
-  const handleMapStateChange = (newState: Partial<MapState>) => {
-    setMapState(prevState => ({ ...prevState, ...newState }));
-  };
-
-  return (
-    <Map initialState={mapState} onStateChange={handleMapStateChange} />
-  );
+export default function NeighborhoodMap() {
+  return <Map initialState={sanFrancisco} />;
 }
 ```
 
-### Composing MapControls
+See the main [`App.tsx`](../../client/src/App.tsx) for how the app mounts the controls and stores their settings.
 
-`MapControls` is not mounted by `App`; render it next to `Map` (or inside the map wrapper) if you
-want the projection select and resolution range sliders:
+## Look up a cell and its neighbors
 
-```tsx
-import { useState } from 'react';
-import { Map } from './components/Map';
-import { MapControls } from './components/MapControls';
-import { DEFAULT_MAP_STATE, MapState } from './types';
-
-function App() {
-  const [mapState, setMapState] = useState<MapState>(DEFAULT_MAP_STATE);
-
-  return (
-    <>
-      <Map initialState={mapState} onStateChange={setMapState} />
-      <MapControls
-        currentProjection={mapState.projection}
-        minResolution={mapState.minResolution}
-        maxResolution={mapState.maxResolution}
-        onProjectionChange={(p) => setMapState(state => ({ ...state, projection: p }))}
-        onMinResolutionChange={(r) => setMapState(state => ({ ...state, minResolution: r }))}
-        onMaxResolutionChange={(r) => setMapState(state => ({ ...state, maxResolution: r }))}
-      />
-    </>
-  );
-}
-```
-
-### Using the H3 Hook
+This component shows how an H3 resolution change affects an exact point lookup. `setResolution` changes the hook state. The next render uses that resolution for the point and neighbor queries.
 
 ```tsx
 import { useH3 } from './hooks/useH3';
 
-function MyComponent() {
-  const { getHexagon, getHexagonsInBoundingBox, getNeighbors } = useH3(2);
-
-  // Get a single hexagon at coordinates
-  const hex = getHexagon(37.7749, -122.4194);
-
-  // Get hexagons in a bounding box
-  const hexagons = getHexagonsInBoundingBox(
-    38.0, // north
-    37.5, // south
-    -122.0, // east
-    -122.5  // west
-  );
-
-  // Get neighbors of a hexagon
-  const neighbors = getNeighbors(hex.id);
+export default function CellDetails() {
+  const { resolution, setResolution, getHexagon, getNeighbors } = useH3(6);
+  const cell = getHexagon(37.7749, -122.4194);
+  const neighbors = getNeighbors(cell.id);
 
   return (
-    // Render your component
+    <section>
+      <p>Resolution {resolution}</p>
+      <p>Cell <code>{cell.id}</code> with {neighbors.length} neighbors</p>
+      <button disabled={resolution === 15} onClick={() => setResolution(resolution + 1)}>
+        Finer cells
+      </button>
+    </section>
   );
 }
 ```
 
-### Working with Projections
+## Project coordinates for a custom drawing
 
-```tsx
-import { getProjection, projectCoordinates, unprojectCoordinates } from './utils/projections';
+Use `projectCoordinates` for drawing in a planar coordinate system. A geographic point comes back from `unprojectCoordinates` when the projection supports that position.
 
-// Project coordinates to Dymaxion projection
-const dymaxionCoords = projectCoordinates([37.7749, -122.4194], 'dymaxion');
+```ts
+import { projectCoordinates, unprojectCoordinates } from './utils/projections';
 
-// Project coordinates to Mercator projection
-const mercatorCoords = projectCoordinates([37.7749, -122.4194], 'mercator');
-
-// Unproject coordinates from Dymaxion projection
-const originalCoords = unprojectCoordinates(dymaxionCoords, 'dymaxion');
-
-// d3 projection object (rotate/scale/translate), e.g. for a custom canvas layer
-const projection = getProjection('dymaxion');
-```
-
-## Advanced Usage
-
-### Custom H3 Cell Styling
-
-```tsx
-import { Polygon } from 'react-leaflet';
-import { projectCoordinates } from '../utils/projections';
-import { H3Cell, MapProjection } from '../types';
-
-function CustomH3Layer({ cells, projection }: { cells: H3Cell[]; projection: MapProjection }) {
-  return cells.map((cell) => (
-    <Polygon
-      key={cell.id}
-      positions={cell.bounds.map(([lat, lng]) => projectCoordinates([lat, lng], projection))}
-      pathOptions={{ color: '#3388ff', weight: 1, fillOpacity: 0.2 }}
-    />
-  ));
-}
-```
-
-### Dynamic Resolution Changes
-
-```tsx
-import { useState } from 'react';
-import { useH3 } from './hooks/useH3';
-
-function DynamicResolution() {
-  const [resolution, setResolution] = useState(2);
-  const { getHexagonsInBoundingBox } = useH3(resolution);
-
-  // Increase resolution on zoom
-  const handleZoomEnd = (zoom: number) => {
-    const newResolution = Math.min(Math.floor(zoom / 2), 15);
-    setResolution(newResolution);
-    getHexagonsInBoundingBox(1, -1, 1, -1);
+export function projectSanFrancisco() {
+  const projected = projectCoordinates([37.7749, -122.4194], 'dymaxion');
+  return {
+    projected,
+    geographic: projected === null ? null : unprojectCoordinates(projected, 'dymaxion'),
   };
-
-  return (
-    // Your component JSX
-  );
 }
 ```
+
+For a custom polygon on the tiled Leaflet view, use `getLeafletCellBoundary` to obtain geographic vertices. For a Dymaxion polygon, use the renderer’s d3 clipping and path pipeline so a cell crossing a seam follows the unfolded net. [Projection helpers](../../client/src/utils/projections.ts)
