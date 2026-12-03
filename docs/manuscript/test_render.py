@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from render import article_header, stage_measurement_evidence, standalone_html
+from render import admitted_pdf_illustrations, article_header, stage_measurement_evidence, standalone_html
 
 
 class StandaloneHtmlTests(TestCase):
@@ -100,3 +100,22 @@ class MeasurementEvidenceTests(TestCase):
         self.assertEqual(display["round_trip_mantissas_three_significant_digits"], {"mercator": 3.27, "dymaxion": 6.91})
         self.assertEqual(display["dymaxion_maximum_absolute_latitude_degrees"], 30)
         self.assertEqual(display["san_francisco_longitude_degrees_west"], [122, 122.8])
+
+
+class PDFLayoutTests(TestCase):
+    def test_bounds_check_accounts_for_image_extent_outside_the_visible_page(self):
+        xml = ('<pdf2xml><page number="5" width="612" height="792">'
+               '<image left="42" top="707" width="528" height="321" />'
+               '</page></pdf2xml>')
+        with self.assertRaisesRegex(ValueError, "extends beyond page 5"):
+            admitted_pdf_illustrations(xml, 1)
+
+    def test_reports_complete_image_boxes_and_checks_the_registered_count(self):
+        xml = ('<pdf2xml><page number="1" width="612" height="792">'
+               '<image left="42" top="300" width="528" height="200" />'
+               '</page></pdf2xml>')
+        self.assertEqual(admitted_pdf_illustrations(xml, 1), [{
+            "page": 1, "page_points": [612, 792], "box_points_from_top_left": [42, 300, 570, 500],
+        }])
+        with self.assertRaisesRegex(ValueError, "Expected 2 PDF figures, found 1"):
+            admitted_pdf_illustrations(xml, 2)

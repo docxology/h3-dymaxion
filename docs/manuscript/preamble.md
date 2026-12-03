@@ -2,7 +2,7 @@
 \usepackage{graphicx}
 \usepackage[letterpaper,hmargin=0.58in,vmargin=0.54in]{geometry}
 \usepackage{microtype}
-\usepackage{flafter}
+\usepackage{float}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}
 \newtheorem{theorem}{Theorem}[section]
@@ -13,10 +13,8 @@
 \setlength{\intextsep}{0.75em plus 0.15em minus 0.15em}
 \setlength{\abovecaptionskip}{0.42em}
 \setlength{\belowcaptionskip}{0.12em}
-\renewcommand{\topfraction}{0.85}
-\renewcommand{\bottomfraction}{0.65}
-\renewcommand{\textfraction}{0.12}
-\renewcommand{\floatpagefraction}{0.80}
+% Keep each illustration and caption together after its first discussion.
+\floatplacement{figure}{H}
 \AddToHook{env/longtable/begin}{\small}
 
 % Keep the native metadata and title, while letting the abstract start below it.
