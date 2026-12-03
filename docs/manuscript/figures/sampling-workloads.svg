@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title description">
+<title id="title">Sampling stays bounded as H3 grows</title>
+<desc id="description">Three measured windows each use at most 121 probe positions per resolution. Unique H3 IDs after de-duplication are shown at selected resolutions. World: r0=78, r1=92, r2=92, r3=92, r4=92, r5=92, r6=92, r8=92, r10=92, r12=92, r15=92. San Francisco window: r0=1, r1=1, r2=1, r3=3, r4=7, r5=25, r6=111, r8=121, r10=121, r12=121, r15=121. Antimeridian window: r0=5, r1=18, r2=88, r3=121, r4=121, r5=121, r6=121, r8=121, r10=121, r12=121, r15=121. Worldwide grid counts rise from 122 at resolution 0 to 569707381193162 at resolution 15.</desc>
+<rect x="0" y="0" width="1200" height="730" fill="#ffffff" stroke="none"/>
+<text x="38" y="71" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="750" fill="#172639" text-anchor="start">Sampling stays bounded as H3 grows</text>
+<text x="40" y="112" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500" fill="#485260" text-anchor="start">121 probe positions per resolution · counts after removing duplicate H3 IDs</text>
+<text x="40" y="162" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750" fill="#155c56" text-anchor="start">UNIQUE SAMPLED IDS</text>
+<text x="40" y="206" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750" fill="#172639" text-anchor="start">World</text>
+<text x="40" y="235" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#485260" text-anchor="start">Global extent with wrapped edges</text>
+<line x1="82" y1="499" x2="370.75" y2="499" stroke="#abbab8" stroke-width="1"/>
+<text x="75" y="504" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">0</text>
+<line x1="82" y1="442.6" x2="370.75" y2="442.6" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="75" y="447.6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">30</text>
+<line x1="82" y1="386.2" x2="370.75" y2="386.2" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="75" y="391.2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">60</text>
+<line x1="82" y1="329.8" x2="370.75" y2="329.8" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="75" y="334.8" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">90</text>
+<line x1="82" y1="273.4" x2="370.75" y2="273.4" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="75" y="278.4" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">120</text>
+<text x="82" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">0</text>
+<text x="178.25" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">5</text>
+<text x="274.5" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">10</text>
+<text x="370.75" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">15</text>
+<path d="M82,352.36L101.25,326.04L120.5,326.04L139.75,326.04L159,326.04L178.25,326.04L197.5,326.04L236,326.04L274.5,326.04L313,326.04L370.75,326.04" fill="none" stroke="#155c56" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="82" cy="352.36" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="101.25" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="120.5" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="139.75" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="159" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="178.25" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="197.5" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="236" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="274.5" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="313" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="370.75" cy="326.04" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="573" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#155c56" text-anchor="start">Maximum: 92 unique IDs</text>
+<text x="418" y="206" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750" fill="#172639" text-anchor="start">San Francisco window</text>
+<text x="418" y="235" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#485260" text-anchor="start">37.5–38° N · 122.8–122° W</text>
+<line x1="460" y1="499" x2="748.75" y2="499" stroke="#abbab8" stroke-width="1"/>
+<text x="453" y="504" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">0</text>
+<line x1="460" y1="442.6" x2="748.75" y2="442.6" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="453" y="447.6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">30</text>
+<line x1="460" y1="386.2" x2="748.75" y2="386.2" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="453" y="391.2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">60</text>
+<line x1="460" y1="329.8" x2="748.75" y2="329.8" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="453" y="334.8" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">90</text>
+<line x1="460" y1="273.4" x2="748.75" y2="273.4" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="453" y="278.4" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">120</text>
+<text x="460" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">0</text>
+<text x="556.25" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">5</text>
+<text x="652.5" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">10</text>
+<text x="748.75" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">15</text>
+<path d="M460,497.12L479.25,497.12L498.5,497.12L517.75,493.36L537,485.84L556.25,452L575.5,290.32000000000005L614,271.52L652.5,271.52L691,271.52L748.75,271.52" fill="none" stroke="#155c56" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="460" cy="497.12" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="479.25" cy="497.12" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="498.5" cy="497.12" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="517.75" cy="493.36" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="537" cy="485.84" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="556.25" cy="452" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="575.5" cy="290.32000000000005" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="614" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="652.5" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="691" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="748.75" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<text x="418" y="573" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#155c56" text-anchor="start">First tested with 121 IDs: r8</text>
+<text x="796" y="206" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750" fill="#172639" text-anchor="start">Antimeridian window</text>
+<text x="796" y="235" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#485260" text-anchor="start">10° S–10° N · 170° E to 170° W</text>
+<line x1="838" y1="499" x2="1126.75" y2="499" stroke="#abbab8" stroke-width="1"/>
+<text x="831" y="504" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">0</text>
+<line x1="838" y1="442.6" x2="1126.75" y2="442.6" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="831" y="447.6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">30</text>
+<line x1="838" y1="386.2" x2="1126.75" y2="386.2" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="831" y="391.2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">60</text>
+<line x1="838" y1="329.8" x2="1126.75" y2="329.8" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="831" y="334.8" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">90</text>
+<line x1="838" y1="273.4" x2="1126.75" y2="273.4" stroke="#abbab8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="831" y="278.4" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500" fill="#485260" text-anchor="end">120</text>
+<text x="838" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">0</text>
+<text x="934.25" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">5</text>
+<text x="1030.5" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">10</text>
+<text x="1126.75" y="531" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#485260" text-anchor="middle">15</text>
+<path d="M838,489.6L857.25,465.16L876.5,333.56L895.75,271.52L915,271.52L934.25,271.52L953.5,271.52L992,271.52L1030.5,271.52L1069,271.52L1126.75,271.52" fill="none" stroke="#155c56" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="838" cy="489.6" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="857.25" cy="465.16" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="876.5" cy="333.56" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="895.75" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="915" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="934.25" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="953.5" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="992" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1030.5" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1069" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1126.75" cy="271.52" r="4.4" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+<text x="796" y="573" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#155c56" text-anchor="start">First tested with 121 IDs: r3</text>
+<text x="600" y="608" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500" fill="#485260" text-anchor="middle">H3 resolution · dots mark measured levels</text>
+<rect x="40" y="632" width="1120" height="68" fill="#e6f3ef" stroke="none"/>
+<text x="55" y="661" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750" fill="#155c56" text-anchor="start">WORLDWIDE H3 CELL COUNT</text>
+<text x="55" y="686" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500" fill="#172639" text-anchor="start">122 at r0 → 569,707,381,193,162 at r15. These are grid totals.</text>
+</svg>

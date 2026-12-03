@@ -1,13 +1,36 @@
 """Focused tests for packaging the Template HTML output."""
 
+from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from render import standalone_html
+from render import admitted_pdf_illustrations, article_header, stage_measurement_evidence, standalone_html
 
 
 class StandaloneHtmlTests(TestCase):
+    def test_renders_attribution_without_rewriting_author_metadata(self):
+        template = (
+            '<head><meta name="author" content="Researcher Name" /></head>'
+            '<header id="title-block-header"><h1 class="title">Title</h1>'
+            '<p class="author">Researcher Name</p></header>'
+        )
+        configuration = {
+            "paper": {},
+            "authors": [{"name": "Researcher Name", "affiliations": ["Institute A", "Lab & B"],
+                         "orcid": "0000-0000-0000-0000"}],
+            "publication": {"doi_status": "Not assigned"},
+        }
+        result = article_header(template, configuration, 0)
+        self.assertIn('<meta name="author" content="Researcher Name" />', result)
+        self.assertEqual(result.count('<p class="author">Researcher Name</p>'), 1)
+        self.assertIn("Institute A · Lab &amp; B", result)
+        self.assertIn('href="https://orcid.org/0000-0000-0000-0000"', result)
+        self.assertIn("DOI: Not assigned", result)
+        self.assertNotIn("https://doi.org/", result)
+        self.assertIn('<time datetime="1970-01-01">1970-01-01</time>', result)
+
     def test_embeds_the_native_figure_and_preserves_reader_links(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -47,3 +70,52 @@ class StandaloneHtmlTests(TestCase):
             page.write_text('<img src="missing.png">', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Missing or escaping HTML resource"):
                 standalone_html(page)
+
+
+class MeasurementEvidenceTests(TestCase):
+    def test_native_evidence_binds_rounded_mantissas_and_unsigned_directions(self):
+        measurement = {
+            "coordinate_round_trip": {
+                "mercator": {"grid": {"maximum_absolute_residual": {"central_angle_degrees": 3.2714e-14}}},
+                "dymaxion": {"grid": {
+                    "maximum_absolute_residual": {"central_angle_degrees": 6.90933e-11},
+                    "worst_central_angle_point_latitude_longitude_degrees": [-30, 102.5],
+                }},
+            },
+            "resolution_workloads": {
+                "bounds_order": ["north", "south", "east", "west"],
+                "windows": [{"id": "san-francisco", "bounds": [38, 37.5, -122, -122.8]}],
+            },
+        }
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "measurements.json"
+            raw = json.dumps(measurement).encode()
+            source.write_bytes(raw)
+            output = root / "data"
+            stage_measurement_evidence(source, output)
+            self.assertEqual((output / source.name).read_bytes(), raw)
+            display = json.loads((output / "article-display-values.json").read_bytes())
+        self.assertEqual(display["source_sha256"], sha256(raw).hexdigest())
+        self.assertEqual(display["round_trip_mantissas_three_significant_digits"], {"mercator": 3.27, "dymaxion": 6.91})
+        self.assertEqual(display["dymaxion_maximum_absolute_latitude_degrees"], 30)
+        self.assertEqual(display["san_francisco_longitude_degrees_west"], [122, 122.8])
+
+
+class PDFLayoutTests(TestCase):
+    def test_bounds_check_accounts_for_image_extent_outside_the_visible_page(self):
+        xml = ('<pdf2xml><page number="5" width="612" height="792">'
+               '<image left="42" top="707" width="528" height="321" />'
+               '</page></pdf2xml>')
+        with self.assertRaisesRegex(ValueError, "extends beyond page 5"):
+            admitted_pdf_illustrations(xml, 1)
+
+    def test_reports_complete_image_boxes_and_checks_the_registered_count(self):
+        xml = ('<pdf2xml><page number="1" width="612" height="792">'
+               '<image left="42" top="300" width="528" height="200" />'
+               '</page></pdf2xml>')
+        self.assertEqual(admitted_pdf_illustrations(xml, 1), [{
+            "page": 1, "page_points": [612, 792], "box_points_from_top_left": [42, 300, 570, 500],
+        }])
+        with self.assertRaisesRegex(ValueError, "Expected 2 PDF figures, found 1"):
+            admitted_pdf_illustrations(xml, 2)

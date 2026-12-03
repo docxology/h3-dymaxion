@@ -25,7 +25,8 @@ export function MapControls({
   onMaxResolutionChange,
 }: MapControlsProps) {
   return (
-    <aside aria-label="Map controls" className="map-controls">
+    <section aria-label="Map controls" className="map-controls">
+      <h2>Map settings</h2>
       <label htmlFor="map-projection">Map projection</label>
       <select
         id="map-projection"
@@ -66,6 +67,6 @@ export function MapControls({
         />
         <p id="max-area">Average hexagon area {describeAverageArea(maxResolution)}</p>
       </div>
-    </aside>
+    </section>
   );
 }

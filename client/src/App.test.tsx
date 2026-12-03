@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { cellToLatLng } from 'h3-js';
 import App from './App';
 import { sampleCellIds } from './utils/h3Cells';
+import { projectCoordinates } from './utils/projections';
 
 const leaflet = vi.hoisted(() => ({
   center: { lat: 0, lng: 0 },
@@ -62,6 +64,8 @@ describe('map controls and rendered layers', () => {
     const expectedCount = sampleCellIds([2, -1, 43, 40], 3).length
       + sampleCellIds([2, -1, 43, 40], 4).length;
     expect(within(map).getAllByTestId('leaflet-cell')).toHaveLength(expectedCount);
+    expect(screen.getByRole('status')).toHaveTextContent(`${expectedCount} sampled cells`);
+    expect(screen.getByRole('heading', { name: 'Mercator' })).toBeInTheDocument();
     const westmost = within(map).getAllByTestId('leaflet-cell')[0];
     const positions: [number, number][] = JSON.parse(westmost.getAttribute('data-positions') ?? '[]');
     expect(positions[0][0]).toBeGreaterThan(-3);
@@ -78,11 +82,46 @@ describe('map controls and rendered layers', () => {
     const dymaxion = await screen.findByRole('img', { name: 'Dymaxion world map with sampled H3 cells' });
     expect(screen.queryByLabelText('OpenStreetMap tiles')).toBeNull();
     expect(dymaxion.querySelectorAll('.dymaxion-cells path').length).toBeGreaterThan(0);
+    const paths = dymaxion.querySelectorAll('.dymaxion-cells path');
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(`${paths.length} sampled cells`));
+    expect(screen.getByText('10° graticule')).toBeInTheDocument();
+    expect(screen.getByText('Cells come from a fixed grid of sample points at each resolution. Gaps are expected.'))
+      .toBeInTheDocument();
+
+    const resolution = screen.getByRole('combobox', { name: 'Sample resolution' });
+    const sample = screen.getByRole('combobox', { name: 'Sample H3 index' });
+    expect(within(resolution).getAllByRole('option').map(option => option.textContent)).toEqual(['3', '4']);
+    fireEvent.change(resolution, { target: { value: '4' } });
+    const choice = within(sample).getAllByRole<HTMLOptionElement>('option')[1];
+    expect(within(sample).getAllByRole('option').length).toBeLessThanOrEqual(122);
+    fireEvent.change(sample, { target: { value: choice.value } });
+    expect(screen.getByText('Cell center')).toBeInTheDocument();
+    expect(screen.getByText('Selected outline')).toBeInTheDocument();
+    expect(screen.getByText('Selected center')).toBeInTheDocument();
+    const center = dymaxion.querySelector('.dymaxion-selection-center');
+    const projected = projectCoordinates(cellToLatLng(choice.value), 'dymaxion');
+    expect(center).toHaveAttribute('cx', String(projected?.[0]));
+    expect(center).toHaveAttribute('cy', String(projected?.[1]));
+    expect(dymaxion.querySelector('.dymaxion-selection')).toBeInTheDocument();
+
+    fireEvent.change(resolution, { target: { value: '3' } });
+    expect(sample).toHaveValue('');
+    expect(screen.queryByText('Cell center')).not.toBeInTheDocument();
+    expect(dymaxion.querySelector('.dymaxion-selection')).not.toBeInTheDocument();
+    expect(dymaxion.querySelector('.dymaxion-selection-center')).not.toBeInTheDocument();
+
+    fireEvent.click(paths[0]);
+    expect(screen.getByText('Cell center')).toBeInTheDocument();
+    expect(resolution).toHaveValue('3');
+    expect(dymaxion.querySelector('.dymaxion-selection')).toBeInTheDocument();
 
     chooseProjection('robinson');
     const restored = await screen.findByRole('region', { name: 'Tiled map' });
     expect(restored).toHaveAttribute('data-center', '1,41');
     expect(restored).toHaveAttribute('data-zoom', '4');
     expect(screen.getByLabelText('OpenStreetMap tiles')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Robinson · Mercator fallback' })).toBeInTheDocument();
+    expect(screen.queryByText('10° graticule')).not.toBeInTheDocument();
   });
 });
