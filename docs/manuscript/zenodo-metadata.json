@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Rendering H3 Cells on Mercator and Dymaxion Maps",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "creators": [
+      {
+        "name": "Friedman, Daniel Ari",
+        "orcid": "0000-0001-6232-9096",
+        "affiliation": "FractiAI, Active Inference Institute"
+      }
+    ],
+    "description": "<p>H3-Dymaxion is an interactive map for comparing the same H3 cell geometry on a tiled Mercator map and a seam-clipped Dymaxion net. This technical manuscript specifies the coordinate interfaces, measures geographic round-trip residuals, shows how clipping splits individual cell rings, and characterizes the output of the bounded sampler across resolution levels and viewports.</p>",
+    "keywords": [
+      "H3 discrete global grid",
+      "Dymaxion projection",
+      "map projections",
+      "antimeridian",
+      "geospatial sampling"
+    ],
+    "language": "eng",
+    "access_right": "open",
+    "license": "mit",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/docxology/h3-dymaxion",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

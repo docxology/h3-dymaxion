@@ -17,13 +17,17 @@ The components and helpers live in the Vite client. Import them from files under
 
 ### `Map`
 
-Pass a `MapState` as `initialState`. It selects the initial geographic center and zoom, a projection, and the lower and upper H3 resolutions to draw. `DEFAULT_MAP_STATE` starts at `[0, 0]`, Leaflet zoom 2, and H3 resolutions 2–5 with Mercator. The range determines the H3 layers the renderer may draw. Zoom describes the view independently of H3 resolution.
+Pass a `MapState` as `initialState`. It selects the initial geographic center and zoom, a projection, and the lower and upper H3 resolutions to draw. `DEFAULT_MAP_STATE` starts at `[0, 0]`, Leaflet zoom 2, and H3 resolutions 2–5 with Mercator. The range determines the sampled H3 layers. Zoom describes the geographic view independently of H3 resolution. Pass optional `controls` as a React node to place custom controls above the sample inspector in the sidebar.
 
 The optional `onStateChange` callback reports the new geographic center and zoom on Leaflet's `moveend` event. The app stores that view so it can restore it after a round trip to Dymaxion. The tiled Mercator and Robinson views request OpenStreetMap tiles. The Dymaxion view renders a full-globe SVG with a net outline, a graticule, and H3 cells. Its d3 stream handles clipping at the projection seams. H3 indexes and polygon boundaries are generated locally in both views. [Map component](../../client/src/components/Map.tsx) · [Dymaxion paths](../../client/src/utils/dymaxionPaths.ts)
 
 ### `MapControls`
 
 The app mounts the projection selector and the two resolution controls. The parent owns state. When composing the control separately, pass the selected projection, lower and upper H3 resolutions, and their change handlers. Use integer resolution values in the supported range, with the minimum no greater than the maximum. The displayed area is the average hexagon area from H3 in square kilometres or square metres. [Map controls](../../client/src/components/MapControls.tsx) · [Application composition](../../client/src/App.tsx)
+
+### `CellInspector`
+
+The map passes the rendered H3 indexes to the inspector. A reader selects an active resolution, then chooses one of that layer’s indexes. The other controls on the map update the sample set. The current selection and its geographic center appear when the index is in that set. The inspector offers at most 16 resolution options and at most 121 index options at one resolution. [Inspector](../../client/src/components/CellInspector.tsx) · [Sampling implementation](../../client/src/utils/h3Cells.ts)
 
 ## Hooks
 
@@ -37,7 +41,9 @@ The app mounts the projection selector and the two resolution controls. The pare
 | `getHexagonsInBoundingBox(north, south, east, west)` | Returns unique cells containing sampled coordinates. The bounds can cross the antimeridian. The result covers up to 11 positions per axis, including its endpoints, at the current resolution. |
 | `getNeighbors(id)` | Returns the cells in the radius-one H3 disk around `id`, excluding the center cell. |
 
-The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized box yields one sample. The bounds sampler wraps longitude for H3 and deduplicates the resulting cell IDs. If you reuse the hook, call the setter when the resolution changes. The initial resolution is used at mount. [Hook source](../../client/src/hooks/useH3.ts) · [Hook tests](../../client/src/hooks/useH3.test.ts)
+The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized extent yields one sample. The bounds sampler intersects the latitude interval with −90° to 90°, wraps longitude for H3, and deduplicates indexes within each layer. When east is smaller than west, the longitude interval crosses the antimeridian. The returned set contains the cells that hold at least one sample point. Other cells intersecting the extent can fall between samples. These counts reflect sampled indexes. The displayed H3 area summarizes the resolution independently.
+
+When reusing the hook, call the setter when the resolution changes. The initial resolution is used at mount. [Hook source](../../client/src/hooks/useH3.ts) · [Hook tests](../../client/src/hooks/useH3.test.ts) · [Sampling tests](../../client/src/utils/h3Cells.test.ts)
 
 ## Utilities
 
@@ -47,4 +53,4 @@ The map samples each selected resolution separately, with at most 121 distinct c
 
 `mercator` applies the Mercator projection. `dymaxion` selects the Airocean projection. `robinson` uses the Mercator fallback.
 
-`getLeafletCellBoundary(cellId, projection, referenceLongitude?)` supplies geographic vertices for Mercator and Robinson. The optional reference longitude places the polygon near the current world copy as the view crosses the antimeridian. For Dymaxion, use the SVG surface’s d3 path pipeline. [Projection helpers](../../client/src/utils/projections.ts) · [Projection tests](../../client/src/utils/projections.test.ts)
+`getLeafletCellBoundary(cellId, projection, referenceLongitude?)` supplies geographic vertices for Mercator and Robinson. The optional reference longitude places the polygon near the current world copy as the view crosses the antimeridian. Use `getDymaxionCellPath(cellId)` to construct SVG paths. The d3 stream takes geographic polygon rings and can return several path fragments for a cell cut by a seam. All fragments keep the same H3 index. [Projection helpers](../../client/src/utils/projections.ts) · [Dymaxion paths](../../client/src/utils/dymaxionPaths.ts) · [Projection tests](../../client/src/utils/projections.test.ts)

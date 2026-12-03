@@ -1,28 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
-  <title id="title">One H3 boundary, two rendering routes</title>
-  <desc id="description">H3 emits a boundary as latitude and longitude in degrees. Leaflet's geographic route keeps that order. The Dymaxion route reverses the degree pair for D3, which produces planar x and y coordinates. The planar view draws those coordinates directly.</desc>
-  <rect width="1120" height="620" rx="18" fill="#f2f6f8"/>
-  <rect x="28" y="28" width="1064" height="124" rx="12" fill="#13283a"/>
-  <g font-family="DejaVu Sans, sans-serif" text-anchor="start">
-    <text x="60" y="70" fill="#b1ded8" font-size="19" font-weight="700" letter-spacing="2">COORDINATE CONTRACT</text>
-    <text x="60" y="124" fill="#fff" font-size="38" font-weight="700">One H3 boundary, two rendering routes</text>
-    <text x="60" y="203" fill="#17384a" font-size="24" font-weight="700">H3 boundary vertex</text>
-    <text x="1060" y="203" fill="#255d65" font-size="22" font-weight="700" text-anchor="end">Illustrative vertex in degrees</text>
-    <rect x="60" y="221" width="1000" height="56" rx="8" fill="#dcebe9"/>
-    <text x="86" y="258" fill="#13283a" font-family="DejaVu Sans Mono, monospace" font-size="28">[latitude, longitude]  →  [37.78, −122.42]</text>
-    <path d="M560 277V303H300V327M560 303H820V327" fill="none" stroke="#255d65" stroke-width="3"/>
-    <path d="M293 321L300 331L307 321M813 321L820 331L827 321" fill="none" stroke="#255d65" stroke-width="3"/>
-    <rect x="60" y="336" width="480" height="200" rx="10" fill="#fff" stroke="#91b7b9" stroke-width="2"/>
-    <rect x="580" y="336" width="480" height="200" rx="10" fill="#fff" stroke="#91b7b9" stroke-width="2"/>
-    <text x="84" y="378" fill="#255d65" font-size="19" font-weight="700" letter-spacing="1.2">GEOGRAPHIC MAP</text>
-    <text x="604" y="378" fill="#255d65" font-size="19" font-weight="700" letter-spacing="1.2">DYMAXION VIEW</text>
-    <path d="M84 394H516M604 394H1036" stroke="#b5c9cd" stroke-width="2"/>
-    <text x="84" y="434" fill="#13283a" font-family="DejaVu Sans Mono, monospace" font-size="24">[latitude, longitude]</text>
-    <text x="604" y="434" fill="#13283a" font-family="DejaVu Sans Mono, monospace" font-size="24">[longitude, latitude]</text>
-    <text x="84" y="476" fill="#17384a" font-size="21">Leaflet takes geographic degrees</text>
-    <text x="604" y="476" fill="#17384a" font-size="21">D3 takes geographic degrees</text>
-    <text x="84" y="510" fill="#17384a" font-size="21">The map projects them to the screen</text>
-    <text x="604" y="510" fill="#17384a" font-size="21">The view draws its planar [x, y] output</text>
-    <text x="560" y="580" fill="#17384a" font-size="21" font-weight="700" text-anchor="middle">Rendering can change the shape. The H3 cell identity stays the same.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+<title id="title">Track order and units through both routes</title>
+<desc id="description">One checked vertex of 801bfffffffffff illustrates the coordinate contracts. H3 and Leaflet use [61.33082°, -51.55008°] in latitude and longitude order. D3 takes [-51.55008°, 61.33082°] in longitude and latitude order. Direct AirOcean projection maps the vertex to [507.592, 198.533] in projected units. D3 path streaming clips complete spherical rings. This one point is shown before streaming clipping.</desc>
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff" stroke="none"/>
+<text x="38" y="71" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="750" fill="#172639" text-anchor="start">Track order and units through both routes</text>
+<text x="40" y="112" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500" fill="#485260" text-anchor="start">Working vertex from H3 801bfffffffffff. Labels show rounded values.</text>
+<rect x="40" y="148" width="1120" height="124" fill="#172639" stroke="none"/>
+<text x="64" y="191" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750" fill="#e6f3ef" text-anchor="start">H3 BOUNDARY VERTEX</text>
+<text x="64" y="240" font-family="DejaVu Sans Mono, monospace" font-size="36" font-weight="750" fill="#ffffff" text-anchor="start">[61.33082°, -51.55008°]</text>
+<text x="626" y="235" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500" fill="#e6f3ef" text-anchor="start">[latitude, longitude] in degrees</text>
+<line x1="600" y1="272" x2="600" y2="300" stroke="#155c56" stroke-width="3"/>
+<line x1="310" y1="300" x2="890" y2="300" stroke="#155c56" stroke-width="3"/>
+<line x1="310" y1="300" x2="310" y2="324" stroke="#155c56" stroke-width="3"/>
+<line x1="890" y1="300" x2="890" y2="324" stroke="#155c56" stroke-width="3"/>
+<rect x="40" y="325" width="540" height="243" fill="#f8f4ea" stroke="#abbab8"/>
+<rect x="620" y="325" width="540" height="243" fill="#e6f3ef" stroke="#abbab8"/>
+<text x="65" y="374" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750" fill="#155c56" text-anchor="start">LEAFLET · KEEP GEOGRAPHIC ORDER</text>
+<text x="65" y="422" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="750" fill="#172639" text-anchor="start">[61.33082°, -51.55008°]</text>
+<text x="65" y="478" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500" fill="#172639" text-anchor="start">Give the map a geographic polygon.</text>
+<text x="65" y="518" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500" fill="#485260" text-anchor="start">Choose the nearby wrapped world copy.</text>
+<text x="645" y="374" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750" fill="#155c56" text-anchor="start">D3 · SUPPLY GEOJSON ORDER</text>
+<text x="645" y="422" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="750" fill="#172639" text-anchor="start">[-51.55008°, 61.33082°]</text>
+<text x="645" y="470" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500" fill="#172639" text-anchor="start">AirOcean vertex projection gives</text>
+<text x="645" y="530" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="750" fill="#172639" text-anchor="start">[507.592, 198.533]</text>
+<text x="992" y="529" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500" fill="#485260" text-anchor="start">[x, y]</text>
+<text x="40" y="610" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500" fill="#485260" text-anchor="start">The D3 path stream clips and resamples the complete spherical ring.</text>
 </svg>

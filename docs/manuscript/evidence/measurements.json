@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "node": "26.14.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "packages": {
+    "h3-js": "4.5.0",
+    "d3-geo": "3.1.2",
+    "d3-geo-polygon": "2.1.0"
+  },
+  "input_sha256": {
+    "client/package-lock.json": "b7ffbaea61aa0eeac3c2a783ce87b7741e34df5b3700626bec4297feb620fd38",
+    "client/src/utils/h3Cells.ts": "506a45597683b01c17aaa73db2118e78f213086b9e32a029e2ae28cf94046073",
+    "client/src/utils/dymaxionPaths.ts": "0566016c3171e597eb810f2822fecf72bf16d447c0b0eb66409f21634c2fd664",
+    "client/src/utils/projections.ts": "290e8fb4580fb0759785d073625f5e142b2d2abb2b9f7ffe4ebb4a5b8c926621"
+  },
+  "coordinate_round_trip": {
+    "method": "Forward then inverse on the helper coordinates, with a wrap-aware spherical central angle. This tests numerical self-consistency, not area or metric distortion.",
+    "grid_degrees": {
+      "latitudes": [
+        -80,
+        80,
+        5
+      ],
+      "longitudes": [
+        -177.5,
+        177.5,
+        5
+      ]
+    },
+    "grid_order": "inclusive start, inclusive end, step",
+    "central_angle_threshold_degrees": 1e-7,
+    "dymaxion": {
+      "named_locations": [
+        {
+          "id": "san-francisco",
+          "latitude_longitude_degrees": [
+            37.7749,
+            -122.4194
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 7.9775913e-12
+        },
+        {
+          "id": "quito",
+          "latitude_longitude_degrees": [
+            -0.1807,
+            -78.4678
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 6.0763211e-12
+        },
+        {
+          "id": "tokyo",
+          "latitude_longitude_degrees": [
+            35.6762,
+            139.6503
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 2.9841163e-11
+        },
+        {
+          "id": "reykjavik",
+          "latitude_longitude_degrees": [
+            64.1466,
+            -21.9426
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 2.2067898e-11
+        },
+        {
+          "id": "cape-town",
+          "latitude_longitude_degrees": [
+            -33.9249,
+            18.4241
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 4.4958812e-12
+        },
+        {
+          "id": "sydney",
+          "latitude_longitude_degrees": [
+            -33.8688,
+            151.2093
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 2.4645481e-14
+        }
+      ],
+      "grid": {
+        "count": 2376,
+        "null_forward_count": 0,
+        "null_inverse_count": 0,
+        "above_threshold_count": 0,
+        "maximum_absolute_residual": {
+          "latitude_degrees": 6.6869177e-11,
+          "wrapped_longitude_degrees": 3.2360248e-10,
+          "central_angle_degrees": 6.9093341e-11
+        },
+        "worst_central_angle_point_latitude_longitude_degrees": [
+          -30,
+          102.5
+        ]
+      }
+    },
+    "mercator": {
+      "named_locations": [
+        {
+          "id": "san-francisco",
+          "latitude_longitude_degrees": [
+            37.7749,
+            -122.4194
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 1.1232593e-14
+        },
+        {
+          "id": "quito",
+          "latitude_longitude_degrees": [
+            -0.1807,
+            -78.4678
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 8.6042284e-15
+        },
+        {
+          "id": "tokyo",
+          "latitude_longitude_degrees": [
+            35.6762,
+            139.6503
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 5.0858131e-14
+        },
+        {
+          "id": "reykjavik",
+          "latitude_longitude_degrees": [
+            64.1466,
+            -21.9426
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 1.4951571e-14
+        },
+        {
+          "id": "cape-town",
+          "latitude_longitude_degrees": [
+            -33.9249,
+            18.4241
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 2.0474529e-14
+        },
+        {
+          "id": "sydney",
+          "latitude_longitude_degrees": [
+            -33.8688,
+            151.2093
+          ],
+          "forward_available": true,
+          "round_trip_error_degrees": 7.1054274e-15
+        }
+      ],
+      "grid": {
+        "count": 2376,
+        "null_forward_count": 0,
+        "null_inverse_count": 0,
+        "above_threshold_count": 0,
+        "maximum_absolute_residual": {
+          "latitude_degrees": 1.7763568e-14,
+          "wrapped_longitude_degrees": 2.8421709e-14,
+          "central_angle_degrees": 3.2699022e-14
+        },
+        "worst_central_angle_point_latitude_longitude_degrees": [
+          -15,
+          -172.5
+        ]
+      }
+    }
+  },
+  "seam_paths": {
+    "method": "Count M-to-Z closed SVG rings from the client AirOcean path; segment lengths use the emitted SVG coordinates and include each closing segment.",
+    "view_box": [
+      -11.499570856468722,
+      11.49519706561523,
+      982.9992237261004,
+      477.009631992555
+    ],
+    "resolution_zero": {
+      "h3_cells": 122,
+      "cells_by_subpath_count": {
+        "1": 87,
+        "2": 31,
+        "3": 3,
+        "4": 1
+      }
+    },
+    "fixtures": [
+      {
+        "id": "split-res0",
+        "h3": "801bfffffffffff",
+        "resolution": 0,
+        "center_latitude_longitude_degrees": [
+          50.159757,
+          -44.609734
+        ],
+        "boundary_latitude_longitude_degrees": [
+          [
+            61.330819,
+            -51.550083
+          ],
+          [
+            50.770503,
+            -63.200774
+          ],
+          [
+            40.975558,
+            -54.879013
+          ],
+          [
+            38.734209,
+            -40.347774
+          ],
+          [
+            46.760277,
+            -27.492923
+          ],
+          [
+            58.032114,
+            -29.882336
+          ]
+        ],
+        "subpaths": [
+          {
+            "vertex_count": 4,
+            "longest_closed_segment_projected_units": 63.993128,
+            "projected_xy": [
+              [
+                464.002,
+                126.707
+              ],
+              [
+                451.186,
+                100.835
+              ],
+              [
+                467.185,
+                73.124
+              ],
+              [
+                495.998,
+                71.287
+              ]
+            ]
+          },
+          {
+            "vertex_count": 7,
+            "longest_closed_segment_projected_units": 63.994,
+            "projected_xy": [
+              [
+                555.588,
+                174.498
+              ],
+              [
+                555.588,
+                174.499
+              ],
+              [
+                539.589,
+                198.533
+              ],
+              [
+                507.592,
+                198.533
+              ],
+              [
+                507.592,
+                198.533
+              ],
+              [
+                491.594,
+                174.498
+              ],
+              [
+                491.594,
+                174.498
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "san-francisco-res3",
+        "h3": "832830fffffffff",
+        "resolution": 3,
+        "center_latitude_longitude_degrees": [
+          38.193209,
+          -122.1962
+        ],
+        "boundary_latitude_longitude_degrees": [
+          [
+            37.675694,
+            -121.76447
+          ],
+          [
+            38.251087,
+            -121.38971
+          ],
+          [
+            38.767388,
+            -121.82297
+          ],
+          [
+            38.705571,
+            -122.63106
+          ],
+          [
+            38.130127,
+            -122.99764
+          ],
+          [
+            37.616538,
+            -122.56442
+          ]
+        ],
+        "subpaths": [
+          {
+            "vertex_count": 6,
+            "longest_closed_segment_projected_units": 1.6489248,
+            "projected_xy": [
+              [
+                572.047,
+                297.861
+              ],
+              [
+                571.688,
+                299.402
+              ],
+              [
+                570.136,
+                299.959
+              ],
+              [
+                568.948,
+                298.983
+              ],
+              [
+                569.307,
+                297.442
+              ],
+              [
+                570.854,
+                296.877
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resolution_workloads": {
+    "method": "Apply the production sampleCellIds helper to fixed geographic windows. Each window runs an 11 by 11 grid even when coordinates repeat. The helper deduplicates IDs per layer. Global fraction is a share of H3 index count, not a coverage or area estimate.",
+    "bounds_order": [
+      "north",
+      "south",
+      "east",
+      "west"
+    ],
+    "bounds_unit": "degrees",
+    "samples_per_window_per_resolution": 121,
+    "resolutions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+    ],
+    "windows": [
+      {
+        "id": "global",
+        "bounds": [
+          90,
+          -90,
+          180,
+          -180
+        ],
+        "layers": [
+          {
+            "resolution": 0,
+            "unique_cells": 78,
+            "total_h3_cells": 122,
+            "unique_per_probe": 0.6446281,
+            "fraction_of_worldwide_cell_count": 0.63934426
+          },
+          {
+            "resolution": 1,
+            "unique_cells": 92,
+            "total_h3_cells": 842,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.10926366
+          },
+          {
+            "resolution": 2,
+            "unique_cells": 92,
+            "total_h3_cells": 5882,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.015640938
+          },
+          {
+            "resolution": 3,
+            "unique_cells": 92,
+            "total_h3_cells": 41162,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.0022350712
+          },
+          {
+            "resolution": 4,
+            "unique_cells": 92,
+            "total_h3_cells": 288122,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.00031930918
+          },
+          {
+            "resolution": 5,
+            "unique_cells": 92,
+            "total_h3_cells": 2016842,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.000045615869
+          },
+          {
+            "resolution": 6,
+            "unique_cells": 92,
+            "total_h3_cells": 14117882,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 0.0000065165582
+          },
+          {
+            "resolution": 8,
+            "unique_cells": 92,
+            "total_h3_cells": 691776122,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 1.32991e-7
+          },
+          {
+            "resolution": 10,
+            "unique_cells": 92,
+            "total_h3_cells": 33897029882,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 2.7141021e-9
+          },
+          {
+            "resolution": 12,
+            "unique_cells": 92,
+            "total_h3_cells": 1660954464122,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 5.5389839e-11
+          },
+          {
+            "resolution": 15,
+            "unique_cells": 92,
+            "total_h3_cells": 569707381193162,
+            "unique_per_probe": 0.76033058,
+            "fraction_of_worldwide_cell_count": 1.6148641e-13
+          }
+        ]
+      },
+      {
+        "id": "san-francisco",
+        "bounds": [
+          38,
+          37.5,
+          -122,
+          -122.8
+        ],
+        "layers": [
+          {
+            "resolution": 0,
+            "unique_cells": 1,
+            "total_h3_cells": 122,
+            "unique_per_probe": 0.0082644628,
+            "fraction_of_worldwide_cell_count": 0.0081967213
+          },
+          {
+            "resolution": 1,
+            "unique_cells": 1,
+            "total_h3_cells": 842,
+            "unique_per_probe": 0.0082644628,
+            "fraction_of_worldwide_cell_count": 0.0011876485
+          },
+          {
+            "resolution": 2,
+            "unique_cells": 1,
+            "total_h3_cells": 5882,
+            "unique_per_probe": 0.0082644628,
+            "fraction_of_worldwide_cell_count": 0.0001700102
+          },
+          {
+            "resolution": 3,
+            "unique_cells": 3,
+            "total_h3_cells": 41162,
+            "unique_per_probe": 0.024793388,
+            "fraction_of_worldwide_cell_count": 0.000072882756
+          },
+          {
+            "resolution": 4,
+            "unique_cells": 7,
+            "total_h3_cells": 288122,
+            "unique_per_probe": 0.05785124,
+            "fraction_of_worldwide_cell_count": 0.000024295264
+          },
+          {
+            "resolution": 5,
+            "unique_cells": 25,
+            "total_h3_cells": 2016842,
+            "unique_per_probe": 0.20661157,
+            "fraction_of_worldwide_cell_count": 0.000012395617
+          },
+          {
+            "resolution": 6,
+            "unique_cells": 111,
+            "total_h3_cells": 14117882,
+            "unique_per_probe": 0.91735537,
+            "fraction_of_worldwide_cell_count": 0.0000078623692
+          },
+          {
+            "resolution": 8,
+            "unique_cells": 121,
+            "total_h3_cells": 691776122,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 1.7491208e-7
+          },
+          {
+            "resolution": 10,
+            "unique_cells": 121,
+            "total_h3_cells": 33897029882,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 3.5696343e-9
+          },
+          {
+            "resolution": 12,
+            "unique_cells": 121,
+            "total_h3_cells": 1660954464122,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 7.2849679e-11
+          },
+          {
+            "resolution": 15,
+            "unique_cells": 121,
+            "total_h3_cells": 569707381193162,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 2.1238974e-13
+          }
+        ]
+      },
+      {
+        "id": "antimeridian",
+        "bounds": [
+          10,
+          -10,
+          -170,
+          170
+        ],
+        "layers": [
+          {
+            "resolution": 0,
+            "unique_cells": 5,
+            "total_h3_cells": 122,
+            "unique_per_probe": 0.041322314,
+            "fraction_of_worldwide_cell_count": 0.040983607
+          },
+          {
+            "resolution": 1,
+            "unique_cells": 18,
+            "total_h3_cells": 842,
+            "unique_per_probe": 0.14876033,
+            "fraction_of_worldwide_cell_count": 0.021377672
+          },
+          {
+            "resolution": 2,
+            "unique_cells": 88,
+            "total_h3_cells": 5882,
+            "unique_per_probe": 0.72727273,
+            "fraction_of_worldwide_cell_count": 0.014960898
+          },
+          {
+            "resolution": 3,
+            "unique_cells": 121,
+            "total_h3_cells": 41162,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 0.0029396045
+          },
+          {
+            "resolution": 4,
+            "unique_cells": 121,
+            "total_h3_cells": 288122,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 0.00041996099
+          },
+          {
+            "resolution": 5,
+            "unique_cells": 121,
+            "total_h3_cells": 2016842,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 0.000059994784
+          },
+          {
+            "resolution": 6,
+            "unique_cells": 121,
+            "total_h3_cells": 14117882,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 0.0000085706907
+          },
+          {
+            "resolution": 8,
+            "unique_cells": 121,
+            "total_h3_cells": 691776122,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 1.7491208e-7
+          },
+          {
+            "resolution": 10,
+            "unique_cells": 121,
+            "total_h3_cells": 33897029882,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 3.5696343e-9
+          },
+          {
+            "resolution": 12,
+            "unique_cells": 121,
+            "total_h3_cells": 1660954464122,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 7.2849679e-11
+          },
+          {
+            "resolution": 15,
+            "unique_cells": 121,
+            "total_h3_cells": 569707381193162,
+            "unique_per_probe": 1,
+            "fraction_of_worldwide_cell_count": 2.1238974e-13
+          }
+        ]
+      }
+    ]
+  }
+}

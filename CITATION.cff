@@ -1,0 +1,27 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Cite H3-Dymaxion for the software. Use the preferred citation for the technical manuscript.",
+  "title": "H3-Dymaxion",
+  "type": "software",
+  "authors": [
+    {
+      "name": "H3-Dymaxion Contributors"
+    }
+  ],
+  "repository-code": "https://github.com/docxology/h3-dymaxion",
+  "license": "MIT",
+  "preferred-citation": {
+    "type": "report",
+    "title": "Rendering H3 Cells on Mercator and Dymaxion Maps",
+    "authors": [
+      {
+        "family-names": "Friedman",
+        "given-names": "Daniel Ari",
+        "orcid": "https://orcid.org/0000-0001-6232-9096",
+        "affiliation": "FractiAI, Active Inference Institute"
+      }
+    ],
+    "year": 2026,
+    "url": "https://github.com/docxology/h3-dymaxion/tree/main/docs/manuscript"
+  }
+}
