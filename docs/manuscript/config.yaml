@@ -11,7 +11,7 @@ authors:
 
 publication:
   repository_url: "https://github.com/docxology/h3-dymaxion"
-  doi_status: "Not assigned"
+  doi: "10.5281/zenodo.24796567"
   release_status: "unreleased"
   transmission_bookends:
     enabled: false
