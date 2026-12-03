@@ -6,7 +6,11 @@ const client = createRequire(new URL('../../../client/package.json', import.meta
 const { cellToBoundary } = client('h3-js');
 const { geoGraticule10, geoPath } = await import(client.resolve('d3-geo'));
 const { geoAirocean } = await import(client.resolve('d3-geo-polygon'));
-const receipt = JSON.parse(readFileSync(new URL('../evidence/measurements.json', import.meta.url), 'utf8'));
+function readReceipt(name) {
+  return JSON.parse(readFileSync(new URL(`../evidence/${name}.json`, import.meta.url), 'utf8'));
+}
+
+const receipt = readReceipt('measurements');
 const projection = geoAirocean().precision(0.2);
 const path = geoPath(projection);
 const sphere = { type: 'Sphere' };
@@ -312,6 +316,158 @@ function roundTrip() {
     ]);
 }
 
+function formatCount(value) {
+  return value.toLocaleString('en-US');
+}
+
+function percent(value) {
+  if (value === null) return 'n/a';
+  const digits = value > 0 && value < 0.001 ? 2 : 1;
+  return `${(value * 100).toFixed(digits).replace(/\.0$/, '')}%`;
+}
+
+function centerMembership() {
+  const title = 'Which cell centers does the sampler find?';
+  const study = readReceipt('coverage');
+  const windows = { global: 'World', 'san-francisco': 'San Francisco', antimeridian: 'Antimeridian' };
+  const columns = study.resolution_totals.map((total, index) => ({ ...total, x: 342 + 185 * index }));
+  const rowLabels = ['Exact center count', 'Matched centers', 'Missed centers', 'Sampled, center outside', 'Recall / precision'];
+  const controlExamples = ['global', 'antimeridian'].map(id => {
+    const { production, midpoint_control: midpoint } = study.windows.find(window => window.id === id).layers.at(-1);
+    return `${windows[id]} ${production.matched_centers} → ${midpoint.matched_centers}`;
+  });
+  const dataDescription = study.windows.map(window => `${windows[window.id]}: ${window.layers.map(layer => {
+    const { matched_centers: matched, missed_reference_centers: missed, outside_center_samples: outside } = layer.production;
+    return `r${layer.resolution} ${matched} matched of ${layer.center_reference_cells}, ${missed} missed, ${outside} sampled IDs centered outside`;
+  }).join('; ')}.`).join(' ');
+  return svg(1200, 851, title,
+    `Production sampling compared with all H3 cell centers inside each closed geographic window. ${dataDescription} ` +
+    `Recall divides matches by the exact center count. Precision divides matches by sampled IDs. ` +
+    `At r${columns.at(-1).resolution}, an equal-budget midpoint grid changes center matches: ${controlExamples.join('; ')}.`, [
+      ...heading(title, `${study.probe_evaluations_per_window_per_layer} production probes per window and resolution · closed geographic bounds`),
+      text(40, 163, 'ENDPOINT GRID', { size: 20, weight: 750, fill: colors.teal }),
+      ...columns.map(({ resolution, x }) => text(x, 163, `r${resolution}`, { size: 24, weight: 750, anchor: 'middle' })),
+      ...study.windows.flatMap((window, index) => {
+        const y = 182 + 177 * index;
+        return [
+          rect(40, y, 1120, 170, index % 2 ? colors.white : colors.paper),
+          line(40, y, 1160, y, { stroke: colors.grid }),
+          text(52, y + 28, windows[window.id], { size: 25, weight: 750, fill: colors.teal }),
+          ...rowLabels.map((label, row) => text(52, y + 55 + 23 * row, label, { size: 18, fill: colors.slate })),
+          ...columns.flatMap(({ resolution, x }) => {
+            const layer = window.layers.find(candidate => candidate.resolution === resolution);
+            const score = layer.production;
+            const values = [layer.center_reference_cells, score.matched_centers, score.missed_reference_centers, score.outside_center_samples];
+            return [
+              ...values.map((value, row) => text(x, y + 55 + 23 * row, formatCount(value), {
+                size: 21, mono: true, anchor: 'middle', weight: row === 1 ? 750 : 500,
+                fill: row === 1 ? colors.teal : (row === 3 && value > 0 ? colors.cut : colors.ink),
+              })),
+              text(x, y + 147, `${percent(score.recall)} / ${percent(score.precision)}`, { size: 18, mono: true, anchor: 'middle' }),
+              line(x - 64, y + 161, x + 64, y + 161),
+              ...(score.recall === null ? [] : [line(x - 64, y + 161, x - 64 + 128 * score.recall, y + 161, { stroke: colors.teal, width: 3 })]),
+            ];
+          }),
+        ];
+      }),
+      text(40, 735, 'Recall = matched ÷ exact. Precision = matched ÷ sampled. Each bar shows recall on a 0–100% scale.', { size: 20, fill: colors.slate }),
+      text(40, 762, 'n/a means the reference window has no centers. A probe can still hit a cell centered outside the window.', { size: 20, fill: colors.slate }),
+      rect(40, 785, 1120, 49, colors.pale),
+      text(54, 817, `Same ${study.probe_evaluations_per_window_per_layer} probes at r${columns.at(-1).resolution} · midpoint grid shifts matches: ${controlExamples.join(' · ')}`, { size: 20, weight: 750, fill: colors.teal }),
+    ]);
+}
+
+function pathThrough(points, close = false) {
+  const coordinates = points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`);
+  return `M${coordinates.join('L')}${close ? 'Z' : ''}`;
+}
+
+function distortionPanel({ left, title, subtitle, mercator, airocean, metric, theoretical, ticks, transform }) {
+  const top = 266;
+  const bottom = 545;
+  const start = left + 63;
+  const end = left + 530;
+  const x = degrees => start + (degrees + 80) / 160 * (end - start);
+  const min = transform(ticks[0]);
+  const max = transform(ticks.at(-1));
+  const y = value => bottom - (transform(value) - min) / (max - min) * (bottom - top);
+  const points = (bands, interval) => bands.map(band => [x(band.latitude_degrees), y(band[metric][interval])]);
+  const model = mercator.map(band => [x(band.latitude_degrees), y(theoretical(band))]);
+  const airEnvelope = [...points(airocean, 'p95'), ...points(airocean, 'p05').reverse()];
+  return [
+    text(left, 204, title, { size: 23, weight: 750, fill: colors.teal }),
+    text(left, 231, subtitle, { size: 20, fill: colors.slate }),
+    ...ticks.map(value => text(start - 12, y(value) + 6, value, { size: 18, fill: colors.slate, anchor: 'end' })),
+    ...ticks.map(value => line(start, y(value), end, y(value), { dash: value === 1 ? '' : '3 4' })),
+    ...[-80, -40, 0, 40, 80].flatMap(degrees => [
+      line(x(degrees), top, x(degrees), bottom, { dash: degrees === 0 ? '' : '3 4' }),
+      text(x(degrees), 575, `${degrees < 0 ? '−' : ''}${Math.abs(degrees)}°`, { size: 18, fill: colors.slate, anchor: 'middle' }),
+    ]),
+    shape(pathThrough(airEnvelope, true), colors.pale, 'none'),
+    `<path d="${pathThrough(model)}" fill="none" stroke="${colors.slate}" stroke-width="2.5" stroke-dasharray="7 5"/>`,
+    shape(pathThrough(points(airocean, 'median')), 'none', colors.teal, 3),
+    ...points(mercator, 'median').map(([px, py]) => dot(px, py, 3.2, colors.white, colors.ink)),
+  ];
+}
+
+function localDistortion() {
+  const title = 'Local area and shape change across latitude';
+  const study = readReceipt('distortion');
+  const { mercator, dymaxion } = study.projections;
+  const projectionData = [mercator, dymaxion];
+  const allBands = projectionData.flatMap(datum => datum.latitude_bands);
+  if (allBands.some(band => band.accepted_count === 0)) {
+    throw new Error('The distortion figure requires admitted sites in each measured latitude band');
+  }
+  const areaValues = allBands.flatMap(band => [band.relative_area_scale.p05, band.relative_area_scale.p95, band.analytic_mercator_relative_area]);
+  const bottomPower = Math.floor(Math.log2(Math.min(...areaValues)));
+  const topPower = Math.ceil(Math.log2(Math.max(...areaValues)));
+  const areaTicks = Array.from({ length: topPower - bottomPower + 1 }, (_, index) => 2 ** (bottomPower + index));
+  const highAnisotropy = Math.max(1.25, ...allBands.map(band => band.anisotropy.p95));
+  const anisotropyStep = Math.ceil((highAnisotropy - 1) * 4) / 20;
+  const shapeTicks = Array.from({ length: 6 }, (_, index) => Number((1 + index * anisotropyStep).toFixed(2)));
+  const projections = { mercator: mercator.latitude_bands, airocean: dymaxion.latitude_bands };
+  const observedCounts = projectionData.map(datum => `${formatCount(datum.accepted_count)} of ${formatCount(datum.accepted_count + datum.rejected_count)} admitted`);
+  const airArea = dymaxion.metrics.relative_area_scale;
+  const observedArea = [airArea.minimum, airArea.median, airArea.maximum].map(value => value.toFixed(3)).join(' / ');
+  const edgeLatitude = mercator.latitude_bands.at(-1);
+  const edgeArea = edgeLatitude.analytic_mercator_relative_area.toFixed(2);
+  const airReject = dymaxion.rejections;
+  const cutSummary = `Excluded: ${airReject.paired_step_instability} paired-step, ${airReject.one_sided_instability} one-sided.`;
+  return svg(1200, 735, title,
+    `Numerical Jacobians for Mercator and AirOcean on a common geographic point grid. Area is relative to the same projection’s admitted determinant at 0 degrees north and east. ` +
+    `Shape anisotropy is the larger over the smaller singular value, with one indicating local conformality. ` +
+    `The dashed Mercator models are secant squared of latitude for area and one for shape. Open dots show observed Mercator medians. ` +
+    `AirOcean’s envelope spans its fifth through ninety-fifth percentiles over accepted longitudes, with a line for the median. ` +
+    `Mercator ${observedCounts[0]}; AirOcean ${observedCounts[1]}. ${cutSummary} AirOcean area minimum, median, and maximum: ${observedArea}.`, [
+      ...heading(title, 'Spherical east–north Jacobian · comparisons over admitted sites at each latitude'),
+      line(42, 152, 74, 152, { stroke: colors.slate, dash: '6 4', width: 2.5 }),
+      text(88, 159, 'Mercator model', { size: 20 }),
+      dot(308, 152, 4, colors.white, colors.ink),
+      text(325, 159, 'Mercator measured', { size: 20 }),
+      rect(563, 140, 36, 24, colors.pale),
+      line(563, 152, 599, 152, { stroke: colors.teal, width: 3 }),
+      text(611, 159, 'AirOcean median and 5th–95th percentiles', { size: 20 }),
+      ...distortionPanel({
+        left: 40, title: 'RELATIVE AREA · LOG SCALE', subtitle: 'Normalized at 0°N, 0°E · Mercator model sec²(latitude)',
+        ...projections, metric: 'relative_area_scale', theoretical: band => band.analytic_mercator_relative_area,
+        ticks: areaTicks, transform: Math.log2,
+      }),
+      text(337, 305, `Mercator model at ±${edgeLatitude.latitude_degrees}°: ${edgeArea}×`, { size: 19, fill: colors.slate, anchor: 'middle' }),
+      ...distortionPanel({
+        left: 620, title: 'SHAPE ANISOTROPY', subtitle: 'Larger ÷ smaller singular value · 1 is conformal',
+        ...projections, metric: 'anisotropy', theoretical: () => 1,
+        ticks: shapeTicks, transform: value => value,
+      }),
+      text(600, 610, 'Latitude in degrees', { size: 20, fill: colors.slate, anchor: 'middle' }),
+      rect(40, 632, 1120, 74, colors.paper),
+      text(56, 662, `Mercator · ${observedCounts[0]}`, { size: 21, weight: 750 }),
+      text(582, 662, `AirOcean · ${observedCounts[1]}`, { size: 21, weight: 750 }),
+      text(56, 692, `AirOcean area min / median / max: ${observedArea}`, { size: 18, fill: colors.slate }),
+      text(582, 692, cutSummary, { size: 19, fill: colors.cut }),
+    ]);
+}
+
 checkPaths();
 const figures = {
   'map-routes': overview(),
@@ -319,6 +475,8 @@ const figures = {
   'seam-paths': seamPaths(),
   'sampling-workloads': workloads(),
   'round-trip-errors': roundTrip(),
+  'center-membership': centerMembership(),
+  'local-distortion': localDistortion(),
 };
 const check = process.argv.includes('--check');
 for (const [name, contents] of Object.entries(figures)) {

@@ -106,14 +106,17 @@ export function Map({ initialState, onStateChange, controls }: MapProps) {
     minResolution: number;
     maxResolution: number;
     cells: string[];
+    piecesByCell?: ReadonlyMap<string, number>;
   }>();
-  const onSamples = useCallback((cells: string[]) => {
-    setSamples({ projection, minResolution, maxResolution, cells });
+  const onSamples = useCallback((cells: string[], piecesByCell?: ReadonlyMap<string, number>) => {
+    setSamples({ projection, minResolution, maxResolution, cells, piecesByCell });
   }, [projection, minResolution, maxResolution]);
 
-  const cells = samples?.projection === projection && samples.minResolution === minResolution &&
-    samples.maxResolution === maxResolution ? samples.cells : undefined;
+  const currentSamples = samples?.projection === projection && samples.minResolution === minResolution &&
+    samples.maxResolution === maxResolution ? samples : undefined;
+  const cells = currentSamples?.cells;
   const selectedCell = selection && cells?.includes(selection) ? selection : null;
+  const dymaxionPieces = selectedCell ? currentSamples?.piecesByCell?.get(selectedCell) : undefined;
   const count = cells ? countFormat.format(cells.length) : '…';
 
   return (
@@ -174,7 +177,12 @@ export function Map({ initialState, onStateChange, controls }: MapProps) {
       </main>
       <aside aria-label="Map controls and inspection" className="map-sidebar">
         {controls}
-        <CellInspector cells={cells ?? []} selectedCell={selectedCell} onSelect={setSelection} />
+        <CellInspector
+          cells={cells ?? []}
+          selectedCell={selectedCell}
+          dymaxionPieces={dymaxionPieces}
+          onSelect={setSelection}
+        />
       </aside>
     </div>
   );

@@ -92,14 +92,25 @@ class MeasurementEvidenceTests(TestCase):
             source = root / "measurements.json"
             raw = json.dumps(measurement).encode()
             source.write_bytes(raw)
+            coverage = root / "coverage.json"
+            distortion = root / "distortion.json"
+            coverage.write_bytes(b'{"trials": 23}\n')
+            distortion_raw = b'{"projections":{"dymaxion":{"metrics":{"relative_area_scale":{"maximum":1.02349574}}}}}\n'
+            distortion.write_bytes(distortion_raw)
             output = root / "data"
-            stage_measurement_evidence(source, output)
+            stage_measurement_evidence(root, output)
             self.assertEqual((output / source.name).read_bytes(), raw)
+            for path in (coverage, distortion):
+                self.assertEqual((output / path.name).read_bytes(), path.read_bytes())
             display = json.loads((output / "article-display-values.json").read_bytes())
         self.assertEqual(display["source_sha256"], sha256(raw).hexdigest())
         self.assertEqual(display["round_trip_mantissas_three_significant_digits"], {"mercator": 3.27, "dymaxion": 6.91})
         self.assertEqual(display["dymaxion_maximum_absolute_latitude_degrees"], 30)
         self.assertEqual(display["san_francisco_longitude_degrees_west"], [122, 122.8])
+        self.assertEqual(display["local_distortion"]["source_sha256"], sha256(distortion_raw).hexdigest())
+        self.assertEqual(display["local_distortion"]["metrics_three_decimal_places"], {
+            "dymaxion": {"relative_area_scale": {"maximum": 1.023}},
+        })
 
 
 class PDFLayoutTests(TestCase):

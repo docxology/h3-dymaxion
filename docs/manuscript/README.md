@@ -10,13 +10,7 @@ From the repository root, run the source check with Python 3.12 or newer. It ver
 python3 docs/manuscript/render.py --check
 ```
 
-Review implementation claims against the corresponding tests and run the [client gates](../../AGENTS.md#install-and-verify). Use the same locked client installation to replay the manuscript measurements from the repository root.
-
-```sh
-node docs/manuscript/evidence/measure.mjs --check
-```
-
-The measurement script compares its results with the checked JSON record. [Measurement evidence](evidence/measurements.json)
+Review implementation claims against the corresponding tests and run the [client gates](../../AGENTS.md#install-and-verify). The locked client installation also replays the coordinate, coverage, and distortion experiments. [Reproduction commands](../README.md#reproduce-the-papers-evidence) · [Measurement methods](evidence/README.md)
 
 ## Render both editions
 
@@ -30,7 +24,7 @@ uv sync --directory "$template_dir" --locked --no-default-groups
   --template "$template_dir" --output "$edition_dir"
 ```
 
-The renderer clones the exact source commit into the Template checkout's ignored working directory. It runs Markdown validation, Stage 03 rendering, and Stage 04 output validation, checks that each PDF figure fits on its page, then removes the disposable checkout. Stage 04 checks the frozen measurements and a source-hashed record of the rounded scientific-notation mantissas and directional coordinate magnitudes printed in the article. The export includes both evidence files and the native validation, manuscript composition, and rendered provenance records. Its receipt records the source and Template commits, the dependency lock, native tool versions, figure positions, and file hashes.
+The renderer clones the exact source commit into the Template checkout's ignored working directory. It runs Markdown validation, Stage 03 rendering, and Stage 04 output validation, checks that each PDF figure fits on its page, then removes the disposable checkout. Stage 04 checks the frozen measurement receipts and source-hashed display values for the rounded quantities printed in the article. The export includes the evidence and the native validation, manuscript composition, and rendered provenance records. Its receipt records the source and Template commits, the dependency lock, native tool versions, figure positions, and file hashes.
 
 Open `h3-dymaxion.pdf` for print and `h3-dymaxion.html` for a self-contained browser copy. The PDF flows from the title and overview figure into the article. Its outline carries the section links. The HTML includes a contents list, the attribution from `config.yaml`, the figures, and the fonts. Keep the complete export outside the repository.
 
