@@ -27,7 +27,7 @@ The app mounts the projection selector and the two resolution controls. The pare
 
 ### `CellInspector`
 
-The map passes the rendered H3 indexes to the inspector. A reader selects an active resolution, then chooses one of that layer’s indexes. The other controls on the map update the sample set. The current selection and its geographic center appear when the index is in that set. The inspector offers at most 16 resolution options and at most 121 index options at one resolution. [Inspector](../../client/src/components/CellInspector.tsx) · [Sampling implementation](../../client/src/utils/h3Cells.ts)
+The map passes the rendered H3 indexes to the inspector. A reader selects an active resolution, then chooses one of that layer’s indexes. The current selection appears while its index is in the sample set. H3 supplies the geographic center, cell type, and spherical area. In Dymaxion, the inspector also shows the number of pieces in the exact rendered SVG path. A cell keeps one H3 index across all its pieces. The inspector offers at most 16 resolution options and at most 121 index options at one resolution. [Inspector](../../client/src/components/CellInspector.tsx) · [Sampling implementation](../../client/src/utils/h3Cells.ts) · [H3 cell area](https://h3geo.org/docs/api/misc/#cellarea)
 
 ## Hooks
 
@@ -41,7 +41,7 @@ The map passes the rendered H3 indexes to the inspector. A reader selects an act
 | `getHexagonsInBoundingBox(north, south, east, west)` | Returns unique cells containing sampled coordinates. The bounds can cross the antimeridian. The result covers up to 11 positions per axis, including its endpoints, at the current resolution. |
 | `getNeighbors(id)` | Returns the cells in the radius-one H3 disk around `id`, excluding the center cell. |
 
-The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized extent yields one sample. The bounds sampler intersects the latitude interval with −90° to 90°, wraps longitude for H3, and deduplicates indexes within each layer. When east is smaller than west, the longitude interval crosses the antimeridian. The returned set contains the cells that hold at least one sample point. Other cells intersecting the extent can fall between samples. These counts reflect sampled indexes. The displayed H3 area summarizes the resolution independently.
+The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized extent yields one sample. The bounds sampler intersects the latitude interval with −90° to 90°, wraps longitude for H3, and deduplicates indexes within each layer. When east is smaller than west, the longitude interval crosses the antimeridian. Each returned cell holds at least one sample point. Other cells intersecting the extent can fall between samples. The resolution sliders show average hexagon area, and the inspector shows the area of the selected cell. [Sampling measurements](../manuscript/evidence/README.md)
 
 When reusing the hook, call the setter when the resolution changes. The initial resolution is used at mount. [Hook source](../../client/src/hooks/useH3.ts) · [Hook tests](../../client/src/hooks/useH3.test.ts) · [Sampling tests](../../client/src/utils/h3Cells.test.ts)
 

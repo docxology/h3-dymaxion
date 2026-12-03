@@ -1,17 +1,20 @@
-import { cellToLatLng, getResolution } from 'h3-js';
+import { cellArea, cellToLatLng, getResolution, isPentagon, UNITS } from 'h3-js';
 import { useId, useState } from 'react';
 
 interface CellInspectorProps {
   cells: readonly string[];
   selectedCell: string | null;
+  dymaxionPieces?: number;
   onSelect: (cell: string | null) => void;
 }
+
+const areaFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
 
 function formatCoordinate(degrees: number, positive: string, negative: string) {
   return `${Math.abs(degrees).toFixed(5)}° ${degrees < 0 ? negative : positive}`;
 }
 
-export function CellInspector({ cells, selectedCell, onSelect }: CellInspectorProps) {
+export function CellInspector({ cells, selectedCell, dymaxionPieces, onSelect }: CellInspectorProps) {
   const resolutionId = useId();
   const cellId = useId();
   const [preferredResolution, setPreferredResolution] = useState<number | null>(null);
@@ -22,6 +25,7 @@ export function CellInspector({ cells, selectedCell, onSelect }: CellInspectorPr
       : resolutions[0]);
   const choices = cells.filter(id => getResolution(id) === resolution);
   const center = selectedCell ? cellToLatLng(selectedCell) : undefined;
+  const area = selectedCell ? cellArea(selectedCell, UNITS.m2) : 0;
 
   return (
     <section className="cell-inspector" aria-label="Sample inspector">
@@ -61,13 +65,27 @@ export function CellInspector({ cells, selectedCell, onSelect }: CellInspectorPr
       </div>
       <div className="cell-details" aria-live="polite">
         {selectedCell && center && (
-          <dl>
-            <div><dt>Resolution</dt><dd>{resolution}</dd></div>
-            <div><dt>Cell center</dt><dd>
-              {formatCoordinate(center[0], 'N', 'S')}, {formatCoordinate(center[1], 'E', 'W')}
-            </dd></div>
-            <div><dt>H3 index</dt><dd><code>{selectedCell}</code></dd></div>
-          </dl>
+          <>
+            <dl>
+              <div><dt>Resolution</dt><dd>{resolution}</dd></div>
+              <div><dt>Cell type</dt><dd>{isPentagon(selectedCell) ? 'Pentagon' : 'Hexagon'}</dd></div>
+              <div><dt>H3 spherical area</dt><dd>
+                {area >= 1e6 ? `${areaFormat.format(area / 1e6)} km²` : `${areaFormat.format(area)} m²`}
+              </dd></div>
+              {dymaxionPieces !== undefined && (
+                <div><dt>Dymaxion pieces</dt><dd>
+                  {dymaxionPieces === 1 ? '1 piece' : `${dymaxionPieces} pieces · one H3 index`}
+                </dd></div>
+              )}
+              <div className="cell-detail-wide"><dt>Cell center</dt><dd>
+                {formatCoordinate(center[0], 'N', 'S')}, {formatCoordinate(center[1], 'E', 'W')}
+              </dd></div>
+              <div className="cell-detail-wide"><dt>H3 index</dt><dd><code>{selectedCell}</code></dd></div>
+            </dl>
+            <p className="cell-measurement-note">
+              Area is rounded from H3’s spherical Earth model. Projected size varies with the view.
+            </p>
+          </>
         )}
       </div>
     </section>

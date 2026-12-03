@@ -1,6 +1,6 @@
 paper:
   title: "Rendering H3 Cells on Mercator and Dymaxion Maps"
-  subtitle: "Coordinate order, seams, and bounded sampling"
+  subtitle: "Projection seams, local distortion, and sampled coverage"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -23,6 +23,7 @@ keywords:
   - "H3 discrete global grid"
   - "Dymaxion projection"
   - "map projections"
+  - "projection distortion"
   - "antimeridian"
   - "geospatial sampling"
 

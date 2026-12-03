@@ -10,11 +10,12 @@
         "affiliation": "FractiAI, Active Inference Institute"
       }
     ],
-    "description": "<p>H3-Dymaxion is an interactive map for comparing the same H3 cell geometry on a tiled Mercator map and a seam-clipped Dymaxion net. This technical manuscript specifies the coordinate interfaces, measures geographic round-trip residuals, shows how clipping splits individual cell rings, and characterizes the output of the bounded sampler across resolution levels and viewports.</p>",
+    "description": "<p>H3-Dymaxion is an interactive map for comparing the same H3 cell geometry on a tiled Mercator map and a seam-clipped Dymaxion net. The manuscript specifies the coordinate interfaces and distinguishes cell identity from projected fragments. It measures numerical round-trip residuals and local projection distortion, then compares bounded samples with enumerated sets of cells whose centers lie within geographic windows.</p>",
     "keywords": [
       "H3 discrete global grid",
       "Dymaxion projection",
       "map projections",
+      "projection distortion",
       "antimeridian",
       "geospatial sampling"
     ],
