@@ -1,18 +1,4 @@
-# Dependabot — version updates for the manifest this repository ships.
-#
-# npm: `/client/` — 72 of the 72 open records read on 2026-11-04 sit here.
-# No github-actions entry: the tree tracks no workflow files, so such an entry would name
-# something that does not exist.
-#
-# The alerts all sit in `client/package-lock.json` (72 records). The root `package.json`
-# declares no lockfile and carries no record, so it is not named: the file says what is
-# watched, and a manifest with nothing resolved behind it is not a watch that can move.
-#
-# Archived paths: the tree contains no directory matching archive / archived / deprecated /
-# legacy / old / attic / `_archive`, so no path is excluded and nothing inactive is watched.
-#
-# Hosted CI cannot run here (private-partition billing lapse); the shape below is validated
-# locally against the tracked tree before merge.
+# The root npm manifest delegates to the client, which owns the dependency lockfile.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -26,3 +12,7 @@ updates:
     groups:
       javascript:
         patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
