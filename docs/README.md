@@ -7,7 +7,8 @@ Start with the [project README](../README.md) to run the browser app.
 | Inspect a sampled cell, compare the views, or adapt a client component | [Worked examples](examples/README.md) |
 | Check coordinate conventions, sample bounds, or component behavior | [Client API reference](api/README.md) |
 | Install dependencies, test, lint, or build the client | [Client development guide](../client/README.md) |
-| Read the technical paper or build its PDF and web editions | [Manuscript and rendering guide](manuscript/README.md) |
+| Download the published PDF, standalone HTML, and evidence | [Manuscript release](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1) |
+| Check the manuscript sources or build an edition from your checkout | [Manuscript and rendering guide](manuscript/README.md) |
 | Reproduce the experiments and interpret their denominators | [Measurement guide](manuscript/evidence/README.md) |
 | Cite the paper or the software | [Citation metadata](../CITATION.cff) |
 

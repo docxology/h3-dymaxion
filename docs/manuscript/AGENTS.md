@@ -1,0 +1,8 @@
+# Editing the H3 Dymaxion manuscript
+
+The numbered Markdown files are the article sources. Use the [manuscript guide](README.md) for edition commands and the [documentation guidance](../AGENTS.md) for client behavior and coordinate conventions. Keep author and publication metadata in [config.yaml](config.yaml) and bibliography entries in [references.bib](references.bib).
+
+- Trace quantitative claims to the [measurement methods and receipts](evidence/README.md). Keep center-based coverage, spherical H3 area, and planar distortion measures distinct. Describe the resolution, geographic window, units, and denominator when they affect interpretation.
+- Reproduce affected measurements with the Node version pinned by the repository and the locked client installation. After a deliberate evidence update, review the article's printed values and registered figures together. Update SVGs with the [figure generator](figures/generate-figures.mjs) and rasterize changed figures as described in the [figure guide](README.md#update-the-figures).
+- Run `python3 docs/manuscript/render.py --check` and `python3 -B -m unittest discover -s docs/manuscript -p test_render.py` from the repository root. For changes that affect the editions, render from clean source and pinned Template checkouts. Review the PDF figure placement, HTML navigation and embedded figures, and the validation and provenance records. [Edition commands](README.md#render-both-editions)
+- Keep generated editions and their receipts outside the checkout. Use the published receipt to identify the archived release source and the new export's receipt to identify a local build. [Published release and DOI](README.md#read-and-cite-the-published-paper)
