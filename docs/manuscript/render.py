@@ -9,6 +9,7 @@ from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, urlsplit
+from xml.etree import ElementTree
 import json
 import mimetypes
 import os
@@ -186,6 +187,25 @@ def stage_measurement_evidence(source, output):
     (output / "article-display-values.json").write_text(json.dumps(display, indent=2) + "\n", encoding="utf-8")
 
 
+def admitted_pdf_illustrations(xml, expected_count):
+    """Check physical image rectangles, including the parts outside a clipped page."""
+    placements = []
+    for page in ElementTree.fromstring(xml).findall("page"):
+        page_width, page_height = (int(page.attrib[key]) for key in ("width", "height"))
+        for image in page.findall("image"):
+            left, top, width, height = (int(image.attrib[key]) for key in ("left", "top", "width", "height"))
+            if not (0 <= left < left + width <= page_width and 0 <= top < top + height <= page_height):
+                raise ValueError(f"A PDF figure extends beyond page {page.attrib['number']}")
+            placements.append({
+                "page": int(page.attrib["number"]),
+                "page_points": [page_width, page_height],
+                "box_points_from_top_left": [left, top, left + width, top + height],
+            })
+    if len(placements) != expected_count:
+        raise ValueError(f"Expected {expected_count} PDF figures, found {len(placements)}")
+    return placements
+
+
 def export_edition(template, output, inputs):
     import yaml  # The pinned Template environment supplies YAML for native rendering.
 
@@ -227,13 +247,20 @@ def export_edition(template, output, inputs):
         ]
         for stage in stages:
             subprocess.run([sys.executable, *stage], check=True, cwd=template, env=env, timeout=300)
+        pdf = native_output / "pdf" / f"{PROJECT}_combined.pdf"
+        registry = json.loads((figure_inputs / REGISTRY.name).read_bytes())
+        with TemporaryDirectory(prefix="h3-pdf-layout-") as temporary:
+            probe = Path(temporary) / "article.pdf"
+            shutil.copyfile(pdf, probe)
+            xml = subprocess.check_output(["pdftohtml", "-q", "-xml", "-zoom", "1", "-stdout", str(probe)], timeout=30)
+            placements = admitted_pdf_illustrations(xml, len(registry))
         if check_sources() != inputs or git(ROOT, "rev-parse", "HEAD") != source_commit or git(ROOT, "status", "--porcelain"):
             raise ValueError("Manuscript source changed during the render")
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".h3-dymaxion-", dir=output.parent) as temporary:
             deliverables = Path(temporary) / "edition"
             deliverables.mkdir()
-            shutil.copyfile(native_output / "pdf" / f"{PROJECT}_combined.pdf", deliverables / f"{PROJECT}.pdf")
+            shutil.copyfile(pdf, deliverables / f"{PROJECT}.pdf")
             config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
             rendered = standalone_html(native_output / "web/index.html", config, int(env["SOURCE_DATE_EPOCH"]))
             (deliverables / f"{PROJECT}.html").write_text(rendered, encoding="utf-8")
@@ -252,6 +279,7 @@ def export_edition(template, output, inputs):
                     for tool in ("pandoc", "pandoc-crossref", "xelatex", "bibtex")
                 },
                 "manuscript_inputs_sha256": inputs,
+                "pdf_illustrations": placements,
                 "native_html_sha256": digest(native_output / "web/index.html"),
                 "artifacts_sha256": {path.name: digest(path) for path in sorted(deliverables.iterdir())},
             }
@@ -276,7 +304,7 @@ def main():
             parser.error("rendering requires --template and --output")
         export_edition(args.template.resolve(), args.output.resolve(), inputs)
         print(f"Exported PDF, standalone HTML and receipts to {args.output}")
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, ElementTree.ParseError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Manuscript: {error}\n")
 
 
