@@ -1,0 +1,7 @@
+{
+  "fig:coordinate-contract": {
+    "filename": "coordinate-contract.png",
+    "alt_text": "An H3 boundary vertex enters two routes. Leaflet uses latitude and longitude in geographic degrees. The Dymaxion view supplies longitude and latitude to D3 and draws the projected x and y output.",
+    "generated_by": "librsvg 2.60.0, coordinate-contract.svg rendered at 2x"
+  }
+}

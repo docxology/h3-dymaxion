@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
+import { getResolution } from 'h3-js';
 import { useH3 } from './useH3';
 
 describe('useH3', () => {
@@ -35,6 +36,15 @@ describe('useH3', () => {
       result.current.setResolution(16);
     });
     expect(result.current.resolution).toBe(15);
+  });
+
+  it('uses a valid integer for non-integer and non-finite resolution input', () => {
+    const { result } = renderHook(() => useH3(4.9));
+    expect(result.current.resolution).toBe(4);
+    expect(getResolution(result.current.getHexagon(0, 0).id)).toBe(4);
+
+    act(() => result.current.setResolution(Number.NaN));
+    expect(result.current.resolution).toBe(2);
   });
 
   describe('getHexagon', () => {

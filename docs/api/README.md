@@ -1,121 +1,50 @@
-# H3-Dymaxion API Documentation
+# H3 Dymaxion client API
 
-## Core Components
+The components and helpers live in the Vite client. Import them from files under `client/src/` when adapting the app.
 
-### Map Component (`client/src/components/Map.tsx`)
+## Coordinate conventions
 
-The main map component that displays the H3 grid and handles projections. Renders `MapContainer`,
-`TileLayer`, `H3Layer`, `DymaxionOverlay` and the bottom-left `ScaleOverlay` legend.
+| Value | Order and meaning |
+| --- | --- |
+| `MapState.center`, `H3Cell.center`, and each `H3Cell.bounds` vertex | `[latitude, longitude]` in geographic degrees. |
+| Argument to a d3 projection returned by `getProjection` | `[longitude, latitude]` in geographic degrees. |
+| Output of `projectCoordinates` | Planar `[x, y]` in the configured d3 projection’s coordinate units. |
+| Geographic Leaflet polygon position | `[latitude, longitude]` in geographic degrees. |
 
-`H3Layer` reads H3 cell vertices as `[latitude, longitude]`, projects them
-to `[x, y]`, then supplies Leaflet polygon positions as `[y, x]`. The default
-Mercator path keeps the geographic latitude and longitude used by the base
-map. The asymmetric-cell test covers boundary order. Full viewport accuracy
-and Dymaxion inverse accuracy need separate verification.
+[State and cell types](../../client/src/types/index.ts) · [Projection implementation](../../client/src/utils/projections.ts)
 
-```typescript
-interface MapProps {
-  initialState: MapState;
-  onStateChange?: (state: MapState) => void;
-}
-```
+## Core components
 
-#### Props
-- `initialState`: Initial map configuration including center, zoom, projection, and H3 resolution range
-- `onStateChange`: Optional callback invoked with the map state on `moveend`/`zoomend`
+### `Map`
 
-### MapControls Component (`client/src/components/MapControls.tsx`)
+Pass a `MapState` as `initialState`. It selects the initial geographic center and zoom, a projection, and the lower and upper H3 resolutions to draw. `DEFAULT_MAP_STATE` starts at `[0, 0]`, Leaflet zoom 2, and H3 resolutions 2–5 with Mercator. The range determines the H3 layers the renderer may draw. Zoom describes the view independently of H3 resolution.
 
-Controls for adjusting map settings. Not mounted by `App`; compose it yourself (see `docs/examples`).
+The optional `onStateChange` callback reports the new geographic center and zoom on Leaflet's `moveend` event. The app stores that view so it can restore it after a round trip to Dymaxion. The tiled Mercator and Robinson views request OpenStreetMap tiles. The Dymaxion view renders a full-globe SVG with a net outline, a graticule, and H3 cells. Its d3 stream handles clipping at the projection seams. H3 indexes and polygon boundaries are generated locally in both views. [Map component](../../client/src/components/Map.tsx) · [Dymaxion paths](../../client/src/utils/dymaxionPaths.ts)
 
-```typescript
-interface MapControlsProps extends MapControls {
-  currentProjection: MapProjection;
-  minResolution: number;
-  maxResolution: number;
-  onMinResolutionChange: (value: number) => void;
-  onMaxResolutionChange: (value: number) => void;
-}
-```
+### `MapControls`
 
-#### Props
-- `currentProjection`: Current map projection ('mercator', 'dymaxion', 'robinson')
-- `minResolution` / `maxResolution`: Current H3 resolution range (0-15)
-- `onProjectionChange`: Callback for projection changes (from `MapControls`)
-- `onMinResolutionChange` / `onMaxResolutionChange`: Callbacks for resolution range changes
+The app mounts the projection selector and the two resolution controls. The parent owns state. When composing the control separately, pass the selected projection, lower and upper H3 resolutions, and their change handlers. Use integer resolution values in the supported range, with the minimum no greater than the maximum. The displayed area is the average hexagon area from H3 in square kilometres or square metres. [Map controls](../../client/src/components/MapControls.tsx) · [Application composition](../../client/src/App.tsx)
 
 ## Hooks
 
-### useH3
+### `useH3`
 
-Custom hook for H3 operations.
+| Member | Behavior |
+| --- | --- |
+| `resolution` | The hook’s current H3 resolution. `useH3()` starts at 2. |
+| `setResolution(value)` | Changes the resolution for subsequent renders. The H3 resolution range is 0–15. |
+| `getHexagon(lat, lng)` | Returns the H3 index containing the coordinate, the cell center, and boundary vertices. H3 also has pentagonal cells. |
+| `getHexagonsInBoundingBox(north, south, east, west)` | Returns unique cells containing sampled coordinates. The bounds can cross the antimeridian. The result covers up to 11 positions per axis, including its endpoints, at the current resolution. |
+| `getNeighbors(id)` | Returns the cells in the radius-one H3 disk around `id`, excluding the center cell. |
 
-```typescript
-const useH3 = (initialResolution: number = 2) => {
-  // Returns:
-  return {
-    resolution: number;
-    setResolution: (resolution: number) => void;
-    getHexagon: (lat: number, lng: number) => H3Cell;
-    getHexagonsInBoundingBox: (north: number, south: number, east: number, west: number) => H3Cell[];
-    getNeighbors: (h3Index: string) => H3Cell[];
-  }
-}
-```
-
-#### Parameters
-- `initialResolution`: Initial H3 grid resolution (0-15, clamped to that range)
-
-#### Methods
-- `getHexagon`: Get the H3 cell at coordinates
-- `getHexagonsInBoundingBox`: Get H3 cells sampled on a 10x10 grid inside the bounding box (antimeridian crossings handled)
-- `getNeighbors`: Get neighboring cells (`gridDisk` radius 1, center cell excluded)
+The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized box yields one sample. The bounds sampler wraps longitude for H3 and deduplicates the resulting cell IDs. If you reuse the hook, call the setter when the resolution changes. The initial resolution is used at mount. [Hook source](../../client/src/hooks/useH3.ts) · [Hook tests](../../client/src/hooks/useH3.test.ts)
 
 ## Utilities
 
-### Projections (`client/src/utils/projections.ts`)
+### Projections
 
-Map projection utilities.
+`getProjection(type)` selects the configured d3 projection. `projectCoordinates([latitude, longitude], type)` adapts the application’s tuple order to d3 and returns planar coordinates. `unprojectCoordinates([x, y], type)` converts a supported projected position to geographic tuple order. The helpers return `null` for invalid input or when a position has no supported result. Use representative coordinates when checking inverse error, especially near projection cuts.
 
-```typescript
-type MapProjection = 'mercator' | 'dymaxion' | 'robinson';
+`mercator` applies the Mercator projection. `dymaxion` selects the Airocean projection. `robinson` uses the Mercator fallback.
 
-// d3 projection object for the given type ('robinson' currently returns the Mercator projection)
-getProjection(type: MapProjection): GeoProjection
-
-// Project coordinates to the chosen projection
-projectCoordinates(coordinates: [number, number], projection: MapProjection): [number, number]
-
-// Unproject coordinates from the chosen projection
-unprojectCoordinates(coordinates: [number, number], projection: MapProjection): [number, number]
-```
-
-`projectCoordinates` returns the input `[lng, lat]` for Mercator and uses an icosahedral
-face-based projection for Dymaxion.
-
-## Types
-
-### MapState
-
-```typescript
-interface MapState {
-  center: [number, number];
-  zoom: number;
-  projection: MapProjection;
-  minResolution: number;
-  maxResolution: number;
-}
-```
-
-### H3Cell
-
-```typescript
-interface H3Cell {
-  id: string;
-  center: [number, number];
-  bounds: [number, number][];
-}
-```
-
-`DEFAULT_MAP_STATE` (exported from `client/src/types/index.ts`) is Mercator at zoom 2 with
-`minResolution: 2` and `maxResolution: 5`.
+`getLeafletCellBoundary(cellId, projection, referenceLongitude?)` supplies geographic vertices for Mercator and Robinson. The optional reference longitude places the polygon near the current world copy as the view crosses the antimeridian. For Dymaxion, use the SVG surface’s d3 path pipeline. [Projection helpers](../../client/src/utils/projections.ts) · [Projection tests](../../client/src/utils/projections.test.ts)

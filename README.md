@@ -1,114 +1,47 @@
-# H3-Dymaxion Map
+# H3 Dymaxion Map
 
-[Project documentation](docs/README.md)
+Explore H3 cells over a world map and compare their geographic coordinates with a Dymaxion projection. The browser computes cell indexes and boundaries using H3. React provides the interface, Leaflet draws the tiled map, and d3 supplies the projected view.
 
-An interactive web application that combines Uber's H3 hexagonal grid system with various map projections, including the Dymaxion projection. This application allows users to visualize and analyze geographic data using hexagonal binning across different map projections.
+## Getting started
 
-## Features
+Use the Node.js version in [`.node-version`](.node-version) and its bundled npm. From the repository root:
 
-- Interactive map with H3 hexagonal grid overlay
-- Map projections:
-  - Mercator (default)
-  - Dymaxion - icosahedral (Airocean) projection with Fuller's face overlay
-  - Robinson - approximate; `getProjection('robinson')` falls back to Mercator
-- Configurable H3 resolution range (0-15; the app starts with 2-5)
-- Scale legend showing hex edge length and scale description
-- Dark mode interface
-- Responsive design
+```sh
+npm --prefix client ci
+npm run dev
+```
 
-## Technologies Used
+Open the address printed by Vite, usually `http://localhost:5173`. The lockfile lives in `client/`.
 
-- React + TypeScript
-- Vite
-- Material-UI
-- Leaflet (react-leaflet)
-- H3-js (Uber's H3 library)
-- D3-geo (for map projections)
-- Vitest + Testing Library (tests)
+## Use the map
 
-## Getting Started
+The app opens on the Mercator view at latitude 0°, longitude 0°, with H3 resolutions 2–5. Pan or zoom to inspect the map. Hover over a cell to highlight its immediate neighbors where they are drawn. Use the resolution controls to choose any interval within 0–15. The controls show the H3 average hexagon area for each end of the interval.
 
-### Prerequisites
+| Projection setting | View |
+| --- | --- |
+| Mercator | Interactive OpenStreetMap basemap with geographic H3 boundaries. |
+| Dymaxion | Full-globe Airocean SVG with the H3 grid, net outline, and graticule. Switch back to Mercator to resume the tiled viewport. |
+| Robinson | Mercator fallback. |
 
-- Node.js 26.14.0, as pinned in [`.node-version`](.node-version)
-- npm, bundled with that Node.js release
+The grid depicts sampled locations at each selected resolution. A visible gap can fall between the sampled points. Use the H3 hook for a cell lookup at a specific coordinate.
 
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/docxology/h3-dymaxion.git
-   cd h3-dymaxion
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm --prefix client ci
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open your browser and navigate to `http://localhost:5173`
-
-## Usage
-
-- Pan and zoom the map; H3 cells are loaded for the current viewport (`getHexagonsInBoundingBox`)
-- Hover a hexagon to highlight it together with its immediate neighbors
-- The bottom-left legend shows the hex edge length and scale description for the configured resolution range
-- Selecting the Dymaxion projection overlays Fuller's icosahedral faces
-
-Note: `MapControls` (projection select plus min/max resolution sliders) is implemented in
-`client/src/components/MapControls.tsx` but is not mounted by `App`, which runs with
-`DEFAULT_MAP_STATE` (Mercator, resolutions 2-5). See `docs/examples` for composing it yourself.
+The tiled view uses OpenStreetMap. The browser fetches map tiles at runtime. H3 cell calculations run locally, so a tile network error can leave the basemap blank while the H3 layer still renders. [Worked examples](docs/examples/README.md) · [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
 
 ## Development
 
-All commands run inside `client/`. The scripts in the repository root `package.json` delegate to
-them, so `npm test`, `npm run lint` and `npm run build` also work from the repository root.
+Run the same checks used in CI:
 
-```bash
-cd client
-npm run dev      # start the Vite dev server
-npm test         # run the Vitest suite once
-npm run lint     # run ESLint
-npm run build    # type-check (tsc -b) and build for production
-npm run preview  # serve the production build locally
+```sh
+npm run check
 ```
 
-### Project Structure
+The command runs Vitest, ESLint, and the TypeScript and Vite build. The static output is `client/dist/`. After a build, use `npm --prefix client run preview` to inspect it locally.
 
-```
-client/
-├── src/
-│   ├── components/    # React components (Map, MapControls)
-│   ├── hooks/         # Custom React hooks (useH3) and their tests
-│   ├── test/          # Vitest setup (jest-dom matchers)
-│   ├── types/         # TypeScript type definitions
-│   ├── utils/         # Utility functions (map projections) and their tests
-│   ├── App.tsx        # Main application component
-│   └── main.tsx       # Application entry point
-└── package.json       # Project dependencies
-```
-
-See `docs/api` for the component/hook API reference and `docs/examples` for usage examples.
-
-### Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+- [Client development guide](client/README.md)
+- [Components, H3 helpers, and coordinate conventions](docs/api/README.md)
+- [Technical manuscript and rendering](docs/manuscript/README.md)
+- [Documentation index](docs/README.md)
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- [Uber's H3 Library](https://h3geo.org/)
-- [Buckminster Fuller's Dymaxion Map](https://www.bfi.org/about-fuller/big-ideas/dymaxion-map/)
-- [OpenStreetMap Contributors](https://www.openstreetmap.org/)
+The source is available under the [MIT License](LICENSE). The basemap carries [OpenStreetMap contributor attribution](https://www.openstreetmap.org/copyright). [H3 documentation](https://h3geo.org/) · [Fuller’s Dymaxion Map](https://www.bfi.org/about-fuller/big-ideas/dymaxion-map/)
