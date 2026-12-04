@@ -1,6 +1,7 @@
 # Editing H3 Dymaxion documentation
 
 - Start with the [repository guidance](../AGENTS.md). Use the [documentation index](README.md) for reader navigation.
+- Use the [API reference guidance](api/AGENTS.md) for interface contracts and the [worked examples guidance](examples/AGENTS.md) for walkthroughs and snippets.
 - Check UI behavior against [`App.tsx`](../client/src/App.tsx) and the map components. Explain both the controls a reader can use and the options available when composing components.
 - Check H3 behavior against [`useH3.ts`](../client/src/hooks/useH3.ts) and coordinate order against [`projections.ts`](../client/src/utils/projections.ts). Distinguish geographic degrees, projected planar units, and Leaflet coordinate pairs.
 - Keep examples within the client’s existing build and test setup. State where commands run. The [client guide](../client/README.md) describes the supported local gates.
