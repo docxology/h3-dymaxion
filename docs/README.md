@@ -10,6 +10,7 @@ Start with the [project README](../README.md) to run the browser app.
 | Download the published PDF, standalone HTML, and evidence | [Manuscript release](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1) |
 | Check the manuscript sources or build an edition from your checkout | [Manuscript and rendering guide](manuscript/README.md) |
 | Reproduce the experiments and interpret their denominators | [Measurement guide](manuscript/evidence/README.md) |
+| Check the tracked SVGs or rebuild the manuscript figures | [Figure workflow](manuscript/README.md#update-the-figures) |
 | Cite the paper or the software | [Citation metadata](../CITATION.cff) |
 
 ## Reproduce the paper’s evidence
