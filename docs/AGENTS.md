@@ -7,3 +7,4 @@
 - Keep examples within the client’s existing build and test setup. State where commands run. The [client guide](../client/README.md) describes the supported local gates.
 - Keep manuscript sources and rendering instructions under [`manuscript/`](manuscript/README.md). Keep generated editions in the output locations documented there.
 - Follow the manuscript-specific guidance for evidence updates, edition checks, and the published release. [Manuscript contributor guide](manuscript/AGENTS.md)
+- The pinned Template checks Markdown under the manuscript folder recursively for evidence claims. Use the measurement guide for the offline scripts and their checked JSON receipts, and the figure workflow for the generator, registry, and tracked SVG and PNG assets. [Measurement guide](manuscript/evidence/README.md) · [Figure workflow](manuscript/README.md#update-the-figures)
