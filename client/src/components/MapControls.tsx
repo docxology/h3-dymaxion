@@ -1,4 +1,5 @@
 import { getHexagonAreaAvg, UNITS } from 'h3-js';
+import { useId } from 'react';
 import type { MapControls as MapControlsCallbacks, MapProjection } from '../types';
 
 interface MapControlsProps extends MapControlsCallbacks {
@@ -24,12 +25,19 @@ export function MapControls({
   onMinResolutionChange,
   onMaxResolutionChange,
 }: MapControlsProps) {
+  const id = useId();
+  const projectionId = `${id}-projection`;
+  const minResolutionId = `${id}-min-resolution`;
+  const maxResolutionId = `${id}-max-resolution`;
+  const minAreaId = `${id}-min-area`;
+  const maxAreaId = `${id}-max-area`;
+
   return (
     <section aria-label="Map controls" className="map-controls">
       <h2>Map settings</h2>
-      <label htmlFor="map-projection">Map projection</label>
+      <label htmlFor={projectionId}>Map projection</label>
       <select
-        id="map-projection"
+        id={projectionId}
         value={currentProjection}
         onChange={event => onProjectionChange(event.currentTarget.value as MapProjection)}
       >
@@ -39,33 +47,33 @@ export function MapControls({
       </select>
 
       <div className="resolution-control">
-        <label htmlFor="min-resolution">Minimum H3 resolution</label>
+        <label htmlFor={minResolutionId}>Minimum H3 resolution</label>
         <span aria-hidden="true">{minResolution}</span>
         <input
-          id="min-resolution"
+          id={minResolutionId}
           type="range"
           min={0}
           max={maxResolution}
           value={minResolution}
-          aria-describedby="min-area"
+          aria-describedby={minAreaId}
           onChange={event => onMinResolutionChange(event.currentTarget.valueAsNumber)}
         />
-        <p id="min-area">Average hexagon area {describeAverageArea(minResolution)}</p>
+        <p id={minAreaId}>Average hexagon area {describeAverageArea(minResolution)}</p>
       </div>
 
       <div className="resolution-control">
-        <label htmlFor="max-resolution">Maximum H3 resolution</label>
+        <label htmlFor={maxResolutionId}>Maximum H3 resolution</label>
         <span aria-hidden="true">{maxResolution}</span>
         <input
-          id="max-resolution"
+          id={maxResolutionId}
           type="range"
           min={minResolution}
           max={15}
           value={maxResolution}
-          aria-describedby="max-area"
+          aria-describedby={maxAreaId}
           onChange={event => onMaxResolutionChange(event.currentTarget.valueAsNumber)}
         />
-        <p id="max-area">Average hexagon area {describeAverageArea(maxResolution)}</p>
+        <p id={maxAreaId}>Average hexagon area {describeAverageArea(maxResolution)}</p>
       </div>
     </section>
   );
