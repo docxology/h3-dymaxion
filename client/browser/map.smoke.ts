@@ -63,7 +63,11 @@ for (const width of [320, 1280]) {
     await expect(net).toBeVisible();
     const sample = page.getByRole('combobox', { name: 'Sample H3 index' });
     await expect(sample).toBeEnabled();
-    await sample.press('ArrowDown');
+    await expect(sample).toHaveValue('');
+    await sample.focus();
+    await expect(sample).toBeFocused();
+    // Native typeahead finds an H3 index without opening the platform select menu.
+    await page.keyboard.press('8');
     await expect(sample).not.toHaveValue('');
     const inspector = page.getByRole('region', { name: 'Sample inspector' });
     await expect(inspector.getByText('Cell center')).toBeVisible();
