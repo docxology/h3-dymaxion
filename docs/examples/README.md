@@ -38,7 +38,7 @@ See the main [`App.tsx`](../../client/src/App.tsx) for how the app mounts the co
 
 ## Look up a cell and its neighbors
 
-This component shows how an H3 resolution change affects an exact point lookup. `setResolution` changes the hook state. The next render uses that resolution for the point and neighbor queries.
+After `setResolution` updates the hook state, the next render looks up the point at the new resolution. Pass the `cell.id` returned by `getHexagon` to `getNeighbors` to get its radius-one neighbors at the cell’s encoded resolution, excluding the cell itself.
 
 ```tsx
 import { useH3 } from './hooks/useH3';
@@ -99,4 +99,4 @@ export function describeSeamCell() {
 }
 ```
 
-Recompute the fixture’s measured path fragments and sample counts with the paper’s evidence runner. [Reproduce the paper’s evidence](../README.md#reproduce-the-papers-evidence)
+The [measurement script](../manuscript/evidence/measure.mjs) produces a [receipt](../manuscript/evidence/measurements.json) that records closed SVG seam fragments and their vertex counts separately from the bounds sampler’s unique-cell counts. [Reproduce the paper’s evidence](../README.md#reproduce-the-papers-evidence)
