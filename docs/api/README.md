@@ -35,11 +35,11 @@ The map passes the rendered H3 indexes to the inspector. A reader selects an act
 
 | Member | Behavior |
 | --- | --- |
-| `resolution` | The hook’s current H3 resolution. `useH3()` starts at 2. |
-| `setResolution(value)` | Changes the resolution for subsequent renders. The H3 resolution range is 0–15. |
+| `resolution` | The hook’s current H3 resolution. `useH3(initialResolution = 2)` sets the initial value at mount. |
+| `setResolution(value)` | Changes the resolution for subsequent renders. For both initialization and updates, `NaN` becomes 2. Other values are rounded down and then clamped to 0–15. |
 | `getHexagon(lat, lng)` | Returns the H3 index containing the coordinate, the cell center, and boundary vertices. H3 also has pentagonal cells. |
 | `getHexagonsInBoundingBox(north, south, east, west)` | Returns unique cells containing sampled coordinates. The bounds can cross the antimeridian. The result covers up to 11 positions per axis, including its endpoints, at the current resolution. |
-| `getNeighbors(id)` | Returns the cells in the radius-one H3 disk around `id`, excluding the center cell. |
+| `getNeighbors(id)` | Pass a canonical H3 ID such as `getHexagon(...).id`. Returns the radius-one H3 neighbors at that ID’s resolution, excluding the supplied cell. |
 
 The map samples each selected resolution separately, with at most 121 distinct cells per resolution and 1,936 across all 16 resolutions. A point-sized extent yields one sample. The bounds sampler intersects the latitude interval with −90° to 90°, wraps longitude for H3, and deduplicates indexes within each layer. When east is smaller than west, the longitude interval crosses the antimeridian. Each returned cell holds at least one sample point. Other cells intersecting the extent can fall between samples. The resolution sliders show average hexagon area, and the inspector shows the area of the selected cell. [Sampling measurements](../manuscript/evidence/README.md)
 
