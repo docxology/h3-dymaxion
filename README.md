@@ -19,7 +19,7 @@ Open the address printed by Vite, usually `http://localhost:5173`. The lockfile 
 
 The app opens on Mercator at latitude 0°, longitude 0°, with H3 resolutions 2–5. Pan and zoom on the tiled map, or hover over a cell to highlight its visible neighbors. Choose a resolution interval within 0–15. The controls show H3’s average hexagon area for both ends of the interval.
 
-Click or tap a rendered cell, or use **Sample resolution** and **Sample H3 index** under **Inspect a sample**. The inspector reports the cell’s resolution, grid type, geographic center, and area on the H3 sphere. Dymaxion also reports how many pieces the renderer draws for that cell. The title area counts sampled IDs, and the legend marks the active selection.
+Click or tap a rendered cell, or use **Sample resolution** and **Sample H3 index** under **Inspect a sample**. The inspector reports the cell’s resolution, **Cell type**, geographic center, and area on the H3 sphere. Dymaxion also reports how many pieces the renderer draws for that cell. The title area counts sampled IDs, and the legend marks the active selection.
 
 | Projection setting | View |
 | --- | --- |
