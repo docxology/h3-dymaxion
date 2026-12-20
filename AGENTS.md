@@ -11,7 +11,7 @@ npm --prefix client ci
 npm run check
 ```
 
-`npm run check` runs the unit tests, ESLint, and the TypeScript and Vite production build. CI uses the same Node.js pin and command. Use `npm test`, `npm run lint`, or `npm run build` to repeat an individual gate. CI also checks the manuscript sources and runs the renderer unit tests. The PDF and standalone HTML use a separately pinned Template workflow. [Manuscript and rendering guide](docs/manuscript/README.md)
+`npm run check` delegates to the client for unit tests, ESLint, and the TypeScript and Vite production build. CI reads the Node.js version from `.node-version` and runs the same check. Use `npm test`, `npm run lint`, or `npm run build` to repeat an individual check. CI also checks the manuscript sources and runs the renderer unit tests. To build the PDF and standalone HTML separately, use the pinned Template checkout in the [manuscript and rendering guide](docs/manuscript/README.md).
 
 ## Source boundaries
 
