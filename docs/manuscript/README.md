@@ -4,7 +4,26 @@
 
 ## Read and cite the published paper
 
-Download the PDF or standalone HTML and the accompanying evidence from the GitHub release. The Zenodo record identifies the published edition under DOI `10.5281/zenodo.24796567`. The published receipt identifies the source commit used for those files. Follow the build instructions below to render the source you have checked out. [GitHub release](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1) · [Zenodo record](https://doi.org/10.5281/zenodo.24796567) · [Published receipt](https://github.com/docxology/h3-dymaxion/releases/download/manuscript-v1/receipt.json)
+Zenodo published the open-access, MIT-licensed preprint on 2026-12-03.
+Cite this archived edition with version DOI `10.5281/zenodo.24796567`.
+The concept DOI is `10.5281/zenodo.24796566`. Both records leave the
+version field empty. [Zenodo record](https://zenodo.org/records/24796567) ·
+[DataCite metadata](https://api.datacite.org/dois/10.5281/zenodo.24796567)
+
+Both records identify Daniel Ari Friedman by ORCID
+`0000-0001-6232-9096`. Zenodo lists FractiAI as the affiliation.
+DataCite lists FractiAI and Active Inference Institute.
+[Zenodo record](https://zenodo.org/records/24796567) ·
+[DataCite metadata](https://api.datacite.org/dois/10.5281/zenodo.24796567)
+
+The records link the repository, exact source commit
+`90cf4cebbde493521f62861540dcb40287d786cf`, and the `manuscript-v1`
+release. Download the archived PDF, standalone HTML, evidence, and receipt
+from that release. The build instructions below render the local checked-out
+source revision. [Repository](https://github.com/docxology/h3-dymaxion) ·
+[Published source](https://github.com/docxology/h3-dymaxion/commit/90cf4cebbde493521f62861540dcb40287d786cf) ·
+[GitHub release](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1) ·
+[Published receipt](https://github.com/docxology/h3-dymaxion/releases/download/manuscript-v1/receipt.json)
 
 ## Check the sources
 
