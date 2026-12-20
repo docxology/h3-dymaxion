@@ -1,10 +1,15 @@
 # Evaluating placement, sampling, and distortion {#sec:verification}
 
-Run the software and measurement checks from the repository root with the Node.js release in `.node-version`.
+Run the software checks from the repository root with the Node.js release in `.node-version`.
 
 ```sh
 npm --prefix client ci
 npm run check
+```
+
+To compare the measurement receipts byte for byte, use a separate checkout of the [archived measurement source](https://github.com/docxology/h3-dymaxion/tree/0ce33aa2e3289725a40a4b8e53d065285280e90c) on Linux x64. Use its pinned Node runtime and install its client lockfile with `npm --prefix client ci` before running the checks. For a fresh readback in another environment, run each script without `--check` and compare its JSON output with the archived receipt.
+
+```sh
 node docs/manuscript/evidence/measure.mjs --check
 node docs/manuscript/evidence/coverage.mjs --check
 node docs/manuscript/evidence/distortion.mjs --check
@@ -12,9 +17,11 @@ node docs/manuscript/evidence/distortion.mjs --check
 
 The software tests use an asymmetric H3 cell at `latLngToCell(37.77, -122.42, 8)` to expose swapped axes in the geographic adapter. They check the full boundary and compare the first vertex against `[37.768823, -122.416823]` in latitude and longitude degrees. They also test equivalent viewport longitude copies, point extents, and one bound for every resolution layer. The application test uses local Leaflet substitutes for its geographic branch and the actual SVG for its Dymaxion branch. It exercises keyboard resolution changes, switching views, and preservation of the previous geographic center and zoom. The production gate includes ESLint, TypeScript, and the Vite build. [@checks; @viewportchecks; @apptest]
 
-The locked check passed all 31 Vitest tests across five files on Node.js 26.14.0. A separate production-build check used Chromium 156.0.8078.79 at viewport widths of 320, 390, and 1,280 CSS pixels, each at a height of 800 pixels. Playwright intercepted geographic tile requests and supplied a local fixture. The check exercised keyboard selection, touch and pointer inspection, switching views, and visibility of the selected cell’s center marker. The full Dymaxion resolution range produced 1,458 SVG cell path elements at each tested width. This count describes rendered elements, which can contain several clipped subpaths.
+An offline replay of the [published edition's source](https://github.com/docxology/h3-dymaxion/commit/90cf4cebbde493521f62861540dcb40287d786cf) on Node.js 26.14.0 passed 33 Vitest tests across five files, along with lint and the production build. The original unit-test transcript remains unavailable. In a separate bounded browser check of that archived build, Chrome for Testing on macOS arm64 received the HTML, JavaScript, and CSS, but the geographic map did not become visible. The original browser interaction and rendered-cell counts remain unverified.
 
-The measurement script loads the same projection, path, and sampling helpers the client uses. It ran on Node.js 26.14.0 with h3-js 4.5.0, d3-geo 3.1.2, and d3-geo-polygon 2.1.0. The receipt records those versions along with SHA-256 digests of the client lockfile and the measured utility sources. Checksums bind those inputs to the replay. The point-grid, path, and workload checks can be reproduced from the baseline receipt and project sources. Separate receipts bind the exhaustive center counts and the local distortion estimates to the sampler and projection implementations.
+The measurement script loads the same projection, path, and sampling helpers the client uses. The archived Linux x64 run used Node.js 26.14.0, h3-js 4.5.0, d3-geo 3.1.2, and d3-geo-polygon 2.1.0. The [coordinate and path receipt](https://github.com/docxology/h3-dymaxion/blob/0ce33aa2e3289725a40a4b8e53d065285280e90c/docs/manuscript/evidence/measurements.json) supplies the point-grid, seam, and sampling workload results. The [center membership receipt](https://github.com/docxology/h3-dymaxion/blob/0ce33aa2e3289725a40a4b8e53d065285280e90c/docs/manuscript/evidence/coverage.json) records the exhaustive comparison. The [distortion receipt](https://github.com/docxology/h3-dymaxion/blob/0ce33aa2e3289725a40a4b8e53d065285280e90c/docs/manuscript/evidence/distortion.json) records the local estimates. The receipts include SHA-256 digests that tie their results to the relevant inputs.
+
+A separate Darwin arm64 readback of the [later checked client](https://github.com/docxology/h3-dymaxion/commit/57add81aef0a2e143d912584259b5b4b27dc2505) matched the archived center membership and distortion results once platform and lockfile metadata were separated from the comparison. The point-grid maxima, seam results, and sample counts also matched. Some named-point residuals differed below the acceptance threshold. The values shown below are from the archived Linux receipts. The source citations identify the [reviewed code baseline](https://github.com/docxology/h3-dymaxion/tree/4203c206859db73f39b5e5791012ef616a481ea4). The archived measurement source and the published edition have their own revision identifiers.
 
 ## Point round-trip residuals {#sec:round-trip-evaluation}
 
