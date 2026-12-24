@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export type MapProjection = 'mercator' | 'robinson' | 'dymaxion';
 
 export interface MapState {
@@ -23,22 +25,16 @@ export interface H3Cell {
 }
 
 export interface MapControlsProps {
-  currentState: MapState;
-  onStateChange: (newState: Partial<MapState>) => void;
+  currentProjection: MapProjection;
+  minResolution: number;
+  maxResolution: number;
+  onProjectionChange: (projection: MapProjection) => void;
+  onMinResolutionChange: (value: number) => void;
+  onMaxResolutionChange: (value: number) => void;
 }
 
 export interface MapProps {
   initialState: MapState;
-  onStateChange: (newState: Partial<MapState>) => void;
-}
-
-export interface H3LayerProps {
-  cells: H3Cell[];
-  projection: MapProjection;
-  minResolution: number;
-  maxResolution: number;
-}
-
-export interface MapControls {
-  onProjectionChange: (projection: MapProjection) => void;
+  onStateChange?: (state: MapState) => void;
+  controls?: ReactNode;
 } 

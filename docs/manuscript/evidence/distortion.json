@@ -13,8 +13,8 @@
       "lockfile_integrity": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg=="
     },
     "d3-geo-polygon": {
-      "version": "2.1.0",
-      "lockfile_integrity": "sha512-Oms/zRyUOQ3LFoXtNt/IO5YeHZ8Lq2rvKZjeEdUiskNof0i1HtId0SV4+KGuBurC5ck1BztcPr5PX2lpKyjF7w=="
+      "version": "2.2.0",
+      "lockfile_integrity": "sha512-U3Ug0Dqv0Ufmf0yFAzEr2rWDPCVbm/e3ChXN6AQM9TPbTTYwDfdPpCVcj8Qun4cGuadHgt4DKk1dYhvxK5mhiQ=="
     },
     "d3-geo-projection": {
       "version": "4.0.0",
@@ -22,7 +22,7 @@
     }
   },
   "input_sha256": {
-    "client/package-lock.json": "b7ffbaea61aa0eeac3c2a783ce87b7741e34df5b3700626bec4297feb620fd38",
+    "client/package-lock.json": "7a12967eeb8d1884a02669c921d0c84be06b3d116fa80173139fdfe74d178772",
     "client/src/utils/projections.ts": "290e8fb4580fb0759785d073625f5e142b2d2abb2b9f7ffe4ebb4a5b8c926621",
     "docs/manuscript/evidence/distortion.mjs": "2d4bbf71a5534c3a2bbde0f0ae6dfe47b32344069df4b2a19979c28a158fbfc3"
   },

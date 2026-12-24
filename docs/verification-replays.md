@@ -47,5 +47,6 @@ include copies of those logs.
 | Wide-range browser check | `a540a74be41f0a45c7f2a131a333b0f77b45efdc5a0aa104dd456a456a2e54ec` |
 | Resolution-zero browser check | `a73dd2e51271e4d660182c6b607ec9246ee6b0d8ec9bed9ef760943bdb161d97` |
 
-The [archived measurement source](https://github.com/docxology/h3-dymaxion/tree/0ce33aa2e3289725a40a4b8e53d065285280e90c)
-and its Linux x64 receipts still supply the manuscript's geometry results.
+The [checked measurement receipts](https://github.com/docxology/h3-dymaxion/blob/main/docs/manuscript/evidence/measurements.json)
+on `main` supply the manuscript's geometry results, refreshed from the current
+client lockfile; the archived source remains available for the earlier replay.
