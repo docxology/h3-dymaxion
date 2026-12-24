@@ -1,10 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, Polygon, TileLayer, useMap, useMapEvent } from 'react-leaflet';
 import type { Map as LeafletMap, Polygon as LeafletPolygon } from 'leaflet';
 import { gridDisk } from 'h3-js';
 import 'leaflet/dist/leaflet.css';
 import { getLeafletCellBoundary, sampleResolutionLayers } from '../utils/h3Cells';
-import type { MapState } from '../types';
+import type { MapProps, MapState } from '../types';
 import { CellInspector } from './CellInspector';
 
 const DymaxionMap = lazy(() => import('./DymaxionMap'));
@@ -16,12 +16,6 @@ const viewTitles = {
 };
 
 const countFormat = new Intl.NumberFormat();
-
-interface MapProps {
-  initialState: MapState;
-  onStateChange?: (state: MapState) => void;
-  controls?: ReactNode;
-}
 
 interface CellDisplayProps {
   selectedCell: string | null;

@@ -144,8 +144,9 @@ def standalone_html(path, config=None, source_epoch=0):
                 return attribute.group()
             if urlsplit(uri).scheme:
                 raise ValueError(f"Nonlocal HTML resource: {uri}")
+            root = path.parent.parent.resolve()
             asset = (path.parent / uri).resolve()
-            if not asset.is_relative_to(path.parent.parent) or not asset.is_file():
+            if not asset.is_relative_to(root) or not asset.is_file():
                 raise ValueError(f"Missing or escaping HTML resource: {uri}")
             if asset not in assets:
                 mime = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"

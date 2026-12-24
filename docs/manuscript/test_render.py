@@ -57,6 +57,24 @@ class StandaloneHtmlTests(TestCase):
         self.assertNotIn("MathJax", result)
         self.assertNotIn("cdn.jsdelivr.net", result)
 
+    def test_embeds_resources_when_output_path_has_a_symlinked_ancestor(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            real = root / "real"
+            figures = real / "figures"
+            figures.mkdir(parents=True)
+            (figures / "diagram.png").write_bytes(b"image payload")
+            web = real / "web"
+            web.mkdir()
+            (web / "index.html").write_text(
+                '<img src="../figures/diagram.png" alt="Diagram">',
+                encoding="utf-8",
+            )
+            alias = root / "alias"
+            alias.symlink_to(real, target_is_directory=True)
+            result = standalone_html(alias / "web" / "index.html")
+        self.assertIn("data:image/png;base64,aW1hZ2UgcGF5bG9hZA==", result)
+
     def test_rejects_an_external_resource(self):
         with TemporaryDirectory() as directory:
             page = Path(directory) / "index.html"

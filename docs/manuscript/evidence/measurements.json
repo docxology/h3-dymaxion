@@ -6,10 +6,10 @@
   "packages": {
     "h3-js": "4.5.0",
     "d3-geo": "3.1.2",
-    "d3-geo-polygon": "2.1.0"
+    "d3-geo-polygon": "2.2.0"
   },
   "input_sha256": {
-    "client/package-lock.json": "b7ffbaea61aa0eeac3c2a783ce87b7741e34df5b3700626bec4297feb620fd38",
+    "client/package-lock.json": "7a12967eeb8d1884a02669c921d0c84be06b3d116fa80173139fdfe74d178772",
     "client/src/utils/h3Cells.ts": "506a45597683b01c17aaa73db2118e78f213086b9e32a029e2ae28cf94046073",
     "client/src/utils/dymaxionPaths.ts": "0566016c3171e597eb810f2822fecf72bf16d447c0b0eb66409f21634c2fd664",
     "client/src/utils/projections.ts": "290e8fb4580fb0759785d073625f5e142b2d2abb2b9f7ffe4ebb4a5b8c926621"

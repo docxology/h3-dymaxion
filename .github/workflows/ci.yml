@@ -26,6 +26,12 @@ jobs:
         run: |
           python3 docs/manuscript/render.py --check
           python3 -B -m unittest discover -s docs/manuscript -p test_render.py
+      - name: Check measurement receipts and figures
+        run: |
+          node docs/manuscript/evidence/measure.mjs --check
+          node docs/manuscript/evidence/coverage.mjs --check
+          node docs/manuscript/evidence/distortion.mjs --check
+          node docs/manuscript/figures/generate-figures.mjs --check
 
   browser:
     runs-on: ubuntu-latest

@@ -1,14 +1,6 @@
 import { getHexagonAreaAvg, UNITS } from 'h3-js';
 import { useId } from 'react';
-import type { MapControls as MapControlsCallbacks, MapProjection } from '../types';
-
-interface MapControlsProps extends MapControlsCallbacks {
-  currentProjection: MapProjection;
-  minResolution: number;
-  maxResolution: number;
-  onMinResolutionChange: (value: number) => void;
-  onMaxResolutionChange: (value: number) => void;
-}
+import type { MapControlsProps, MapProjection } from '../types';
 
 const areaFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 3 });
 
