@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "rasterizer": "librsvg 2.60.0",
+  "zoom": 2,
+  "fonts": "DejaVu",
+  "figures": {
+    "map-routes": {
+      "svg_sha256": "88d97ab4f1b763fb2bbc0f1db0842c112a8d2116436ea6607a88ef555a703dcc",
+      "png_sha256": "8bfec8633fd89ee9355719e5f0343c4db8a9aa5074f4de4e00e61484189887fc",
+      "png_bytes": 350307
+    },
+    "coordinate-contract": {
+      "svg_sha256": "b22abab98b1e5b7b066d9c6ebeddc93cb935930bf329dd7b3a41694248444d39",
+      "png_sha256": "5777be18d09cfa3c4c9d060aac48c72938cc0ed75da97c07a214c9f1ce012070",
+      "png_bytes": 265865
+    },
+    "seam-paths": {
+      "svg_sha256": "4ffcff01a27944005a694cd2c6c9bc55c9d91562475df67c2158258b86cda92c",
+      "png_sha256": "7faebb9a094032ee96e1c26a313aec8fdb821b20e0499f084b08935a581f1eaa",
+      "png_bytes": 605572
+    },
+    "sampling-workloads": {
+      "svg_sha256": "edfa3b80c8c5c55fc9096744430a8a74db73471d5cafb7129ee1fb2af2135276",
+      "png_sha256": "071e5917577692b873bc5414c9b34711d9dea948c84d76a631df6a26a8e63268",
+      "png_bytes": 243998
+    },
+    "round-trip-errors": {
+      "svg_sha256": "3e36c595ba37440a727ff7206bf0e622401f3d5d5d5437e2f596f1d10c611b5e",
+      "png_sha256": "27417f807e611f2953c4b474feecb19482d4a5316eb8db81a42aac9d64d63f97",
+      "png_bytes": 277093
+    },
+    "center-membership": {
+      "svg_sha256": "e61473c0468241a50a3d969e327e8a14ea3d7cacea75504da67de97000df65af",
+      "png_sha256": "2a77a910c2595c140b91d7953cd4f73c1aa463b44cb1ee2d40ddc28b9e8c14d5",
+      "png_bytes": 428145
+    },
+    "local-distortion": {
+      "svg_sha256": "6250a65d4f8db3fab8c93680be58d6c0da9879496fde510f4a0e7c931e18c11a",
+      "png_sha256": "41723ddff7e30f24ead0833f6827aa2ce597f53beb144ef0dd5658149c85d5d0",
+      "png_bytes": 346264
+    }
+  }
+}

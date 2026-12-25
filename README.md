@@ -33,13 +33,27 @@ The tiled view uses OpenStreetMap. The browser fetches map tiles at runtime. H3 
 
 ## Development
 
-Run the same checks used in CI:
+Install the locked client dependencies and run the client gate:
 
 ```sh
+npm --prefix client ci
 npm run check
 ```
 
-The command runs Vitest, ESLint, and the TypeScript and Vite build. The static output is `client/dist/`. After a build, use `npm --prefix client run preview` to inspect it locally.
+`npm run check` runs Vitest, ESLint, and the TypeScript and Vite build. CI also runs the manuscript source checks, the evidence and figure checks, and the Playwright browser suite. The full set is defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml); run it from the repository root with:
+
+```sh
+python3 docs/manuscript/render.py --check
+python3 -B -m unittest discover -s docs/manuscript -p test_render.py
+node docs/manuscript/evidence/measure.mjs --check
+node docs/manuscript/evidence/coverage.mjs --check
+node docs/manuscript/evidence/distortion.mjs --check
+node docs/manuscript/figures/generate-figures.mjs --check
+(cd client && npx --no-install playwright install --only-shell chromium)
+npm --prefix client run test:browser
+```
+
+The measurement receipts in CI were recorded on Linux x64 with the Node.js version in [`.node-version`](.node-version); see the [measurement guide](docs/manuscript/evidence/README.md) for the refresh workflow. The static output is `client/dist/`. After a build, use `npm --prefix client run preview` to inspect it locally.
 
 - [Client development guide](client/README.md)
 - [Components, H3 helpers, and coordinate conventions](docs/api/README.md)

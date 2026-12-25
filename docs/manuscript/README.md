@@ -55,10 +55,12 @@ Open `h3-dymaxion.pdf` for print and `h3-dymaxion.html` for a self-contained bro
 
 ## Update the figures
 
-The figure producer reads the checked measurements and the installed client’s geometry helpers. Run it with `--check` to verify the tracked SVGs. Omit `--check` to regenerate them after updating the measurements or figure design. Rasterize each regenerated SVG with librsvg 2.60.0 and DejaVu fonts. [Figure registry](figures/figure_registry.json)
+The figure producer reads the checked measurements and the installed client’s geometry helpers. Run it with `--check` to verify the tracked SVGs and confirm that every registered PNG matches the raster manifest, which records each SVG digest and PNG byte size and digest. Omit `--check` to regenerate the SVGs after updating the measurements or figure design. Rasterize each regenerated SVG with librsvg 2.60.0 and DejaVu fonts at 2x zoom, refresh the raster manifest, and rerun the check. [Figure registry](figures/figure_registry.json) · [Raster manifest](figures/raster_manifest.json)
 
 ```sh
 node docs/manuscript/figures/generate-figures.mjs --check
 rsvg-convert --zoom 2 --output docs/manuscript/figures/coordinate-contract.png \
   docs/manuscript/figures/coordinate-contract.svg
+node docs/manuscript/figures/generate-figures.mjs --write-raster-manifest
+node docs/manuscript/figures/generate-figures.mjs --check
 ```

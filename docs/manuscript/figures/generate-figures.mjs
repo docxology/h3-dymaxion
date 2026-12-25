@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -479,11 +480,86 @@ const figures = {
   'local-distortion': localDistortion(),
 };
 const check = process.argv.includes('--check');
+const writeRasterManifest = process.argv.includes('--write-raster-manifest');
+if (process.argv.slice(2).some(argument => !['--check', '--write-raster-manifest'].includes(argument))
+    || (check && writeRasterManifest)) {
+  throw new Error('Use generate-figures.mjs with --check, --write-raster-manifest, or no option.');
+}
+
+function sha256(contents) {
+  return createHash('sha256').update(contents).digest('hex');
+}
+
+const registry = JSON.parse(readFileSync(new URL('figure_registry.json', import.meta.url), 'utf8'));
+const registered = new Map(Object.values(registry).map(entry => [entry.filename.replace(/\.png$/, ''), entry.filename]));
+const rasterSettings = { rasterizer: 'librsvg 2.60.0', zoom: 2, fonts: 'DejaVu' };
+
+function checkFiguresAgainstRegistry() {
+  for (const name of Object.keys(figures)) {
+    if (!registered.has(name)) throw new Error(`${name} is missing from figure_registry.json`);
+  }
+  for (const name of registered.keys()) {
+    if (!Object.hasOwn(figures, name)) throw new Error(`${name} is registered but not generated`);
+  }
+}
+
+function checkRasters() {
+  const manifest = JSON.parse(readFileSync(new URL('raster_manifest.json', import.meta.url), 'utf8'));
+  if (manifest.schema_version !== 1) throw new Error('Unsupported raster manifest schema');
+  for (const [key, value] of Object.entries(rasterSettings)) {
+    if (manifest[key] !== value) throw new Error(`Raster manifest ${key} differs from the documented ${value}`);
+  }
+  for (const [name, contents] of Object.entries(figures)) {
+    const entry = manifest.figures?.[name];
+    if (!entry) throw new Error(`${name} is missing from the raster manifest`);
+    if (entry.svg_sha256 !== sha256(contents)) {
+      throw new Error(`${name}.svg changed after rasterization; rasterize it and run --write-raster-manifest`);
+    }
+    const pngName = registered.get(name);
+    const pngPath = new URL(pngName, import.meta.url);
+    if (!existsSync(pngPath)) throw new Error(`${pngName} is missing; rasterize ${name}.svg`);
+    const png = readFileSync(pngPath);
+    if (entry.png_bytes !== png.length || entry.png_sha256 !== sha256(png)) {
+      throw new Error(`${pngName} differs from the raster manifest; rasterize ${name}.svg and run --write-raster-manifest`);
+    }
+  }
+  if (Object.keys(manifest.figures ?? {}).length !== Object.keys(figures).length) {
+    throw new Error('The raster manifest lists figures that are not generated');
+  }
+}
+
+function writeRasterManifestFile() {
+  const entries = {};
+  for (const [name, contents] of Object.entries(figures)) {
+    const svgPath = new URL(`${name}.svg`, import.meta.url);
+    if (readFileSync(svgPath, 'utf8') !== contents) {
+      throw new Error(`${name}.svg on disk differs from the generated sources; run generate-figures.mjs first`);
+    }
+    const pngName = registered.get(name);
+    const pngPath = new URL(pngName, import.meta.url);
+    if (!existsSync(pngPath)) throw new Error(`${pngName} is missing; rasterize ${name}.svg first`);
+    const png = readFileSync(pngPath);
+    entries[name] = { svg_sha256: sha256(contents), png_sha256: sha256(png), png_bytes: png.length };
+  }
+  const manifest = { schema_version: 1, ...rasterSettings, figures: entries };
+  writeFileSync(new URL('raster_manifest.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log('Wrote docs/manuscript/figures/raster_manifest.json');
+}
+
+checkFiguresAgainstRegistry();
 for (const [name, contents] of Object.entries(figures)) {
   const destination = fileURLToPath(new URL(`${name}.svg`, import.meta.url));
   if (check) {
     if (readFileSync(destination, 'utf8') !== contents) throw new Error(`${name}.svg differs from the checked sources`);
-  } else {
+  } else if (!writeRasterManifest) {
     writeFileSync(destination, contents);
   }
+}
+if (check) {
+  checkRasters();
+  console.log('Figure SVGs and raster manifest match the generated sources.');
+} else if (writeRasterManifest) {
+  writeRasterManifestFile();
+} else {
+  console.log('Wrote figure SVGs. Rasterize changed figures with rsvg-convert, then run --write-raster-manifest.');
 }

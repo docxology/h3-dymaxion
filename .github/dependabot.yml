@@ -1,4 +1,6 @@
 # The root npm manifest delegates to the client, which owns the dependency lockfile.
+# Lockfile changes invalidate the checked measurement receipts; see
+# docs/manuscript/evidence/README.md#refresh-receipts-after-a-client-lockfile-change
 version: 2
 updates:
   - package-ecosystem: "npm"
