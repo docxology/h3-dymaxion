@@ -13,6 +13,28 @@ node docs/manuscript/evidence/distortion.mjs --check
 
 Run a script without an option to inspect a fresh JSON receipt on stdout. Use `--write` when updating the frozen evidence for a changed method or toolchain. Review the resulting figures and article claims together. The checked edition uses Linux x64.
 
+## Refresh receipts after a client lockfile change
+
+Every receipt hashes `client/package-lock.json`, so a dependency-update PR invalidates the checked receipts. The receipts also compare the runtime, platform, architecture, package versions, and input digests byte for byte. Regenerate them on Linux x64 with the Node.js version in `.node-version` (the checked receipts record Node.js 26.14.0; the `ubuntu-latest` GitHub Actions runner is Linux x64), then refresh the figures and verify the tree:
+
+```sh
+npm --prefix client ci
+node docs/manuscript/evidence/measure.mjs --write
+node docs/manuscript/evidence/coverage.mjs --write
+node docs/manuscript/evidence/distortion.mjs --write
+node docs/manuscript/figures/generate-figures.mjs
+# Rasterize each changed SVG with librsvg 2.60.0 at 2x zoom, for example:
+rsvg-convert --zoom 2 --output docs/manuscript/figures/map-routes.png \
+  docs/manuscript/figures/map-routes.svg
+node docs/manuscript/figures/generate-figures.mjs --write-raster-manifest
+node docs/manuscript/evidence/measure.mjs --check
+node docs/manuscript/evidence/coverage.mjs --check
+node docs/manuscript/evidence/distortion.mjs --check
+node docs/manuscript/figures/generate-figures.mjs --check
+```
+
+Run the evidence scripts in that order: `coverage.mjs` hashes `measurements.json`, and the figures read all three receipts. Commit the refreshed receipts, SVGs, PNGs, and raster manifest together so the dependency-only PR passes the receipt and figure checks.
+
 | Measurement | Units and inputs | What to infer |
 | --- | --- | --- |
 | Forward and inverse projections | Central angle in degrees, computed from a deterministic longitude-latitude grid with wrapped longitude differences. [Projection helpers](../../../client/src/utils/projections.ts) | Numerical self-consistency at the sampled points. Distortion, survey accuracy, and pole behavior require separate tests. |

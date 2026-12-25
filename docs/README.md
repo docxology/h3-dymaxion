@@ -10,7 +10,7 @@ Start with the [project README](../README.md) to run the browser app.
 | Download the published PDF, standalone HTML, and evidence | [Manuscript release](https://github.com/docxology/h3-dymaxion/releases/tag/manuscript-v1) |
 | Check the manuscript sources or build an edition from your checkout | [Manuscript and rendering guide](manuscript/README.md) |
 | Reproduce the experiments and interpret their denominators | [Measurement guide](manuscript/evidence/README.md) |
-| Check the tracked SVGs or rebuild the manuscript figures | [Figure workflow](manuscript/README.md#update-the-figures) |
+| Check the tracked SVGs and PNG rasters or rebuild the manuscript figures | [Figure workflow](manuscript/README.md#update-the-figures) |
 | Cite the paper or the software | [Citation metadata](../CITATION.cff) |
 
 ## Reproduce the paper’s evidence
@@ -24,4 +24,4 @@ node docs/manuscript/evidence/coverage.mjs --check
 node docs/manuscript/evidence/distortion.mjs --check
 ```
 
-The three receipts cover [coordinates and seam clipping](manuscript/evidence/measurements.json), [sampled center coverage](manuscript/evidence/coverage.json), and [local distortion](manuscript/evidence/distortion.json). Center coverage counts H3 identifiers against a geographic reference window. Distortion compares small displacements on the sphere with displacements in the drawing plane. Consult the measurement guide for units, boundary rules, and the scope of each result. On another platform, run the scripts without `--check` to inspect their JSON on standard output. [Measurement guide](manuscript/evidence/README.md)
+The three receipts cover [coordinates and seam clipping](manuscript/evidence/measurements.json), [sampled center coverage](manuscript/evidence/coverage.json), and [local distortion](manuscript/evidence/distortion.json). Center coverage counts H3 identifiers against a geographic reference window. Distortion compares small displacements on the sphere with displacements in the drawing plane. Consult the measurement guide for units, boundary rules, and the scope of each result. On another platform, run the scripts without `--check` to inspect their JSON on standard output. A client lockfile change invalidates the checked receipts; follow the [refresh workflow](manuscript/evidence/README.md#refresh-receipts-after-a-client-lockfile-change) to regenerate them and the figures. [Measurement guide](manuscript/evidence/README.md)
