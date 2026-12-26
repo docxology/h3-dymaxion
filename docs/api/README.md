@@ -56,3 +56,7 @@ When reusing the hook, call the setter when the resolution changes. The initial 
 `mercator` applies the Mercator projection. `dymaxion` selects the Airocean projection. `robinson` uses the Mercator fallback.
 
 `getLeafletCellBoundary(cellId, projection, referenceLongitude?)` supplies an array of `[latitude, longitude]` degree pairs for Mercator and Robinson. Passing any other projection throws `RangeError`. With no reference longitude it returns the native H3 boundary vertices without an added closing vertex. A reference longitude in degrees chooses the nearby world copy and preserves vertex latitude. `getDymaxionCellPath(cellId)` takes H3’s closed counterclockwise GeoJSON ring of `[longitude, latitude]` pairs and reverses it to clockwise winding for d3. It returns one SVG path string or `null` if there is no drawable path. One string can contain several seam-clipped subpaths for the same index. The inspector counts the emitted SVG `M` commands. Both helpers propagate errors thrown by H3 for invalid indexes. [Projection helpers](../../client/src/utils/projections.ts) · [Dymaxion paths](../../client/src/utils/dymaxionPaths.ts) · [Projection tests](../../client/src/utils/projections.test.ts)
+
+## Generated index
+
+[API index](index.md) lists exported client modules, components, helpers and hooks generated from `client/src/` by `scripts/build_api_docs.py`.
