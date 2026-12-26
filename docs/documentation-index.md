@@ -32,7 +32,6 @@ Interactive map combining Uber's H3 hexagonal grid with multiple map projections
 | [`examples/AGENTS.md`](examples/AGENTS.md) | repository documentation |
 | [`examples/README.md`](examples/README.md) | repository documentation |
 | [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
-| [`manuscript/01_abstract.md`](manuscript/01_abstract.md) | repository documentation |
 | [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
 | [`manuscript/02_architecture.md`](manuscript/02_architecture.md) | repository documentation |
 | [`manuscript/02_methods.md`](manuscript/02_methods.md) | repository documentation |
