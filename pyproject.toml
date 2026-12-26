@@ -1,0 +1,10 @@
+[project]
+name = "h3-dymaxion"
+version = "1.0.0"
+license = { text = "MIT" }
+description = "Interactive map combining the H3 hexagonal grid with Mercator, Dymaxion, and Robinson projections, with local H3 computations and projection-seam analysis."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "PyYAML>=6.0"]

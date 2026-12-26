@@ -25,3 +25,12 @@ node docs/manuscript/evidence/distortion.mjs --check
 ```
 
 The three receipts cover [coordinates and seam clipping](manuscript/evidence/measurements.json), [sampled center coverage](manuscript/evidence/coverage.json), and [local distortion](manuscript/evidence/distortion.json). Center coverage counts H3 identifiers against a geographic reference window. Distortion compares small displacements on the sphere with displacements in the drawing plane. Consult the measurement guide for units, boundary rules, and the scope of each result. On another platform, run the scripts without `--check` to inspect their JSON on standard output. A client lockfile change invalidates the checked receipts; follow the [refresh workflow](manuscript/evidence/README.md#refresh-receipts-after-a-client-lockfile-change) to regenerate them and the figures. [Measurement guide](manuscript/evidence/README.md)
+
+## Repository standard and navigation
+
+- [documentation-index.md](documentation-index.md) — complete index of repository and standard documents
+- [repository-standard.md](repository-standard.md) — docxology public-repository standard followed here
+- [verification.md](verification.md) — reproducible verification commands and scope
+- [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
+- [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
+- [api/README.md](api/README.md) — API reference index
