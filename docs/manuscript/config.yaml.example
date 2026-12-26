@@ -1,0 +1,62 @@
+paper:
+  title: "Your H3 Dymaxion Manuscript"
+  subtitle: "Projection seams, local distortion, and sampled coverage"
+  version: "1.0.0"
+
+authors:
+  - name: "Your Name"
+    orcid: "0000-0000-0000-0000"
+    affiliations:
+      - "FractiAI"
+      - "Active Inference Institute"
+
+publication:
+  github_repository: "docxology/h3-dymaxion"
+  repository_url: "https://github.com/docxology/h3-dymaxion"
+  doi: ""
+  release_status: "unreleased"
+  transmission_bookends:
+    enabled: false
+
+metadata:
+  language: "en"
+  license: MIT
+
+keywords:
+  - "H3 discrete global grid"
+  - "Dymaxion projection"
+  - "map projections"
+  - "projection distortion"
+  - "antimeridian"
+  - "geospatial sampling"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+rendering:
+  section_breaks: false
+  figure_height_fraction: 0.42
+
+llm:
+  reviews:
+    enabled: false
+  translations:
+    enabled: false
+
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_architecture.md
+  - 02_methods.md
+  - 03_results.md
+  - 03_verification.md
+  - 04_discussion.md
+  - 04_limitations.md
+  - 99_references.md

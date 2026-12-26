@@ -8,7 +8,10 @@ license: MIT
 repository-code: "https://github.com/docxology/h3-dymaxion"
 url: "https://github.com/docxology/h3-dymaxion"
 authors:
-  - name: "H3-Dymaxion Contributors"
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: "FractiAI, Active Inference Institute"
 preferred-citation:
   type: report
   title: "Rendering H3 Cells on Mercator and Dymaxion Maps"

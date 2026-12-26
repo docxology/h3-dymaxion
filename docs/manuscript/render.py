@@ -54,7 +54,7 @@ def digest(path):
 
 def check_sources():
     sections = sorted(MANUSCRIPT.glob("[0-9][0-9]_*.md"))
-    expected = {"01_abstract.md", "02_architecture.md", "03_verification.md", "99_references.md"}
+    expected = {"00_abstract.md", "02_architecture.md", "03_verification.md", "99_references.md"}
     if not expected <= {path.name for path in sections}:
         raise ValueError("Missing abstract, architecture, verification, or references source")
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))

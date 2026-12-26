@@ -52,7 +52,6 @@ llm:
 
 files:
   - 00_abstract.md
-  - 01_abstract.md
   - 01_introduction.md
   - 02_architecture.md
   - 02_methods.md
