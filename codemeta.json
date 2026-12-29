@@ -1,11 +1,11 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "compliance-h3-dymaxion",
-  "description": "Interactive map combining the H3 hexagonal grid with Mercator, Dymaxion, and Robinson projections, with local H3 computations and projection-seam analysis.",
+  "name": "h3-dymaxion",
+  "description": "Interactive H3 map with a tiled Mercator view and a Dymaxion world net. The Robinson option uses the Mercator view.",
   "version": "1.0.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
-  "codeRepository": "https://github.com/docxology/compliance-h3-dymaxion",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/docxology/h3-dymaxion",
   "author": [
     {
       "@type": "Person",

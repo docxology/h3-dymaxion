@@ -2,9 +2,12 @@
 name = "h3-dymaxion"
 version = "1.0.0"
 license = { text = "MIT" }
-description = "Interactive map combining the H3 hexagonal grid with Mercator, Dymaxion, and Robinson projections, with local H3 computations and projection-seam analysis."
+description = "Interactive H3 map with a tiled Mercator view and a Dymaxion world net. The Robinson option uses the Mercator view."
 requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "PyYAML>=6.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

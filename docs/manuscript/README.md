@@ -1,6 +1,6 @@
 # H3-Dymaxion technical manuscript
 
-*Rendering H3 Cells on Mercator and Dymaxion Maps* follows an H3 cell boundary into a geographic Leaflet view and a planar Dymaxion view. The numbered Markdown files contain the article. [Configuration](config.yaml) · [References](references.bib) · [Citation](../../CITATION.cff)
+*Rendering H3 Cells on Mercator and Dymaxion Maps* follows an H3 cell boundary into a geographic Leaflet view and a planar Dymaxion view. The numbered Markdown files contain the article. See the [writing guide](SYNTAX.md) for section order, citations and figure labels. [Configuration](config.yaml) · [References](references.bib) · [Citation](../../CITATION.cff)
 
 ## Read and cite the published paper
 
@@ -27,7 +27,7 @@ source revision. [Repository](https://github.com/docxology/h3-dymaxion) ·
 
 ## Check the sources
 
-From the repository root, run the source check with Python 3.12 or newer. It checks the required manuscript files and registered figure references. Rendering also hashes the source, measurement, figure, and citation inputs for its receipt.
+From the repository root, run the source check with Python 3.12 or newer. It checks the exact set of numbered files, their opening labels and bodies, and the registered figure references. Rendering also hashes the source, measurement, figure, and citation inputs for its receipt.
 
 ```sh
 python3 docs/manuscript/render.py --check

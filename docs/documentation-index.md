@@ -54,6 +54,7 @@ Interactive map combining Uber's H3 hexagonal grid with multiple map projections
 ## Manuscript and API
 
 - [manuscript/README.md](manuscript/README.md) — manuscript sources, validation and rendering
+- [manuscript/SYNTAX.md](manuscript/SYNTAX.md) — article order, citations, figures and evidence
 - [api/README.md](api/README.md) — API reference overview
 - [api/index.md](api/index.md) — generated API index
 - [releases/v1.0.0.md](releases/v1.0.0.md) — release notes

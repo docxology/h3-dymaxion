@@ -1,12 +1,48 @@
-"""Focused tests for packaging the Template HTML output."""
+"""Check the H3 article sources and the packaging of the native editions."""
 
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from render import admitted_pdf_illustrations, article_header, stage_measurement_evidence, standalone_html
+from render import (
+    MANUSCRIPT,
+    admitted_pdf_illustrations,
+    article_header,
+    read_article,
+    stage_measurement_evidence,
+    standalone_html,
+)
+
+
+class ArticleTests(TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        for path in MANUSCRIPT.glob("[0-9][0-9]_*.md"):
+            shutil.copyfile(path, self.directory / path.name)
+
+    def test_rejects_an_unlisted_draft(self):
+        (self.directory / "05_draft.md").write_text("# Draft {#sec:draft}\n\nDraft text.\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "unexpected .*05_draft"):
+            read_article(self.directory)
+
+    def test_rejects_a_missing_section(self):
+        (self.directory / "04_limitations.md").unlink()
+        with self.assertRaisesRegex(ValueError, "missing .*04_limitations"):
+            read_article(self.directory)
+
+    def test_rejects_unlabelled_and_empty_sections(self):
+        methods = self.directory / "02_methods.md"
+        methods.write_text("# Methods\n\nDraft text.\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "#sec:methods"):
+            read_article(self.directory)
+        methods.write_text("# Methods {#sec:methods}\n\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Empty manuscript section"):
+            read_article(self.directory)
 
 
 class StandaloneHtmlTests(TestCase):
