@@ -25,6 +25,17 @@ TEMPLATE_COMMIT = "87704feae0a4490ef7dad9c931d268e8c30273c2"
 PROJECT = "h3-dymaxion"
 FIGURES = MANUSCRIPT / "figures"
 REGISTRY = FIGURES / "figure_registry.json"
+ARTICLE_FILES = (
+    "00_abstract.md",
+    "01_introduction.md",
+    "02_architecture.md",
+    "02_methods.md",
+    "03_results.md",
+    "03_verification.md",
+    "04_discussion.md",
+    "04_limitations.md",
+    "99_references.md",
+)
 REPORTS = ("validation_report.json", "rendered_provenance.json", "manuscript_composition.json")
 MEASUREMENT_SCRIPTS = ("measure.mjs", "coverage.mjs", "distortion.mjs")
 MEASUREMENT_RECEIPTS = ("measurements.json", "coverage.json", "distortion.json")
@@ -52,13 +63,32 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def read_article(directory):
+    """Require exactly the reviewed sections in the native filename order."""
+    sections = sorted(directory.glob("[0-9][0-9]_*.md"))
+    names = tuple(path.name for path in sections)
+    if names != ARTICLE_FILES:
+        missing = sorted(set(ARTICLE_FILES) - set(names))
+        extra = sorted(set(names) - set(ARTICLE_FILES))
+        raise ValueError(f"Manuscript section mismatch: missing {missing}, unexpected {extra}")
+    parts = []
+    for path in sections:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected an ordinary manuscript section: {path.name}")
+        source = path.read_text(encoding="utf-8")
+        heading, _, body = source.partition("\n")
+        label = path.stem.split("_", 1)[1]
+        if not heading.startswith("# ") or not heading.endswith(f" {{#sec:{label}}}"):
+            raise ValueError(f"Expected a level-one heading with #sec:{label} in {path.name}")
+        if label != "references" and not body.strip():
+            raise ValueError(f"Empty manuscript section: {path.name}")
+        parts.append(source.strip())
+    return sections, "\n\n".join(parts) + "\n"
+
+
 def check_sources():
-    sections = sorted(MANUSCRIPT.glob("[0-9][0-9]_*.md"))
-    expected = {"00_abstract.md", "02_architecture.md", "03_verification.md", "99_references.md"}
-    if not expected <= {path.name for path in sections}:
-        raise ValueError("Missing abstract, architecture, verification, or references source")
+    sections, text = read_article(MANUSCRIPT)
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    text = "\n".join(path.read_text(encoding="utf-8") for path in sections)
     figures = []
     if not registry:
         raise ValueError("The manuscript figure registry is empty")
@@ -68,8 +98,8 @@ def check_sources():
             raise ValueError(f"Invalid manuscript figure registry entry: {label}")
         asset = FIGURES / name
         source = asset.with_suffix(".svg")
-        if f"](figures/{name})" not in text or "#" + label not in text:
-            raise ValueError(f"Missing registered manuscript figure or label: {label}")
+        if text.count(f"](figures/{name}){{#{label}}}") != 1:
+            raise ValueError(f"Expected one registered manuscript figure {name} with label {label}")
         figures += [asset, source]
     files = [
         *sections,
@@ -248,6 +278,9 @@ def export_edition(template, output, inputs):
         subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(project)],
                        check=True, timeout=60)
         git(project, "checkout", "--quiet", "--detach", source_commit)
+        config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+        if config["files"] != list(ARTICLE_FILES):
+            raise ValueError("config.yaml files must match the numbered manuscript sections in order")
         native_output = project / "output"
         figure_output = native_output / "figures"
         figure_output.mkdir(parents=True)
@@ -277,7 +310,6 @@ def export_edition(template, output, inputs):
             deliverables = Path(temporary) / "edition"
             deliverables.mkdir()
             shutil.copyfile(pdf, deliverables / f"{PROJECT}.pdf")
-            config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
             rendered = standalone_html(native_output / "web/index.html", config, int(env["SOURCE_DATE_EPOCH"]))
             (deliverables / f"{PROJECT}.html").write_text(rendered, encoding="utf-8")
             for name in REPORTS:

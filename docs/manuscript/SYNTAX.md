@@ -1,78 +1,72 @@
-# Manuscript Syntax Reference (prose_project)
+# Writing the H3 Dymaxion manuscript
 
-Project-specific overlay on the canonical [`docs/guides/manuscript-semantics.md`](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md) — read that file first; this file documents **prose_project**-specific conventions.
+Edit the numbered Markdown files in this directory. Keep the paper title,
+authors and publication details in [config.yaml](config.yaml) and sources in
+[references.bib](references.bib). The [published edition](README.md#read-and-cite-the-published-paper)
+has its own source revision and receipt.
 
-The prose exemplar deliberately omits equations and figures-from-data; its job is to *evaluate* manuscripts, not produce numerical artefacts. The pipeline still emits three diagnostic figures (per-file word counts, readability metrics, citation density) into `output/figures/` for human inspection, but they are not embedded in the manuscript body — they are part of the review report.
+## Reading order
 
-## Citations
+The standard Markdown build follows `files` in [config.yaml](config.yaml).
+The [edition source check](render.py) compares the numbered files in filename
+order with `ARTICLE_FILES`. Files with the same number sort by the rest of
+the filename. Keep both lists and the [example](config.yaml.example) in sync.
 
-Pandoc-style only. Every citation key must resolve in [`references.bib`](references.bib).
+| Section | Top-level label |
+| --- | --- |
+| [Abstract](00_abstract.md) | `sec:abstract` |
+| [Introduction](01_introduction.md) | `sec:introduction` |
+| [How the client draws an H3 cell](02_architecture.md) | `sec:architecture` |
+| [Methods](02_methods.md) | `sec:methods` |
+| [Results](03_results.md) | `sec:results` |
+| [Evaluating placement, sampling, and distortion](03_verification.md) | `sec:verification` |
+| [Discussion](04_discussion.md) | `sec:discussion` |
+| [What these results support](04_limitations.md) | `sec:limitations` |
+| [References](99_references.md) | `sec:references` |
+
+Start each section with a heading such as `# Methods {#sec:methods}`.
+Use `##` for subsections and give each label a unique name. The references
+section contains just its heading. The [LaTeX preamble](preamble.md) controls
+print layout and stays outside the section list.
+
+## Citations and cross-references
+
+Use a BibTeX key such as `[@h3js]` to cite a source. Use a label such as
+`[@sec:center-membership]` to refer to a section or `[@tbl:round-trip-results]`
+to refer to a table. Put the table label at the end of its caption, as in
+[the verification section](03_verification.md). The native editions use
+Pandoc and pandoc-crossref. Leave the numbering to the renderer.
+
+Give a figure a relative PNG path and the matching label from the
+[figure registry](figures/figure_registry.json). For example, the
+[architecture section](02_architecture.md) uses this pattern.
 
 ```markdown
-[@peng2011reproducible]
-[@flesch1948new; @kincaid1975derivation; @gunning1952technique]
-@strunk2000elements remains the canonical English-prose reference.
+![Two pieces of one H3 cell on the unfolded net.](figures/seam-paths.png){#fig:seam-paths}
 ```
 
-Pipeline behaviour:
+Refer to that illustration with `[@fig:seam-paths]`. Keep the registry's
+filename and alternative text, the generated SVG and the PNG together.
+Follow the [figure workflow](README.md#update-the-figures) when they change.
 
-* `bibliography.fail_on_missing: true` — a `[@key]` whose key is not in `references.bib` makes the `bibliography_consistency` check fail.
-* `bibliography.fail_on_unused: false` — bib entries with no citations only produce warnings.
+## Measurements and checks
 
-The [`citation_density_above_floor`](../../src/template_prose_project/pipeline/checks.py) check (`_check_citation_density` in `src/template_prose_project/pipeline/checks.py`) enforces ≥ `prose.citation_density_min_per_1000` citations per 1000 words.
+Write measured values directly in the article. The standard validator rejects
+unresolved substitution tokens. Check the units, window, resolution and
+denominator against the [measurement receipts](evidence/README.md).
+For example, center precision divides matches by sampled indices and center
+recall divides them by reference centers. The edition script stages the
+receipts and selected rounded values for validation.
 
-## Section labels
+From the repository root, check the sources and run the renderer tests.
 
-| File | Section H1 | Label |
-|---|---|---|
-| `00_abstract.md` | Abstract | `{#sec:abstract}` |
-| `01_introduction.md` | Introduction | `{#sec:introduction}` |
-| `02_methodology.md` | Methodology | `{#sec:methodology}` |
-| `03_results.md` | Results | `{#sec:results}` |
-| `04_conclusion.md` | Conclusion | `{#sec:conclusion}` |
-| `05_pipeline_internals.md` | Pipeline Internals | `{#sec:pipeline_internals}` |
-| `06_reproducibility.md` | Reproducibility | `{#sec:reproducibility}` |
-| `99_references.md` | References | `{#sec:references}` |
+```sh
+python3 docs/manuscript/render.py --check
+python3 -B -m unittest discover -s docs/manuscript -p test_render.py
+```
 
-Cross-section references in prose use `[@sec:methodology]`, never markdown filename links.
-
-## Heading hierarchy rules
-
-The prose pipeline checks two structural rules — keep them satisfied or expect failures:
-
-1. **`every_file_has_h1`** — every section file begins with a single `# Title {#sec:short_name}` H1 (the `{#sec:…}` label syntax above is illustrative, not a real label).
-2. **`no_skipped_heading_levels`** — never jump from `#` (H1) directly to `###` (H3); use `##` (H2) in between.
-
-The Pandoc renderer uses `--number-sections`, so **never write manual numbers** like `## 2.1 Read`. Just write `## Read` and let Pandoc autonumber.
-
-## `{{TOKEN}}` substitution
-
-`scripts/z_generate_manuscript_variables.py` computes token values via `src/template_prose_project/manuscript/manuscript_variables.py::compute_variables()` and writes substituted copies of `docs/manuscript/*.md` to `output/manuscript/` via `infrastructure.rendering.manuscript_injection.write_resolved_manuscript_tree()`. This file (`SYNTAX.md`), `AGENTS.md`, and `README.md` are excluded from `output/manuscript/` so their literal `{{TOKEN}}` examples are never substituted.
-
-| Token | Source |
-|---|---|
-| `{{CONFIG_TITLE}}` | `config.yaml` `paper.title` |
-| `{{TOTAL_WORDS}}` | sum of `metrics.word_count` |
-| `{{TOTAL_SENTENCES}}` | sum of `metrics.sentence_count` |
-| `{{TOTAL_PARAGRAPHS}}` | sum of `metrics.paragraph_count` |
-| `{{AVG_GRADE_LEVEL}}` | weighted-average Flesch-Kincaid Grade Level |
-| `{{AVG_READING_EASE}}` | weighted-average Flesch Reading Ease |
-| `{{AVG_GUNNING_FOG}}` | weighted-average Gunning Fog Index |
-| `{{CITATION_COUNT}}` | unique cited keys |
-| `{{FILES_ANALYSED}}` | number of files in `manuscript_report.files` |
-| `{{LONGEST_SECTION_WORDS}}` | max per-file word count |
-| `{{SHORTEST_SECTION_WORDS}}` | min per-file word count |
-
-Define new tokens in [`src/template_prose_project/manuscript/manuscript_variables.py`](../../src/template_prose_project/manuscript/manuscript_variables.py) and they become available everywhere.
-
-## Preamble
-
-[`preamble.md`](preamble.md) loads the LaTeX packages required for tables, citations, and cross-references. The prose project does **not** load `algorithm2e`, `siunitx`, or `listings` — it has no equations, no algorithms, no code listings to typeset.
-
-## See also
-
-- [`../../../docs/guides/manuscript-semantics.md`](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md) — Repository-wide canonical semantics
-- [`AGENTS.md`](AGENTS.md) — Substitution-marker registry and editing checklist
-- [`../docs/output_conventions.md`](../output_conventions.md) — What lands in `output/`
-- [`../../../infrastructure/prose/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/prose/SKILL.md) — Underlying analysis API
-- [`../../../infrastructure/reference/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/reference/SKILL.md) — Bibliography validation API
+With the [development dependencies](../../pyproject.toml) installed, run
+`python3 -B -m pytest tests/test_repository_standard.py` to compare the
+configured Markdown assembly with the numbered sources and check the
+article's citation keys and labels. For the PDF and self-contained HTML,
+follow the [pinned edition procedure](README.md#render-both-editions).
