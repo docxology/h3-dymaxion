@@ -6,9 +6,9 @@
   "h3_js": "4.5.0",
   "input_sha256": {
     ".node-version": "8b63fe5b52bd454d83cf9b49e4327ffdd50378dbf5f7292e3b93c6ba13249743",
-    "client/package-lock.json": "b32e164164f2deff2279556ec810b0209c79a64721c4769af67b871deffe0487",
+    "client/package-lock.json": "2165bd2ef0f6f9b5821a436be17cc5a3cd0689399295ca063f8a2578a3ea2ce6",
     "client/src/utils/h3Cells.ts": "506a45597683b01c17aaa73db2118e78f213086b9e32a029e2ae28cf94046073",
-    "docs/manuscript/evidence/measurements.json": "788b661d32e1a74590ee1c0922b94afbbcecec63dbb70f5d8d25c4f6b7832aec"
+    "docs/manuscript/evidence/measurements.json": "6f5802cf510b1bf517baf35908635983e1b6f7041d88c398d9c9686193d7c156"
   },
   "method": {
     "reference": "Exhaustive H3 cells, enumerated across base-cell descendants, filtered by the returned geographic center under closed latitude/longitude bounds. The antimeridian window includes either side of the seam; the world includes all longitudes.",
