@@ -1,7 +1,7 @@
 paper:
   title: "Your H3 Dymaxion Manuscript"
   subtitle: "Projection seams, local distortion, and sampled coverage"
-  version: "1.0.0"
+  version: "2026.12.31"
 
 authors:
   - name: "Your Name"
@@ -13,7 +13,7 @@ authors:
 publication:
   github_repository: "docxology/h3-dymaxion"
   repository_url: "https://github.com/docxology/h3-dymaxion"
-  doi: ""
+  doi_status: "Not assigned"
   release_status: "unreleased"
   transmission_bookends:
     enabled: false

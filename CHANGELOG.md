@@ -1,10 +1,18 @@
 # Changelog
 
 All notable changes to `h3-dymaxion` are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+New development uses [calendar versions](docs/guides/versioning-and-releases.md).
 
 ## [Unreleased]
+
+## [2026.12.31] (planned)
+
+### Changed
+
+- Align software metadata and manuscript sources on a planned calendar version.
+  The published preprint remains available as `manuscript-v1`.
+- Read the generated API version from `pyproject.toml`.
 
 ### Fixed
 

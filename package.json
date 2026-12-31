@@ -1,6 +1,6 @@
 {
   "name": "h3-dymaxion",
-  "version": "1.0.0",
+  "version": "2026.12.31",
   "private": true,
   "description": "Interactive map combining Uber's H3 hexagonal grid with multiple map projections, including the Dymaxion projection",
   "scripts": {
