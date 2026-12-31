@@ -2,6 +2,10 @@
 
 *Rendering H3 Cells on Mercator and Dymaxion Maps* follows an H3 cell boundary into a geographic Leaflet view and a planar Dymaxion view. The numbered Markdown files contain the article. See the [writing guide](SYNTAX.md) for section order, citations and figure labels. [Configuration](config.yaml) · [References](references.bib) · [Citation](../../CITATION.cff)
 
+The [development edition](config.yaml) follows the repository’s
+[calendar version](../guides/versioning-and-releases.md). It is unreleased
+and has no assigned DOI. Local exports identify their source commit in the receipt.
+
 ## Read and cite the published paper
 
 Zenodo published the open-access, MIT-licensed preprint on 2026-12-03.

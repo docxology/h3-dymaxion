@@ -1,6 +1,6 @@
 [project]
 name = "h3-dymaxion"
-version = "1.0.0"
+version = "2026.12.31"
 license = { text = "MIT" }
 description = "Interactive H3 map with a tiled Mercator view and a Dymaxion world net. The Robinson option uses the Mercator view."
 requires-python = ">=3.11"

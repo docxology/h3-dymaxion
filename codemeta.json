@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "h3-dymaxion",
   "description": "Interactive H3 map with a tiled Mercator view and a Dymaxion world net. The Robinson option uses the Mercator view.",
-  "version": "1.0.0",
+  "version": "2026.12.31",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/docxology/h3-dymaxion",
   "author": [
