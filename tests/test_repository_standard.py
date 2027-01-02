@@ -4,6 +4,8 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tomllib
 
 import yaml
@@ -116,3 +118,25 @@ def test_published_paper_is_separate_from_development_edition() -> None:
     header = article_header('<header id="title-block-header"></header>', config, 0)
     assert preferred["doi"] not in header
     assert "DOI: Not assigned" in header
+
+
+def test_renderer_rejects_an_unknown_format_before_writing(tmp_path: Path) -> None:
+    output = tmp_path / "render"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/render_manuscript.py"),
+            "--formats",
+            "md,hmtl",
+            "--output-dir",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        check=False,
+    )
+    assert result.returncode == 2, result.stderr
+    assert "unsupported manuscript formats: hmtl" in result.stderr
+    assert not result.stdout
+    assert not output.exists()
